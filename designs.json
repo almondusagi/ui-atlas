@@ -376,5 +376,1530 @@
     "why": "画面の移動がそのまま理解や達成の進み具合になる。",
     "limits": "元サイトのトラックやルートは複製しない。デモは独自の経路。現行の仕掛けは未確認。",
     "prompt": "[制作内容]に JOURNEY-01 進行連動ストーリーを採用。独自の道/地図/ステージを用意し、ユーザーのスクロールや進行操作を正規化0〜1に変換してマーカーの位置と説明を同期。各地点に実際の意味ある情報を割り当て、現在地・進捗率・次の地点を表示。逆方向への移動、キーボード・タッチ操作、Reduced Motionの静的な代替を確保。過度なスクロール拘束は避け、画面幅や読み上げ時でもコンテンツにアクセス可能にする。"
+  },
+  {
+    "id": "juice-01",
+    "name": "JUICE / クリック反応",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス"
+    ],
+    "tags": [
+      "クリック系",
+      "マイクロインタラクション",
+      "揺れ",
+      "パーティクル",
+      "数値ポップ"
+    ],
+    "lead": "押した瞬間に沈み、反発し、数値と粒子が飛ぶ。操作の成功を体で感じさせる。",
+    "preview": "juice",
+    "video": "videos/juice.mp4",
+    "status": "映像確認・独自デモ",
+    "origin": "公式映像の押下・反発・数値変化・ゲージ到達を観察。15fps素材のため見かけの時間は推定。",
+    "sources": [
+      [
+        "公式Steamページ",
+        "https://store.steampowered.com/app/3946950/Click_the_Button/"
+      ]
+    ],
+    "features": [
+      [
+        "目的",
+        "1回の操作が認識されたことを瞬時に伝え、反復操作に手応えを生む。"
+      ],
+      [
+        "実際の観察",
+        "ボタンの赤い面が台座へ沈んで反発。短い連打と数値の更新が同期する。"
+      ],
+      [
+        "押下・反動",
+        "下へ4〜8px、scale .90→1.10→1.0。押下60ms、復元240ms程度（独自実装値）。"
+      ],
+      [
+        "追従演出",
+        "数値は押下地点付近から上へ32〜56px移動・フェード。8〜12粒を放射状に散らし、0.4〜0.6秒で消す。"
+      ],
+      [
+        "画面の揺れ",
+        "局所的に2〜4px程度。連打では変形を積み重ねず再始動、粒子総数を制限。"
+      ],
+      [
+        "視覚・操作",
+        "クリック・タッチ・Enter/Spaceを共通化し、入力処理とUI演出を分離。演出の強弱を設定可能にする。"
+      ],
+      [
+        "アクセシビリティ",
+        "Reduced Motionでは揺れ・飛散を止め、文字と色で確実な結果を知らせる。点滅や大きなカメラ揺れは避ける。"
+      ]
+    ],
+    "why": "クリックゲーム、戦闘のヒット、アイテム採取、生成・強化ボタンなど、頻繁に行う操作に向く。",
+    "limits": "外部ゲームの素材・ソース・実際のパラメータは使わない。数値は独自デモの設定提案。ゲーム内の全モーションを直接確認したものではない。",
+    "prompt": "[ゲーム/アプリ制作内容]で JUICE-01（クリック反応）を採用。クリック、タッチ、キー入力の成功を即時に反映し、ボタンを短く沈ませscale 0.90→1.10→1.0程度で弾ませる（60ms押下、240ms復元を基準）。数値のポップアップと8〜12個の独自パーティクルを放射状に0.4〜0.6秒表示。局所的な軽い揺れに留め、連打時は前のバウンスを中断して再始動するが処理の回数を取りこぼさず、粒子の同時数上限・破棄を設ける。反応しない入力は成功演出を出さない。Reduced Motion、揺れの強さ/無効、色以外のフィードバックを用意。オリジナルの画面・素材でクリック速度と連打、低FPS・タッチ・キーボードの動作を検証。"
+  },
+  {
+    "id": "reward-01",
+    "name": "REWARD BURST / 報酬リビール",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "演出系",
+      "報酬",
+      "宝箱",
+      "ポップアップ",
+      "達成演出"
+    ],
+    "lead": "予兆→開封→放射→報酬の確定。達成の瞬間だけを強調する。",
+    "preview": "reward",
+    "video": "videos/reward.mp4",
+    "status": "映像確認・独自デモ",
+    "origin": "公式映像でカプセルの持ち上がり・分裂・回転・光線・報酬名表示を観察。",
+    "sources": [
+      [
+        "公式Steamページ",
+        "https://store.steampowered.com/app/3946950/Click_the_Button/"
+      ]
+    ],
+    "features": [
+      [
+        "演出順",
+        "0〜180ms 予備動作・縮める、180〜360ms 開封/拡張、360〜850ms 粒子・光彩、850〜1200ms 報酬名・個数を安定表示。"
+      ],
+      [
+        "強弱",
+        "日常操作は小さく、達成や節目だけ豪華に。全てを派手にすると意味の差が消える。"
+      ],
+      [
+        "視線誘導",
+        "光や粒子は中心から外へ、報酬名や数値を読みやすい中央に残す。"
+      ],
+      [
+        "連続操作",
+        "演出完了を待たなくてもキューやスキップで次に進める。報酬は一度だけ確定。"
+      ],
+      [
+        "配慮",
+        "Reduced Motion時は短い静的通知。急激な点滅・過度な画面揺れなし。"
+      ]
+    ],
+    "why": "ゲームのレベルアップ、実績解除、クラフト完了、宝箱獲得など。",
+    "limits": "ゲームの宝箱や具体的アニメーションを再現していない。デモは固定報酬のみで、賭けや追加購入の仕組みを含まない。",
+    "prompt": "[ゲーム制作内容]で REWARD-01 報酬リビール型UIを実装。オリジナルの報酬アイコンを使い、予備動作0–180ms→開封/伸長180–360ms→粒子や光の拡散360–850ms→報酬の名前と個数を850–1200msで落ち着かせる。通常の操作時は控えめ、節目の達成のみ演出を強くする。結果の保存・獲得判定を描画処理と分離し、連打・中断・スキップでも二重付与しない。演出後は報酬が読み取れ、操作を続けられる。Reduced Motionで揺れ・飛散を無効化、キーボードと低FPS時の状態も検証。"
+  },
+  {
+    "id": "threshold-01",
+    "name": "THRESHOLD / 到達ゲージの衝撃",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Click the Button",
+      "ゲージ",
+      "達成演出"
+    ],
+    "lead": "充填が節目に達した瞬間、ゲージ自身が傾き・発光し、近くに報酬が現れる。",
+    "preview": "motion:threshold",
+    "status": "映像確認・独自デモ",
+    "origin": "クリック反応の次段階を公式映像から観察。",
+    "sources": [
+      [
+        "公式Steam映像",
+        "https://store.steampowered.com/app/3946950/Click_the_Button/"
+      ]
+    ],
+    "features": [
+      [
+        "観察",
+        "公式映像でカウントが上限へ近づき、ゲージの変形・星の飛散・宝箱の出現と次周期へのリセットが連動。"
+      ],
+      [
+        "実装案",
+        "値は即時更新し、閾値を跨ぐイベントで1回だけ局所の衝撃・報酬出現・ゲージの再始動を発火。次の入力は演出中も受け付ける。"
+      ],
+      [
+        "配慮",
+        "進捗と確定結果をラベルでも通知。連打で閾値の取りこぼしを防ぐ。"
+      ]
+    ],
+    "why": "クリック蓄積、エネルギーチャージ、作業の達成。",
+    "limits": "独自のサンプルであり実装パラメータは推定。",
+    "prompt": "THRESHOLD-01を採用。進捗蓄積→閾値到達→その地点で短い変形・光・粒子→報酬出現→次周期。閾値を跨ぐごとに一度だけイベントを発火し、演出と報酬計算を分離。",
+    "video": "videos/threshold.mp4",
+    "duration": 5
+  },
+  {
+    "id": "skill-01",
+    "name": "LINK UNLOCK / スキル経路点灯",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Click the Button",
+      "スキルツリー",
+      "経路"
+    ],
+    "lead": "未解放の点線から、取得時に線が光りノードが弾けて次の経路を開く。",
+    "preview": "motion:skill",
+    "status": "映像確認・独自デモ",
+    "origin": "公式映像でスキルツリーの状態変化を観察。",
+    "sources": [
+      [
+        "公式Steam映像",
+        "https://store.steampowered.com/app/3946950/Click_the_Button/"
+      ]
+    ],
+    "features": [
+      [
+        "観察",
+        "公式映像で未取得ノードに点線、取得すると実線と色が現れ、リングや星も出る。"
+      ],
+      [
+        "実装案",
+        "解放可能・取得済み・未解放を色以外に線種・ラベルで識別し、状態を確定した後に線を描きノードを一度だけ発光。"
+      ],
+      [
+        "配慮",
+        "キーボードで選択可能。点滅は繰り返さない。"
+      ]
+    ],
+    "why": "スキルツリー、技術ツリー、地図、学習ロードマップ。",
+    "limits": "独自のサンプル。",
+    "prompt": "LINK UNLOCKを採用。経路の点線→実線化とノードの光を同期させ、解放状態を常時判読可能にする。",
+    "video": "videos/skill.mp4",
+    "duration": 5
+  },
+  {
+    "id": "impact-01",
+    "name": "IMPACT CASCADE / 連動衝撃カード",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Click the Button",
+      "報酬カード",
+      "オーバーシュート",
+      "慣性",
+      "ユーザー確認済み"
+    ],
+    "lead": "カードと中身が加速しながら中央へ。到着直前の衝撃を起点に周辺・枠にも揺れが伝わる。",
+    "preview": "motion:impact",
+    "status": "映像確認・独自デモ",
+    "origin": "公式映像とスクリーンショットを参考に4段階の独自試作を行い、最新60fps版の動きを確認・採用。",
+    "sources": [
+      [
+        "公式Steam映像",
+        "https://store.steampowered.com/app/3946950/Click_the_Button/"
+      ]
+    ],
+    "features": [
+      [
+        "構造",
+        "アイテム、カード面、背面の枠を共通の親座標で移動させる。最初は軸も角度もずれた状態。"
+      ],
+      [
+        "加速と衝撃",
+        "入場から到着へ速度を繋げる。着地を待ってから別の演出を始めず、中心直前に発光を立ち上げる（独自試作は0.75秒で発光、0.82秒付近で着地）。"
+      ],
+      [
+        "二次運動",
+        "到着の運動量を枠と周辺パネルへ伝える。距離と位相を変えた減衰振動、オーバーシュート、粒子。文字は落ち着くまでに順次表示。"
+      ],
+      [
+        "合格条件",
+        "止まってからパンではなく、動きの途中から自然に衝撃が広がり、静止時には読みやすくなる。"
+      ]
+    ],
+    "why": "カード獲得、レベル達成、タイトル登場、ボス撃破。",
+    "limits": "公式のコード・素材は不使用。数値は独自試作の実装値。",
+    "prompt": "IMPACT CASCADE-01。カード本体と中身、背面枠を親座標で同時に中心へ加速。中心直前から発光と衝撃を始め、到着後も速度を不連続にせず減衰スプリングでオーバーシュート・回転。距離に応じ外側へ衝撃を連鎖、各枠が独立して遅れてゆらゆら。静止後だけ説明を充分読める状態にする。動きの弱設定も用意する。",
+    "video": "videos/impact.mp4",
+    "duration": 5
+  },
+  {
+    "id": "da-logo",
+    "name": "WIND LETTERS / 風に乗るタイトル文字",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "タイトル",
+      "演出系"
+    ],
+    "lead": "一文字ずつ風で飛び込み、角度とぼけが収束してロゴになる。",
+    "preview": "motion:logo",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/screens.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/screens.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "screens.js title：初回0.4秒から各文字70msずつ遅延、左方向・高さ・回転を文字ごとに変化。CSS charWind は1.05秒、終点近くで少し弾む。二行目も連続、最後に光の掃引とリング。"
+      ],
+      [
+        "設計に使うルール",
+        "ロゴを読み順に分割し、飛来・遅延・回転・拡縮・ぼけから個々の定位置へ収束。出揃った瞬間に一度だけ光を走らせる。短縮再表示と静的版を提供。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "タイトル画面、章の開始、ブランドの冒頭。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-LOGO「WIND LETTERS / 風に乗るタイトル文字」を採用。ロゴを読み順に分割し、飛来・遅延・回転・拡縮・ぼけから個々の定位置へ収束。出揃った瞬間に一度だけ光を走らせる。短縮再表示と静的版を提供。 元の観察：screens.js title：初回0.4秒から各文字70msずつ遅延、左方向・高さ・回転を文字ごとに変化。CSS charWind は1.05秒、終点近くで少し弾む。二行目も連続、最後に光の掃引とリング。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-logo.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-wind",
+    "name": "BREATHING WIND / 奥行きのある風",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "環境",
+      "演出系"
+    ],
+    "lead": "細長い風の軌跡と、花びら・光点・前景の大きな粒が奥行きを作る。",
+    "preview": "motion:wind",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/backdrop.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/backdrop.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "backdrop.js：風跡は18点の履歴、2つの正弦成分で曲げ、先頭から尾へ透明化。遠景・中景・前景を速度・大きさ・ぼけで差別化。6〜10秒間隔で風が強まり粒の加速・回転も連動。"
+      ],
+      [
+        "設計に使うルール",
+        "風ベクトルを共有するが個々の深度・位相・速度は変える。曲線の先端と減衰する尾、軽い粒・回転する葉・大きく速い前景を重ねる。強い突風は間欠的に。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "タイトル、待機画面、背景の環境演出。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-WIND「BREATHING WIND / 奥行きのある風」を採用。風ベクトルを共有するが個々の深度・位相・速度は変える。曲線の先端と減衰する尾、軽い粒・回転する葉・大きく速い前景を重ねる。強い突風は間欠的に。 元の観察：backdrop.js：風跡は18点の履歴、2つの正弦成分で曲げ、先頭から尾へ透明化。遠景・中景・前景を速度・大きさ・ぼけで差別化。6〜10秒間隔で風が強まり粒の加速・回転も連動。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-wind.mp4",
+    "duration": 10
+  },
+  {
+    "id": "da-parallax",
+    "name": "PARALLAX DRIFT / マウス連動奥行き",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "タイトル",
+      "演出系"
+    ],
+    "lead": "マウスや端末の傾きに背景・ロゴがゆっくり追従。レイヤーごとに動く距離が違う。",
+    "preview": "motion:parallax",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/backdrop.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/backdrop.js"
+      ],
+      [
+        "js/screens.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/screens.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "backdrop.js：目標位置に dt×2.5 で追従、背景最大倍率1.07〜1.13の約46秒周期のズーム、横26・縦16pxの係数。screens.jsはDOMに別の緩和係数、CSSはロゴ・副題で変位を分ける。"
+      ],
+      [
+        "設計に使うルール",
+        "ポインターを正規化し、実位置を目標へ時間基準で緩やかに補間する。遠景・前景・見出しの倍率を変え、背景を余分に拡大して縁を見せない。操作ボタン自体の当たり判定は安定させる。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "タイトル、ストーリー選択、ポートフォリオ、探索ゲーム。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-PARALLAX「PARALLAX DRIFT / マウス連動奥行き」を採用。ポインターを正規化し、実位置を目標へ時間基準で緩やかに補間する。遠景・前景・見出しの倍率を変え、背景を余分に拡大して縁を見せない。操作ボタン自体の当たり判定は安定させる。 元の観察：backdrop.js：目標位置に dt×2.5 で追従、背景最大倍率1.07〜1.13の約46秒周期のズーム、横26・縦16pxの係数。screens.jsはDOMに別の緩和係数、CSSはロゴ・副題で変位を分ける。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-parallax.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-pulse",
+    "name": "WORLD PULSE / 鼓動する光",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "環境",
+      "演出系"
+    ],
+    "lead": "静かな光が呼吸し、ときどき風の強まりに合わせてふっと明るくなる。",
+    "preview": "motion:pulse",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/backdrop.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/backdrop.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "backdrop.js：光線は異なる低速回転・正弦波で明度変化、突風イベントで薄い加算光を重ねて減衰。6〜10秒の突風間隔、強さの減衰は毎秒0.9。ユーザーの見た「鼓動」はこの周期的な強弱が有力。"
+      ],
+      [
+        "設計に使うルール",
+        "常時の緩い明暗変化と間欠的な単発パルスを別レイヤーにする。全画面の急速な白点滅を避け、光源周囲の広いグローと粒の速度を同調させる。"
+      ],
+      [
+        "注意",
+        "鼓動という見た目の表現とコード上の風・明度変化を区別。デモでは局所光で安全に表現。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "生きているタイトル背景、魔法世界、達成前の予兆。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-PULSE「WORLD PULSE / 鼓動する光」を採用。常時の緩い明暗変化と間欠的な単発パルスを別レイヤーにする。全画面の急速な白点滅を避け、光源周囲の広いグローと粒の速度を同調させる。 元の観察：backdrop.js：光線は異なる低速回転・正弦波で明度変化、突風イベントで薄い加算光を重ねて減衰。6〜10秒の突風間隔、強さの減衰は毎秒0.9。ユーザーの見た「鼓動」はこの周期的な強弱が有力。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-pulse.mp4",
+    "duration": 10
+  },
+  {
+    "id": "da-boot",
+    "name": "LOADING RITUAL / 読み込みの入り口",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "ロード",
+      "演出系"
+    ],
+    "lead": "タイトルが穏やかに脈打ち、実際の読み込み進捗が細い光のバーを満たす。",
+    "preview": "motion:boot",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/main.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/main.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "main.js：assets.loadの進捗コールバックでバー幅を更新。完了してからタイトルへ遷移。CSSではタイトルの1.6秒周期のフェード、バー幅0.2秒遷移。"
+      ],
+      [
+        "設計に使うルール",
+        "実ロード進捗だけを表示。薄いグラデーションバーとロゴの緩い呼吸。完了・失敗・再試行を明記して、長いロードではキャンセルや説明を出す。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "ゲーム起動、素材プリロード、データ読み込み。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-BOOT「LOADING RITUAL / 読み込みの入り口」を採用。実ロード進捗だけを表示。薄いグラデーションバーとロゴの緩い呼吸。完了・失敗・再試行を明記して、長いロードではキャンセルや説明を出す。 元の観察：main.js：assets.loadの進捗コールバックでバー幅を更新。完了してからタイトルへ遷移。CSSではタイトルの1.6秒周期のフェード、バー幅0.2秒遷移。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-boot.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-play",
+    "name": "PULSE CTA / ピコンピコンする開始ボタン",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "タイトル",
+      "演出系"
+    ],
+    "lead": "押す前から輪が広がり、光が走る。押した時のリング・粒子・反発が別の強さで返る。",
+    "preview": "motion:play",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/screens.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/screens.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "CSSの主ボタンは2.6秒呼吸グロー、3.2秒掃引、playRingによる拡張消滅。screens.js pressBurst：二重リング、通常時14粒、900msで破棄、押下クラス再発火。"
+      ],
+      [
+        "設計に使うルール",
+        "主ボタンだけに緩い外向きリングと光沢の掃引を与える。押下で縮み→弾み、リングと粒子をボタン中心から発生。ホバー・フォーカス・押下・無効の区別を維持する。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "PLAY、開始、決定、クエスト受諾。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-PLAY「PULSE CTA / ピコンピコンする開始ボタン」を採用。主ボタンだけに緩い外向きリングと光沢の掃引を与える。押下で縮み→弾み、リングと粒子をボタン中心から発生。ホバー・フォーカス・押下・無効の区別を維持する。 元の観察：CSSの主ボタンは2.6秒呼吸グロー、3.2秒掃引、playRingによる拡張消滅。screens.js pressBurst：二重リング、通常時14粒、900msで破棄、押下クラス再発火。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-play.mp4",
+    "duration": 5
+  },
+  {
+    "id": "da-wipe",
+    "name": "GUST WIPE / 風で場面転換",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "遷移",
+      "演出系"
+    ],
+    "lead": "風の帯で画面を覆い、見えないところで次の画面に入れ替える。",
+    "preview": "motion:wipe",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/screens.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/screens.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "js/ui.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/ui.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "screens.js gust：9本の風跡と12枚の葉、傾いたベールと光。440msで切替処理、1100msで層を破棄。通常の画面階層とは別のfxlayer。"
+      ],
+      [
+        "設計に使うルール",
+        "切替の被覆レイヤーを独立し、最も覆われた時点で画面を切り替える。多重入力を抑制、失敗時も被覆を解除。reduced-motionでは短いフェード。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "タイトル→ホーム、ステージ移動、メニュー遷移。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-WIPE「GUST WIPE / 風で場面転換」を採用。切替の被覆レイヤーを独立し、最も覆われた時点で画面を切り替える。多重入力を抑制、失敗時も被覆を解除。reduced-motionでは短いフェード。 元の観察：screens.js gust：9本の風跡と12枚の葉、傾いたベールと光。440msで切替処理、1100msで層を破棄。通常の画面階層とは別のfxlayer。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-wipe.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-mascot",
+    "name": "LIVING MASCOT / 反応する案内役",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "タイトル",
+      "演出系"
+    ],
+    "lead": "背景の案内役が呼吸・上下に浮き、押すと跳ねて吹き出しを返す。",
+    "preview": "motion:mascot",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/screens.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/screens.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "screens.js hop：押すたび台詞と動作クラスをリセットして再発火、短い触覚反応。CSS amberIdle・amberHop・bubble：胴体と影の動き・台詞の反発を別にする。"
+      ],
+      [
+        "設計に使うルール",
+        "待機のゆるい浮遊と、入力を受けた短いジャンプを分離。影を反対向きに縮め、着地で軽くつぶす。台詞は一定時間残し、連打でも入力が破綻しないようにする。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "タイトルのキャラ、ヒント役、ペット・案内UI。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-MASCOT「LIVING MASCOT / 反応する案内役」を採用。待機のゆるい浮遊と、入力を受けた短いジャンプを分離。影を反対向きに縮め、着地で軽くつぶす。台詞は一定時間残し、連打でも入力が破綻しないようにする。 元の観察：screens.js hop：押すたび台詞と動作クラスをリセットして再発火、短い触覚反応。CSS amberIdle・amberHop・bubble：胴体と影の動き・台詞の反発を別にする。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-mascot.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-panels",
+    "name": "ORNATE KIT / 装飾枠とガラスのゲームUI",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "共通基盤",
+      "演出系"
+    ],
+    "lead": "暗い半透明パネルと金属枠、明朝見出し、明るい主ボタンで階層を揃える。",
+    "preview": "motion:panels",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "js/screens.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/screens.js"
+      ],
+      [
+        "js/ui.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/ui.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "style.css：金・紺・クリームのトークン、パネル背景のグラデーション、角の飾りは別レイヤー、ピルボタンでhover/focusの縁光とactive縮小。モーダルは背景ぼけと0.34秒の登場、0.18秒の退場。"
+      ],
+      [
+        "設計に使うルール",
+        "装飾用フレームと操作・文章の領域を分離。主操作と副操作の明度差、アイコンとラベル、フォーカスリングを共通化。余白はUI Atlasの単一スケールに統一。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "RPGメニュー、ファンタジー設定、キャラクター選択。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-PANELS「ORNATE KIT / 装飾枠とガラスのゲームUI」を採用。装飾用フレームと操作・文章の領域を分離。主操作と副操作の明度差、アイコンとラベル、フォーカスリングを共通化。余白はUI Atlasの単一スケールに統一。 元の観察：style.css：金・紺・クリームのトークン、パネル背景のグラデーション、角の飾りは別レイヤー、ピルボタンでhover/focusの縁光とactive縮小。モーダルは背景ぼけと0.34秒の登場、0.18秒の退場。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-panels.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-cards",
+    "name": "STAGGER CARDS / 順番に着地する選択カード",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "カード",
+      "演出系"
+    ],
+    "lead": "3枚が順に反転しながら着地。レア度で着地の光と粒子を変える。",
+    "preview": "motion:cards",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/levelup.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/levelup.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "levelup.js：初回0.12秒＋150ms間隔、短縮/引き直しは70ms間隔。CSS pgCardInの上から回転・つぶれ・戻り。着地時に希少度別の反応、表示準備後だけ選択可能。"
+      ],
+      [
+        "設計に使うルール",
+        "カードを別位相で入場させ、反転→着地→軽い弾性。希少度は文字も使い、粒子と光は階層化。通常操作を必要以上に遅らせず、キーボードでも選択する。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "レベルアップ3択、装備候補、選択肢の展開。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-CARDS「STAGGER CARDS / 順番に着地する選択カード」を採用。カードを別位相で入場させ、反転→着地→軽い弾性。希少度は文字も使い、粒子と光は階層化。通常操作を必要以上に遅らせず、キーボードでも選択する。 元の観察：levelup.js：初回0.12秒＋150ms間隔、短縮/引き直しは70ms間隔。CSS pgCardInの上から回転・つぶれ・戻り。着地時に希少度別の反応、表示準備後だけ選択可能。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-cards.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-suck",
+    "name": "CARD TO SLOT / 選択した物が収納先へ吸い込まれる",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "カード",
+      "演出系"
+    ],
+    "lead": "選択カードが強く弾け、縮み・回転しながら実際の収納位置へ収束。",
+    "preview": "motion:suck",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/levelup.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/levelup.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "levelup.js pick：DOM実測から選択位置とビルドバーの相対座標を取得。pgSuck 0.46秒、22%で浮き・拡大、その後目標へ縮小回転。非選択カードは退場、選択を一度に制限。"
+      ],
+      [
+        "設計に使うルール",
+        "選択元・収納先の中心を実測して同一座標系で移動。予備の反発→目標へ加速→目標側の軽い受け取り反応。リサイズ・スクロール時にも正しい目標へ。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "装備、インベントリ、買い物かご、カードゲーム。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-SUCK「CARD TO SLOT / 選択した物が収納先へ吸い込まれる」を採用。選択元・収納先の中心を実測して同一座標系で移動。予備の反発→目標へ加速→目標側の軽い受け取り反応。リサイズ・スクロール時にも正しい目標へ。 元の観察：levelup.js pick：DOM実測から選択位置とビルドバーの相対座標を取得。pgSuck 0.46秒、22%で浮き・拡大、その後目標へ縮小回転。非選択カードは退場、選択を一度に制限。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-suck.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-chest",
+    "name": "REVEAL TIMELINE / 段階的な報酬開封",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "報酬",
+      "演出系"
+    ],
+    "lead": "箱が落下し揺れ、光の軌跡の色が変わり、最後に報酬の詳細を表示。",
+    "preview": "motion:chest",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/levelup.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/levelup.js"
+      ],
+      [
+        "js/progression.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/progression.js"
+      ],
+      [
+        "js/relics.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/relics.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "levelup.js chest：250msで揺れ、上位は520msで強化、850msで開封。1080/1300msで色の段階上昇、1600msに報酬欄。スキップ時はタイマを停止し確定済みの結果を表示。"
+      ],
+      [
+        "設計に使うルール",
+        "報酬の結果を先に確定。予兆→揺れ→開封→光の軌跡→報酬表示を一つのタイムラインに。希少度は色＋ラベルで表現。演出は固定報酬サンプルとし、スキップ後も同じ結果を示す。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "固定報酬の開封、実績解除、ゲーム内のアイテム付与。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-CHEST「REVEAL TIMELINE / 段階的な報酬開封」を採用。報酬の結果を先に確定。予兆→揺れ→開封→光の軌跡→報酬表示を一つのタイムラインに。希少度は色＋ラベルで表現。演出は固定報酬サンプルとし、スキップ後も同じ結果を示す。 元の観察：levelup.js chest：250msで揺れ、上位は520msで強化、850msで開封。1080/1300msで色の段階上昇、1600msに報酬欄。スキップ時はタイマを停止し確定済みの結果を表示。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-chest.mp4",
+    "duration": 5
+  },
+  {
+    "id": "da-reveal",
+    "name": "CLIMAX REVEAL / 複数結果を強弱順に見せる",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "報酬",
+      "演出系"
+    ],
+    "lead": "一斉に見せず、通常の結果から強い結果へと順に確定させる。",
+    "preview": "motion:reveal",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/levelup.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/levelup.js"
+      ],
+      [
+        "js/relics.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/relics.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "levelup.js chest：通常枠430ms間隔、上位700ms、進化は別カット。通常→上位→選択枠→進化の優先度。finishで全スロットの最終結果を即座に反映。"
+      ],
+      [
+        "設計に使うルール",
+        "複数の確定結果を意味のある優先度で並べ、一つずつ短い光と名称・価値ラベルを出す。最終結果を読みやすく並べ、先送りや追加購入を誘導しない。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "戦利品一覧、達成項目の発表、リザルト。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-REVEAL「CLIMAX REVEAL / 複数結果を強弱順に見せる」を採用。複数の確定結果を意味のある優先度で並べ、一つずつ短い光と名称・価値ラベルを出す。最終結果を読みやすく並べ、先送りや追加購入を誘導しない。 元の観察：levelup.js chest：通常枠430ms間隔、上位700ms、進化は別カット。通常→上位→選択枠→進化の優先度。finishで全スロットの最終結果を即座に反映。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-reveal.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-fusion",
+    "name": "FUSION CORE / 合成・進化の引き寄せ",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "進化",
+      "演出系"
+    ],
+    "lead": "2つの素材が左右から回転して中心で重なり、新しい形が発光とともに現れる。",
+    "preview": "motion:fusion",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/levelup.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/levelup.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "levelup.js evoCutscene：左右素材が回転しつつ中心へ縮む。1050msから発光・粒子、2500msで終了フェード、2900msで破棄。"
+      ],
+      [
+        "設計に使うルール",
+        "左右素材を相対位置から中心へ集め、中心で一度だけ合成結果へ切り替える。衝撃の輪、残光、結果名を順に出す。消費・生成の処理は一度だけ確定しスキップ提供。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "進化、クラフト、合成、スキルの統合。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-FUSION「FUSION CORE / 合成・進化の引き寄せ」を採用。左右素材を相対位置から中心へ集め、中心で一度だけ合成結果へ切り替える。衝撃の輪、残光、結果名を順に出す。消費・生成の処理は一度だけ確定しスキップ提供。 元の観察：levelup.js evoCutscene：左右素材が回転しつつ中心へ縮む。1050msから発光・粒子、2500msで終了フェード、2900msで破棄。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-fusion.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-starpath",
+    "name": "STAR TRACE / 星図の光が経路を伝う",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "強化",
+      "演出系"
+    ],
+    "lead": "強化ノードに光が走り、リングの進捗・取得可能な次の星・残りコストが同時に変わる。",
+    "preview": "motion:starpath",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/levelup.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/levelup.js"
+      ],
+      [
+        "js/data.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/data.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "levelup.js renderMeta：SVGの点線/実線、0.55秒のstSurge、取得ノードの拡大・粒子、配下の新規到達可能ノードが一度点灯。ロック・購入可能・不足・MAXを分ける。"
+      ],
+      [
+        "設計に使うルール",
+        "ノード状態を明示し、購入後にリンクへ光を走らせ、新ノードの有効化を視覚と文言で表示する。コスト・不足・前提条件を明記し、ロック操作は状態を変えない。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "スキルツリー、研究開発、星座・ネットワーク。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-STARPATH「STAR TRACE / 星図の光が経路を伝う」を採用。ノード状態を明示し、購入後にリンクへ光を走らせ、新ノードの有効化を視覚と文言で表示する。コスト・不足・前提条件を明記し、ロック操作は状態を変えない。 元の観察：levelup.js renderMeta：SVGの点線/実線、0.55秒のstSurge、取得ノードの拡大・粒子、配下の新規到達可能ノードが一度点灯。ロック・購入可能・不足・MAXを分ける。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-starpath.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-hp",
+    "name": "DAMAGE TRAIL / HP減少の残像",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "HUD",
+      "演出系"
+    ],
+    "lead": "実HPは即時に減り、失った分だけ白い残像が遅れて縮む。",
+    "preview": "motion:hp",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/hud.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/hud.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "hud.js：実HPの比率は即時、白い残像は毎秒0.45ずつ追従。シールドは下側の別レイヤー、30%未満は低HP色へ。"
+      ],
+      [
+        "設計に使うルール",
+        "実値と表示用トレイルを分離。減少時は実値を即時描画し、差分の残像だけ徐々に追いつく。回復時は遅延せず、数値・警告ラベルも併記。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "HP、エネルギー、残り耐久、進捗取り消し。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-HP「DAMAGE TRAIL / HP減少の残像」を採用。実値と表示用トレイルを分離。減少時は実値を即時描画し、差分の残像だけ徐々に追いつく。回復時は遅延せず、数値・警告ラベルも併記。 元の観察：hud.js：実HPの比率は即時、白い残像は毎秒0.45ずつ追従。シールドは下側の別レイヤー、30%未満は低HP色へ。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-hp.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-xp",
+    "name": "ALMOST THERE / 到達直前の予兆ゲージ",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "HUD",
+      "演出系"
+    ],
+    "lead": "ゲージの先端に光が流れ、満了へ近づくとゆっくり息づく。",
+    "preview": "motion:xp",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/hud.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/hud.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "hud.js：xp表示をdt×10で補間、バーの先端グローと移動する光沢、86%超で明度・グローを増強。レベル上昇時に値とラベルの短い反応。"
+      ],
+      [
+        "設計に使うルール",
+        "進捗の真値は正確に保持。表示は補間し、到達直前だけ先端の光を増やす。閾値イベントで一度反応、数字や段階ラベルは点滅に依存しない。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "XP、クールダウン、収集目標、アップロード。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-XP「ALMOST THERE / 到達直前の予兆ゲージ」を採用。進捗の真値は正確に保持。表示は補間し、到達直前だけ先端の光を増やす。閾値イベントで一度反応、数字や段階ラベルは点滅に依存しない。 元の観察：hud.js：xp表示をdt×10で補間、バーの先端グローと移動する光沢、86%超で明度・グローを増強。レベル上昇時に値とラベルの短い反応。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-xp.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-cooldown",
+    "name": "READY DIAL / 円形の待ち時間と準備完了",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "HUD",
+      "演出系"
+    ],
+    "lead": "アイコンの上に残り時間の扇形が重なり、準備完了で縁が光る。",
+    "preview": "motion:cooldown",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/hud.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/hud.js"
+      ],
+      [
+        "js/input.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/input.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "hud.js dial：円弧の暗幕と残秒表示、エネルギー外周、READYの文字・光。input.js secText：10秒以上は切り上げ、下では小数1桁。"
+      ],
+      [
+        "設計に使うルール",
+        "残り時間を数値＋扇形で可視化。使える瞬間に一度だけリングを拡張し、READYと利用可能状態を維持する。色以外でもわかる表示にする。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "スキル、時間制限、作業の再実行、タッチ操作。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-COOLDOWN「READY DIAL / 円形の待ち時間と準備完了」を採用。残り時間を数値＋扇形で可視化。使える瞬間に一度だけリングを拡張し、READYと利用可能状態を維持する。色以外でもわかる表示にする。 元の観察：hud.js dial：円弧の暗幕と残秒表示、エネルギー外周、READYの文字・光。input.js secText：10秒以上は切り上げ、下では小数1桁。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-cooldown.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-notice",
+    "name": "PRIORITY BANNER / 重要度別の通知演出",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "HUD",
+      "演出系"
+    ],
+    "lead": "普通の通知、金色の達成、危険警告を見た目と動きで区別して、重なりを避ける。",
+    "preview": "motion:notice",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/hud.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/hud.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "hud.js：通常通知3枠/2700ms、達成リボン2枠/3000ms、警告は3500msで同種を置換。金色リボン出現時は既存通知を下へずらす。"
+      ],
+      [
+        "設計に使うルール",
+        "イベントを重要度で分類し、上限を決めた通知レーンに配置。優先通知には形・文言・色の差、通常通知は小さく。重複は置換し、ゲームの可視領域と操作を確保。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "ゲーム内進行、災害・状態通知、アプリの達成表示。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-NOTICE「PRIORITY BANNER / 重要度別の通知演出」を採用。イベントを重要度で分類し、上限を決めた通知レーンに配置。優先通知には形・文言・色の差、通常通知は小さく。重複は置換し、ゲームの可視領域と操作を確保。 元の観察：hud.js：通常通知3枠/2700ms、達成リボン2枠/3000ms、警告は3500msで同種を置換。金色リボン出現時は既存通知を下へずらす。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-notice.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-results",
+    "name": "RESULT COUNT-UP / リザルトの数値集計と新記録",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "結果",
+      "演出系"
+    ],
+    "lead": "数字が順番に増え、グラフ・新記録スタンプ・解放された項目が続く。",
+    "preview": "motion:results",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/screens.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/screens.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "screens.js results：500msから190msずつ遅延、各値650msのease-out cubic。700msで棒、1500msで新解放、最後に新記録。成果の大小によって紙吹雪などを変更。"
+      ],
+      [
+        "設計に使うルール",
+        "結果値を保存してから、数字・内訳バー・新記録を順序づけて表示。スキップで即確定値、伸びた量を明示。過剰な紙吹雪・動きを軽減できるようにする。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "ゲームリザルト、学習達成、タスク進捗。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-RESULTS「RESULT COUNT-UP / リザルトの数値集計と新記録」を採用。結果値を保存してから、数字・内訳バー・新記録を順序づけて表示。スキップで即確定値、伸びた量を明示。過剰な紙吹雪・動きを軽減できるようにする。 元の観察：screens.js results：500msから190msずつ遅延、各値650msのease-out cubic。700msで棒、1500msで新解放、最後に新記録。成果の大小によって紙吹雪などを変更。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-results.mp4",
+    "duration": 5
+  },
+  {
+    "id": "da-magnet",
+    "name": "MAGNET PICKUP / いったん離れてから吸い込む",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "取得",
+      "演出系"
+    ],
+    "lead": "拾得物がわずかに逆へ跳ね、加速しながらプレイヤーへ飛んでいく。",
+    "preview": "motion:magnet",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/loot.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/loot.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "loot.js update：落下・反発をZ軸で表現、0.25秒後に吸引可能。初速-3.5から加速し最大38、距離0.6未満で回収。"
+      ],
+      [
+        "設計に使うルール",
+        "短い反対方向の予備動作→目標へ加速。位置は毎フレーム目標へ更新し、到着時に回収を一回だけ処理。最大速度・寿命を決め、連続取得を軽量にする。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "アイテム回収、通貨・経験値の収集、ドラッグ合成。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-MAGNET「MAGNET PICKUP / いったん離れてから吸い込む」を採用。短い反対方向の予備動作→目標へ加速。位置は毎フレーム目標へ更新し、到着時に回収を一回だけ処理。最大速度・寿命を決め、連続取得を軽量にする。 元の観察：loot.js update：落下・反発をZ軸で表現、0.25秒後に吸引可能。初速-3.5から加速し最大38、距離0.6未満で回収。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-magnet.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-hit",
+    "name": "IMPACT PHYSICS / ヒットストップと減衰衝撃",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "VFX",
+      "演出系"
+    ],
+    "lead": "当たる瞬間の一呼吸、方向付きの反動、短いズームと粒子が重なる。",
+    "preview": "motion:hit",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/fx.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/fx.js"
+      ],
+      [
+        "js/main.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/main.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "fx.js：ノイズを補間する揺れと方向付きkick、traumaの二乗で振幅、hitstopは最大0.08秒、zoomPunch最大0.14。reducedFx・画面揺れ設定に対応。"
+      ],
+      [
+        "設計に使うルール",
+        "ゲーム判定と演出の時間軸を分離。入力/当たりを確定し、短い停止・移動方向の反動・ズーム・局所リングを同一イベントから発火。揺れ設定ゼロ時に動かさず、連続時は上限を設ける。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "攻撃ヒット、衝突、着地、強い達成演出。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-HIT「IMPACT PHYSICS / ヒットストップと減衰衝撃」を採用。ゲーム判定と演出の時間軸を分離。入力/当たりを確定し、短い停止・移動方向の反動・ズーム・局所リングを同一イベントから発火。揺れ設定ゼロ時に動かさず、連続時は上限を設ける。 元の観察：fx.js：ノイズを補間する揺れと方向付きkick、traumaの二乗で振幅、hitstopは最大0.08秒、zoomPunch最大0.14。reducedFx・画面揺れ設定に対応。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-hit.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-quality",
+    "name": "ADAPTIVE FX / 描画負荷に応じる演出",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "性能",
+      "演出系"
+    ],
+    "lead": "フレームレートが落ちると粒子・背景・解像度を抑え、余裕が続くと復帰する。",
+    "preview": "motion:quality",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/render.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/render.js"
+      ],
+      [
+        "js/fx.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/fx.js"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "render.js：4段階。45fps未満が2秒超で低下、57fps超が8秒かつ保持期間経過で復帰。保持時間12〜120秒。fx.js：使用率55/80%で粒子発生量を55/25%に低減、reducedFxは35%。"
+      ],
+      [
+        "設計に使うルール",
+        "状態や結果は同じまま、描画品質だけを段階制御。下げるのは速く、上げるのは遅くして頻繁な切替を防ぐ。粒子プールを再利用し負荷上限・手動低演出設定を持つ。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "粒子の多いゲーム、低性能スマホ、長時間運用。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-QUALITY「ADAPTIVE FX / 描画負荷に応じる演出」を採用。状態や結果は同じまま、描画品質だけを段階制御。下げるのは速く、上げるのは遅くして頻繁な切替を防ぐ。粒子プールを再利用し負荷上限・手動低演出設定を持つ。 元の観察：render.js：4段階。45fps未満が2秒超で低下、57fps超が8秒かつ保持期間経過で復帰。保持時間12〜120秒。fx.js：使用率55/80%で粒子発生量を55/25%に低減、reducedFxは35%。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-quality.mp4",
+    "duration": 5
+  },
+  {
+    "id": "da-hold",
+    "name": "HOLD TO CONFIRM / 長押しで危険操作を確定",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "安全な操作",
+      "演出系"
+    ],
+    "lead": "押し続ける時間をバーで見せ、途中で離すと元に戻る。",
+    "preview": "motion:hold",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "js/screens.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/screens.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "screens.js holdButton：標準1000msの進捗をrequestAnimationFrameで更新、pointerup/cancel/lostcapture/blur/keyupで中断。Enter・Space長押しにも対応。"
+      ],
+      [
+        "設計に使うルール",
+        "破壊的な操作と通常操作を区別。長押しの進捗を表示し、離したとき取り消し、確定は1度だけ。長押し困難な利用者に明示確認の代替手段も提供。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "リセット、セーブ削除、危険操作の確認。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-HOLD「HOLD TO CONFIRM / 長押しで危険操作を確定」を採用。破壊的な操作と通常操作を区別。長押しの進捗を表示し、離したとき取り消し、確定は1度だけ。長押し困難な利用者に明示確認の代替手段も提供。 元の観察：screens.js holdButton：標準1000msの進捗をrequestAnimationFrameで更新、pointerup/cancel/lostcapture/blur/keyupで中断。Enter・Space長押しにも対応。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-hold.mp4",
+    "duration": 4
+  },
+  {
+    "id": "da-landscape",
+    "name": "SAFE LANDSCAPE / 縦持ち端末の横画面対応",
+    "kind": "ゲームUI",
+    "media": [
+      "ミックス",
+      "動画主体"
+    ],
+    "tags": [
+      "Divinity Awake",
+      "レスポンシブ",
+      "演出系"
+    ],
+    "lead": "縦長端末でも横長表示を保ち、画面の安全領域・タッチ座標を扱う。",
+    "preview": "motion:landscape",
+    "status": "ソース確認・独自デモ",
+    "origin": "Divinity Awakeの所有者提供のローカル実装を2026-12-26に読解。公開GitHubのソース参照を併記。",
+    "sources": [
+      [
+        "index.html（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/index.html"
+      ],
+      [
+        "js/hud.js（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/js/hud.js"
+      ],
+      [
+        "css/style.css（実装）",
+        "https://github.com/almondusagi/Divinity_Awake/blob/Main/css/style.css"
+      ],
+      [
+        "作品の公開版",
+        "https://almondusagi.github.io/Divinity_Awake/"
+      ]
+    ],
+    "features": [
+      [
+        "元の動き・実装",
+        "index.html：タッチ縦持ちで横長iframeを±90度回転、visualViewport・resizeでレイアウト、回転方向を保存。hud.js：1280×720基準のスケールを.62〜1.25に制限。"
+      ],
+      [
+        "設計に使うルール",
+        "レイアウトと入力座標を同じ論理空間に統一し、安全領域と小画面用の表示を設ける。ユーザーの回転設定を尊重し、通常アプリでは縦表示・ズームも提供する。"
+      ],
+      [
+        "アクセシビリティと安定性",
+        "動作を減らす設定で過剰な揺れ・点滅・自動ループを抑え、結果・状態は文字と形でも伝える。"
+      ]
+    ],
+    "why": "スマホ横向きゲーム、タッチ対応、ゲームHUD。",
+    "limits": "掲載デモは汎用図形による独立実装。元ゲームの素材・音楽は配布しない。元の実機で全動作を再現確認したわけではない。",
+    "prompt": "[制作内容]に UI Atlas DA-LANDSCAPE「SAFE LANDSCAPE / 縦持ち端末の横画面対応」を採用。レイアウトと入力座標を同じ論理空間に統一し、安全領域と小画面用の表示を設ける。ユーザーの回転設定を尊重し、通常アプリでは縦表示・ズームも提供する。 元の観察：index.html：タッチ縦持ちで横長iframeを±90度回転、visualViewport・resizeでレイアウト、回転方向を保存。hud.js：1280×720基準のスケールを.62〜1.25に制限。 独自の画面素材を用い、時間・強さを調整できる設定、Reduced Motionと入力の確実な処理、終了・中断時の後始末を実装し、実際に操作・視認できるデモで検証する。",
+    "video": "videos/da-landscape.mp4",
+    "duration": 4
   }
 ]
