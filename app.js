@@ -8,15 +8,170 @@ const render={foundation:'<div class="mini"><div class="foundation-grid"><i></i>
 render.juice='<div class="mini game-stage"><p class="game-label">CLICK FEEDBACK</p><p class="game-counter">0</p><button class="game-click" type="button">CLICK!</button><div class="game-fx" aria-hidden="true"></div></div>';render.reward='<div class="mini game-stage"><p class="game-label">REWARD REVEAL</p><div class="game-crystal" aria-hidden="true">◈</div><div class="game-fx" aria-hidden="true"></div><div class="reward-text" role="status">報酬を開封</div><button class="game-click" type="button">OPEN</button></div>';
 // Keep selections independent of catalog filtering and detail navigation.
 const comboIds=new Set();let comboPrimary='';
+const presets=[
+  {
+    "id": "practical",
+    "title": "整理された実用アプリ",
+    "kind": "Web・学習・管理",
+    "goal": "学習、家計、在庫などのダッシュボード",
+    "ids": [
+      "foundation-01",
+      "mori-01",
+      "filter-01",
+      "ref-toggle",
+      "ref-columns"
+    ],
+    "primary": "mori-01",
+    "lead": "落ち着いた配色と検索、状態切替。情報を見つけやすく。",
+    "note": "一覧と設定はMORIを主軸に、検索はFILTER、表示密度はCOUPLED SWITCH。カード配分の変化は局所の詳細表示に限定し、過剰な演出を避ける。"
+  },
+  {
+    "id": "media",
+    "title": "リッチなメディアUI",
+    "kind": "Web・スマホ",
+    "goal": "音楽・映画・アニメなどのメディア閲覧アプリ",
+    "ids": [
+      "ref-nav",
+      "ref-expand",
+      "ref-spacing",
+      "ref-toggle",
+      "ref-columns"
+    ],
+    "primary": "ref-expand",
+    "lead": "光るナビ、連続するカードの展開、選択に連動した配置。",
+    "note": "LUMINOUS NAVはナビゲーション、EXPANDING CARDは同じカードの詳細展開、他は余白と密度の連動に限定。同一レイアウトで別々のグリッドを混用しない。"
+  },
+  {
+    "id": "story",
+    "title": "映像的なブランドサイト",
+    "kind": "Web・作品紹介",
+    "goal": "商品や作品の世界観を伝える紹介サイト",
+    "ids": [
+      "type-01",
+      "morph-01",
+      "journey-01",
+      "line-01"
+    ],
+    "primary": "type-01",
+    "lead": "文字と素材の変化、スクロールで進む物語。",
+    "note": "入口はLINE GATE、見出しはKINETIC TYPE、工程は素材モーフ、区間の進捗はJOURNEY。基本のナビと内容は演出無しでも利用できるようにする。"
+  },
+  {
+    "id": "fantasy",
+    "title": "幻想的なゲームタイトル",
+    "kind": "ゲーム・タイトル",
+    "goal": "ファンタジーゲームの起動画面・メインメニュー",
+    "ids": [
+      "da-logo",
+      "da-wind",
+      "da-parallax",
+      "da-pulse",
+      "da-boot",
+      "da-play",
+      "da-wipe",
+      "da-panels",
+      "da-quality"
+    ],
+    "primary": "da-panels",
+    "lead": "風で組み上がるロゴ、鼓動する光、奥行きと開始演出。",
+    "note": "起動はLOADING RITUAL、タイトルはWIND LETTERS・BREATHING WIND・PARALLAX・WORLD PULSE、開始操作はPULSE CTAからGUST WIPE。常時背景と一時的演出の強弱を分ける。"
+  },
+  {
+    "id": "click",
+    "title": "押すだけで気持ちいい操作",
+    "kind": "ゲーム・クリック",
+    "goal": "クリッカーや反応の良いカジュアルゲーム",
+    "ids": [
+      "juice-01",
+      "threshold-01",
+      "da-hit",
+      "dp-pattern",
+      "dp-deviation",
+      "dp-decay",
+      "da-quality"
+    ],
+    "primary": "juice-01",
+    "lead": "押下の反発・粒子・数値、節目だけ大きな衝撃。",
+    "note": "通常クリックは軽く明確に反応し、節目の達成だけTHRESHOLDとIMPACT PHYSICSを強く使う。基本動作は予測可能にし、変化は演出の範囲に限定。意図した終了を妨げない。"
+  },
+  {
+    "id": "reward",
+    "title": "アイテム獲得・開封演出",
+    "kind": "ゲーム・コレクション",
+    "goal": "アイテム獲得、宝箱、報酬確定の演出",
+    "ids": [
+      "impact-01",
+      "da-chest",
+      "da-reveal",
+      "da-suck",
+      "dp-anticip",
+      "dp-release",
+      "dp-decay"
+    ],
+    "primary": "impact-01",
+    "lead": "予兆から中央への収束、衝撃、余韻、収納まで滑らかに。",
+    "note": "予兆→開封→連動衝撃→結果確定→収納という一本のタイムラインに統合。衝撃は到着と同期し、別々の爆発を重ねない。明示的なスキップ・終了を用意し、課金や反復を誘導しない。"
+  },
+  {
+    "id": "battle",
+    "title": "見やすく手応えのある戦闘",
+    "kind": "ゲーム・戦闘HUD",
+    "goal": "RPG・アクションゲームの戦闘とHUD",
+    "ids": [
+      "da-panels",
+      "da-hp",
+      "da-cooldown",
+      "da-hit",
+      "da-notice",
+      "da-quality",
+      "da-landscape"
+    ],
+    "primary": "da-panels",
+    "lead": "HP残像、準備完了、ヒット衝撃、重要度別通知。",
+    "note": "HUDの数値と実際のゲーム状態を優先。減少残像・準備完了・通知・ヒット反応は別レイヤーに分離。負荷と可読性に応じて演出を減らす。"
+  },
+  {
+    "id": "growth",
+    "title": "成長・スキルツリー",
+    "kind": "ゲーム・育成",
+    "goal": "育成・合成・スキル解放画面",
+    "ids": [
+      "skill-01",
+      "da-starpath",
+      "da-fusion",
+      "da-cards",
+      "da-xp",
+      "da-results",
+      "da-hold"
+    ],
+    "primary": "da-starpath",
+    "lead": "経路の点灯、素材の吸着、段階的な達成の可視化。",
+    "note": "成長の通常進捗はALMOST THERE、スキル解放はSTAR TRACEとLINK UNLOCKをひとつの反応に。FUSION COREは合成、STAGGER CARDSは選択、RESULT COUNT-UPは結果に使い、消費操作は長押し確認。"
+  }
+];
+function exactPreset(rows){const ids=new Set(rows.map(d=>d.id));return presets.find(p=>p.ids.length===ids.size&&p.ids.every(id=>ids.has(id)))}
+function applyPreset(p){if(!$('preset-merge').checked)comboIds.clear();p.ids.filter(id=>data.some(d=>d.id===id)).forEach(id=>comboIds.add(id));comboPrimary=p.primary;showCombo();}
+function renderPresets(){
+ $('preset-total').textContent=presets.length+'種類';
+ $('preset-grid').replaceChildren(...presets.map(p=>{
+  const b=node('button','preset-card');b.type='button';b.dataset.preset=p.id;b.setAttribute('aria-pressed','false');
+  b.append(node('span','preset-kind',p.kind),node('strong','preset-title',p.title),node('span','preset-lead',p.lead),node('span','preset-count',p.ids.length+'件を選択 →'));
+  b.addEventListener('click',()=>applyPreset(p));return b;
+ }));
+}
+function showCombo(){if(comboIds.size<2)return;$('combo-panel').hidden=false;$('combo-generate').setAttribute('aria-expanded','true');syncCombo();$('combo-title').focus({preventScroll:true});$('combo-panel').scrollIntoView({block:'start'})}
+
 function combinePrompt(rows, project, primaryId){
  if(!rows.length)return '';
  const primary=rows.find(d=>d.id===primaryId)||rows[0];
  const scope={'共通基盤':'全体の設計規約','デザインスタイル':'画面の見た目・情報階層','操作パターン':'該当の操作や状態遷移','ゲームUI':'該当するゲーム内の操作・演出'};
- const goal=project.trim()||'[制作したいサイト・ゲームの概要を記入]';
+ const preset=exactPreset(rows);
+ const goal=project.trim()||('[制作したいサイト・ゲームの概要を記入]'+(preset?'（用途例：'+preset.goal+'）':''));
  const header=[
   '【制作対象】'+goal,
   'UI Atlasの次の'+rows.length+'種類を組み合わせ、単一の一貫したUIを設計・実装してください。',
   '【統合方針】',
+  ...(preset?['・選択テンプレート：'+preset.title+'。'+preset.note]:[]),
   '・共通UI基盤（FOUNDATION-01）：4px基準の余白トークンを統一し、PC/タブレット/スマホの4/8/12列、可読性、WCAG 2.2 AA、キーボード・フォーカス、主要操作48px以上、動きの軽減設定を優先する。ゲームは入力方式・プラットフォームに合わせる。',
   '・主軸：'+primary.name+'（'+primary.id.toUpperCase()+'）。同じ画面・部品で視覚や動きの規則が競合するときは、共通基盤と制作目的を優先した上で、この主軸を参考にする。',
   '・各デザインの適用先（画面・部品・状態・演出のタイミング）を整理し、矛盾する特徴を同じ箇所に無理に重ねない。主軸以外の特徴も適した箇所で活かす。不要な競合が残る場合は選択理由を示す。',
@@ -35,7 +190,8 @@ function combinePrompt(rows, project, primaryId){
 }
 function comboRows(){return [...comboIds].map(id=>data.find(d=>d.id===id)).filter(Boolean)}
 function syncCombo(){
- const rows=comboRows();const n=rows.length;
+ const rows=comboRows();const n=rows.length;const preset=exactPreset(rows);
+ document.querySelectorAll('.preset-card').forEach(e=>{const on=e.dataset.preset===preset?.id;e.classList.toggle('preset-active',on);e.setAttribute('aria-pressed',String(on))});
  if(!rows.some(d=>d.id===comboPrimary))comboPrimary=rows[0]?.id||'';
  $('combo-count').textContent=n+'件選択中';$('combo-generate').disabled=n<2;$('combo-clear').disabled=n===0;$('combo-copy').disabled=n<2;
  document.querySelectorAll('.combo-check').forEach(e=>{e.checked=comboIds.has(e.value);e.closest('.card')?.classList.toggle('combo-picked',e.checked)});
@@ -69,12 +225,12 @@ if(d.preview==='line'){const v=visual.querySelector('.mini');v.replaceChildren()
 if(d.preview==='journey'){const c=addControls(host);const path=visual.querySelector('.journey-path'),mark=visual.querySelector('.journey-marker'),msg=visual.querySelector('.demo-message');slider(c,'旅の進捗',p=>{const pt=path.getPointAtLength(path.getTotalLength()*p);mark.setAttribute('cx',pt.x);mark.setAttribute('cy',pt.y);msg.textContent=(p===1?'到着':p===0?'出発':'旅の途中')+' · '+Math.round(p*100)+'%'})}}
 function show(id,focus=true){const d=data.find(x=>x.id===id);if(!d){$('detail').hidden=true;selected=null;$('motion-video').pause();return}selected=d;$('detail-combo-check').checked=comboIds.has(d.id);$('detail').hidden=false;$('detail-id').textContent=d.id.toUpperCase()+' / '+d.kind+' / '+d.status;$('detail-title').textContent=d.name;$('detail-lead').textContent=d.lead;$('why').textContent=d.why;$('limits').textContent=d.origin+' '+d.limits;$('feature-list').replaceChildren(...d.features.map(([k,v])=>{const f=node('div','feature');f.append(node('strong','',k),node('p','',v));return f}));const links=d.sources.map(([t,u])=>{const li=node('li');const a=node('a','',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li});$('sources').replaceChildren(...links);if(!links.length)$('sources').append(node('li','','独自の設計・実装'));$('prompt').value=d.prompt;$('prompt-note').textContent='制作の指定例：「'+d.name+'（'+d.id.toUpperCase()+'）の設計仕様で、〇〇を作って」';demo(d);if(focus){$('detail-title').focus({preventScroll:true});$('detail').scrollIntoView({block:'start'})}}
 function route(){const id=decodeURIComponent(location.hash.slice(1));if(data.some(d=>d.id===id))show(id);else{$('detail').hidden=true;selected=null;$('motion-video').pause();if(id==='catalog')$('catalog').scrollIntoView({block:'start'})}}
-['q','kind','media','source'].forEach(k=>$(k).addEventListener(k==='q'?'input':'change',list));$('reset').addEventListener('click',()=>{$('q').value='';$('kind').value='all';$('media').value='all';$('source').value='all';list();$('q').focus()});$('guide-button').addEventListener('click',()=>copy(guide));$('copy-prompt').addEventListener('click',()=>{if(selected)copy(selected.prompt)});$('combo-generate').addEventListener('click',()=>{if(comboIds.size<2)return;$('combo-panel').hidden=false;$('combo-generate').setAttribute('aria-expanded','true');syncCombo();$('combo-title').focus({preventScroll:true});$('combo-panel').scrollIntoView({block:'start'})});
+['q','kind','media','source'].forEach(k=>$(k).addEventListener(k==='q'?'input':'change',list));$('reset').addEventListener('click',()=>{$('q').value='';$('kind').value='all';$('media').value='all';$('source').value='all';list();$('q').focus()});$('guide-button').addEventListener('click',()=>copy(guide));$('copy-prompt').addEventListener('click',()=>{if(selected)copy(selected.prompt)});$('combo-generate').addEventListener('click',showCombo);
 $('combo-close').addEventListener('click',()=>{$('combo-panel').hidden=true;$('combo-generate').setAttribute('aria-expanded','false');if(!$('combo-generate').disabled)$('combo-generate').focus();else $('q').focus()});
 $('combo-clear').addEventListener('click',()=>{comboIds.clear();syncCombo()});
 $('combo-project').addEventListener('input',()=>{$('combo-output').value=comboIds.size>=2?combinePrompt(comboRows(),$('combo-project').value,comboPrimary):''});
 $('combo-primary').addEventListener('change',()=>{comboPrimary=$('combo-primary').value;syncCombo()});
 $('combo-copy').addEventListener('click',()=>{if(comboIds.size>=2)copy($('combo-output').value)});
 $('detail-combo-check').addEventListener('change',e=>{if(selected)setCombo(selected.id,e.target.checked)});
-window.addEventListener('hashchange',route);fetch('./designs.json?v=ref6').then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(x=>{data=x;restoreCombo();$('count').textContent=data.length;list();syncCombo();route()}).catch(()=>{$('result-count').textContent='データの読み込みに失敗しました。再読み込みしてください。'});
+window.addEventListener('hashchange',route);fetch('./designs.json?v=ref6').then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(x=>{data=x;restoreCombo();renderPresets();$('count').textContent=data.length;list();syncCombo();route()}).catch(()=>{$('result-count').textContent='データの読み込みに失敗しました。再読み込みしてください。'});
 
