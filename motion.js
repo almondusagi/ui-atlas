@@ -46,6 +46,78 @@ quality(c,t){let tier=t<1.7?3:t<3.25?1:3, fps=t<1.7?60:t<3.25?40:60;label(c,'QUA
 hold(c,t){label(c,'HOLD TO CONFIRM',320,64,24,G);let p=t<.8?0:t<1.4?(t-.8):t<1.7?0:clamp((t-1.7)/1);box(c,175,145,290,65,32,'#593649','#ef9994');c.save();c.beginPath();c.roundRect(175,145,290,65,32);c.clip();c.fillStyle='#a76466';c.fillRect(175,145,290*p,65);c.restore();label(c,p===1?'CONFIRMED':'PRESS & HOLD',320,178,20,WHITE);label(c,t<1.7?'Release cancels':p===1?'Only one commit':'Continue holding',320,245,17,C);if(t>.8&&p<1)cursor(c,374,184)},
 landscape(c,t){label(c,'SAFE LANDSCAPE',320,64,25,G);let e=E((t-.6)/.85),a=(1-e)*Math.PI/2;c.save();c.translate(320,192);c.rotate(a);box(c,-149,-78,298,156,18,'#07121e','#96afc4');box(c,-137,-65,274,130,9,'#1b394d');box(c,-124,-53,42,10,3,C);label(c,'HUD',0,-43,13);circ(c,-95,40,19,'#304f65',B);circ(c,95,40,19,'#304f65',G);c.strokeStyle=G;c.setLineDash([5,5]);c.strokeRect(-124,-53,248,106);c.setLineDash([]);label(c,'SAFE AREA',0,0,18,C);c.restore()}
 };
+// Reward studies: original abstract UI, no external media. All timing is a design example.
+function dpHeader(c,title,subtitle){label(c,title,320,63,24,WHITE);label(c,subtitle,320,87,13,C)}
+function dpFoot(c,txt){label(c,txt,320,333,13,'#b9c9dd')}
+function dpPanel(c,x,y,w,h,title){box(c,x,y,w,h,12,'#122138','#365470');label(c,title,x+w/2,y+22,15,WHITE)}
+function dpBeat(c,x,y,ct,i,strength=1,col=C){
+ const a=Math.max(0,ct),pulse=ct>=0&&ct<.40?Math.exp(-a*11)*Math.cos(a*18):0;
+ const rr=22*(1-.13*pulse)+strength*3; 
+ circ(c,x,y,rr,'#1c3b50',col);diamond(c,x,y,9+strength*2,col);if(ct>=0){ring(c,x,y,rr+Math.min(a,.8)*70,(1-clamp(a/.65))*.9,col);spark(c,x,y,ct,Math.round(4+strength*7),col,25+strength*22)}
+}
+function dpTimeline(c,x,y,w,t,beats,hit=3.05){
+ line(c,x,y,x+w,y,'#426279',2);
+ for(let i=0;i<beats.length;i++){let q=beats[i],X=x+(i/(beats.length-1))*w,active=t>=q;
+ circ(c,X,y,active?6:4,active?C:'#324c63',active?C:'#6d869b');label(c,String(i+1),X,y+17,11,active?C:'#8da4b7'); if(!active&&t>=q-.26)ring(c,X,y,7+5*sin((q-t)/.26*Math.PI),.8,G)
+ }
+}
+renderers.dppattern=function(c,t){
+ dpHeader(c,'PREDICTABLE PULSE','A familiar rule creates expectation');
+ dpPanel(c,60,107,520,198,'REPEAT THE SAME RESPONSE');
+ const beats=[.65,1.45,2.25,3.05];
+ for(let i=0;i<beats.length;i++){const x=130+i*126,dt=t-beats[i];dpBeat(c,x,204,dt,i,1,dt>=0?C:'#607c94');if(dt<0&&dt>-.35){let p=1-(beats[i]-t)/.35;ring(c,x,204,40-12*p,.5+p*.4,G)}}
+ dpTimeline(c,130,271,378,t,beats);dpFoot(c,t<.65?'NOTICE THE RULE':t<3.05?'SAME INPUT  /  SAME RESPONSE':'PATTERN LEARNED  •  4 / 4')
+}
+renderers.dpdeviation=function(c,t){
+ dpHeader(c,'SMART VARIATION','Same result  •  one changed accent');
+ const beat=[.55,1.35,2.15,2.95];
+ [0,1].forEach(k=>{let x=32+k*296;dpPanel(c,x,107,280,199,k?'LOCAL VARIATION':'UNCHANGED');for(let i=0;i<4;i++){const px=x+42+i*65,dt=t-beat[i];let col=k&&i===3?G:C;let early=k&&i===3&&dt>=-.13&&dt<0;if(early){glow(c,px,204,37,G,.75);ring(c,px,204,32,.7,G)}
+ let strength=k&&i===3?2.8:.45;dpBeat(c,px,204,dt,i,strength,dt>=0?col:'#61788d');}
+ dpTimeline(c,x+42,272,195,t,beat);if(t>=2.95){label(c,'4 / 4',x+140,152,18,C);if(k)spark(c,x+237,204,t-2.95,17,G,55)}});
+ dpFoot(c,'KEEP THE BEAT  /  CHANGE ONE DETAIL')
+}
+renderers.dpanticip=function(c,t){
+ dpHeader(c,'ANTICIPATION ARC','Progress tells us what is coming');
+ dpPanel(c,53,101,534,205,'');
+ let f=clamp((t-.25)/2.10),p=E(f),end=t>=2.35;
+ const X=320,Y=192;
+ for(let i=0;i<7;i++){let a=i*TAU/7-.9,r=85-53*p;let x=X+cos(a)*r,y=Y+sin(a)*r;line(c,X,Y,x,y,end?'#705e42':'#4a647e',1.3);glow(c,x,y,14,C,.4+p*.25);diamond(c,x,y,6+p*2,end?G:C,a)}
+ glow(c,X,Y,80,G,.20+.5*p);ring(c,X,Y,31+5*sin(t*6)*(end?0:f),.4+p*.5,G);diamond(c,X,Y,15+p*13,end?G:C,t*.4*(1-f));if(end)spark(c,X,Y,t-2.35,27,G,95);
+ bar(c,150,274,340,9,f,end?G:C);label(c,end?'READY  •  COMPLETE':Math.round(f*100)+'% CHARGED',320,257,13,end?G:C);dpFoot(c,end?'OUTCOME CONFIRMED':'REAL PROGRESS  →  PREDICTABLE ARRIVAL')
+}
+renderers.dprelease=function(c,t){
+ dpHeader(c,'SYNCED DROP','Build  →  quiet  →  release');
+ let f=clamp((t-.25)/1.45),wait=t>=1.70&&t<1.92,r=clamp((t-1.92)/.23),d=t-2.15,amp=d>=0?Math.exp(-d*5)*sin(d*29)*16:0;
+ let offset=170*(1-E(f))+(wait?25*E((t-1.70)/.22):0)-7*E(r);
+ if(t>=1.92)offset=(1-E(r))*25;
+ const quiet=wait?.18:1;
+ dpPanel(c,78,103,484,207,'');
+ c.save();c.translate(amp,-amp*.42);let sc=d>=0?1+.21*Math.exp(-d*5)*Math.sin(d*25):.84+.13*E(f)+.03*E(r);
+ let ang=d>=0?Math.sin(d*24)*Math.exp(-d*5)*.07:-(1-E(f))*.18;
+ c.save();c.globalAlpha=quiet;let drift=d>=0?Math.exp(-d*4)*Math.sin(d*22)*14:0;for(let k of [-1,1]){c.save();c.translate(320+k*(9+offset*.65+drift),193+k*offset*.15);c.rotate(k*(offset*.0014+(d>=0?Math.exp(-d*4)*Math.sin(d*23)*.12:0)));box(c,-82,-63,164,126,16,'#253b58','#5c7795');c.restore()}c.restore();
+ c.save();c.translate(320+offset,193-offset*.24);c.rotate(ang);c.scale(sc,sc);glow(c,0,0,87,G,wait?.08:d>=0?.70*Math.exp(-d*1.7)+.18:.12+.2*f);box(c,-65,-55,130,116,14,'#20354d',d>=0?G:C);diamond(c,0,-6,25,d>=0?G:C,ang);label(c,d>=0?'FORGED':'CORE',0,39,15,d>=0?G:WHITE);c.restore();
+ if(d>=0){for(let i=0;i<9;i++){let a=i*TAU/9,q=E(d/.55);c.save();c.globalAlpha=(1-q)*.7;line(c,320+cos(a)*55,193+sin(a)*55,320+cos(a)*(75+q*100),193+sin(a)*(75+q*80),G,3);c.restore()}spark(c,320,193,d,32,G,149)}
+ c.restore();
+ label(c,d>=0?'REWARD  +1':wait?'HOLD':t>=1.92?'RELEASE':'APPROACH',320,284,16,d>=0?G:C);dpFoot(c,d>=0?'ONE PEAK  •  SHARED EVENT  •  DECAY':'APPROACH  /  PAUSE  /  RETURN')
+}
+renderers.dpdecay=function(c,t){
+ dpHeader(c,'CONTRAST & DECAY','Constant intensity versus meaningful contrast');
+ const beats=[.65,1.45,2.25,3.05];
+ for(let i=0;i<2;i++){let x=32+296*i;dpPanel(c,x,107,280,198,i?'TIERED INTENSITY':'ALWAYS MAXIMUM');
+ let n=beats.filter(v=>v<=t).length,latest=n?beats[n-1]:-99,dt=t-latest,str=i?(n===4?3.2:.42):3.2,col=i&&n<4?C:G;let amp=dt>=0&&dt<1?str*4*Math.exp(-dt*5)*sin(dt*31):0;
+ c.save();c.translate(amp,0);glow(c,x+140,202,82,col,dt>=0&&dt<1?.25*str*Math.exp(-dt*4):.12);dpBeat(c,x+140,204,dt,n,str,col);if(n&&dt>=0&&dt<.9)spark(c,x+140,204,dt,Math.round(str*7),col,25+str*21);c.restore();
+ label(c,n===4?'MILESTONE':n+' / 4',x+140,151,16,n===4?G:C);dpTimeline(c,x+42,270,196,t,beats);
+ }
+ dpFoot(c,t>=3.75?'SETTLE  /  PRESERVE LEGIBILITY':'SAME ACHIEVEMENTS  •  DIFFERENT EMPHASIS')
+}
+renderers.dpmotif=function(c,t){
+ const stage=t<1.75?0:t<3.45?1:2,ct=t-[0,1.75,3.45][stage],p=E(ct/.40),complete=t>4.8;dpHeader(c,'RETURNING MOTIF','One visual identity across three states');
+ dpPanel(c,74,107,492,205,['START','ACTION','CLEAR'][stage]);let X=320,Y=195;glow(c,X,Y,92,stage===2?G:C,.20+.20*Math.exp(-ct*3));
+ for(let i=0;i<3;i++){let a=i*TAU/3-Math.PI/2,x=X+cos(a)*(45+45*(1-p)),y=Y+sin(a)*(45+45*(1-p));let X2=X+cos(a+TAU/3)*(45+45*(1-p)),Y2=Y+sin(a+TAU/3)*(45+45*(1-p));line(c,x,y,X2,Y2,stage===2?G:'#608092',2);diamond(c,x,y,9+3*p,stage===2?G:C,a)}
+ diamond(c,X,Y,18,stage===2?G:C);if(stage===2&&!complete)spark(c,X,Y,ct,24,G,110);if(stage===1)ring(c,X,Y,50+14*Math.sin(ct*5),.4,C);
+ label(c,complete?'CHECKPOINT COMPLETE':['READY','MATCHED RESPONSE','REWARD CONFIRMED'][stage],320,281,16,stage===2?G:C);dpFoot(c,complete?'END  •  NO FORCED LOOP':'FAMILIAR SHAPE  /  NEW MEANING')
+}
+
 function draw(c,key,t,input){base(c,t,key.toUpperCase());let fn=renderers[key];if(fn)fn(c,t,input);else if(key==='threshold'){let p=clamp((t-.3)/2.2);bar(c,90,150,460,28,p,C);label(c,Math.round(p*25)+' / 25',320,110,29);spark(c,320,166,t-2.5,30,G,180);if(t>=2.5)card(c,320,252,100,105,'REWARD','+1',G)}else if(key==='skill'){renderers.starpath(c,t)}else if(key==='impact'){card(c,320,173,150,190,'STARDUST','REWARD',G);spark(c,320,173,t-1,30,G,170)}}
 function mount(host,d,interactive=true){const key=d.preview.split(':')[1],canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;canvas.className='motion-canvas';canvas.setAttribute('aria-label',d.name+'の動きのプレビュー');host.append(canvas);const c=canvas.getContext('2d'),dur=d.duration||4;let time=key==='logo'?2.2:key==='cards'?1.2:key==='parallax'?1:Math.min(dur*.62,2.4), raf=0;draw(c,key,time);if(!interactive)return;const controls=document.createElement('div');controls.className='motion-controls';const play=document.createElement('button');play.type='button';play.className='button outline';play.textContent='▶ 再生';const range=document.createElement('input');range.type='range';range.min='0';range.max=String(dur);range.step='.01';range.value=String(time);range.setAttribute('aria-label','演出の時間');const clock=document.createElement('span');clock.className='small';clock.textContent=time.toFixed(1)+'秒';controls.append(play,range,clock);host.append(controls);let start=0,running=false,px=0,py=0,tx=0,ty=0,pt=0;
 function paint(v,inp){time=v;draw(c,key,v,inp);range.value=String(v);clock.textContent=v.toFixed(1)+'秒'}
