@@ -10,3 +10,14 @@
 .motion-controls .button{white-space:nowrap}
 .impact-note{padding:var(--s4)}
 @media(max-width:599px){.motion-controls{grid-template-columns:1fr auto}.motion-controls .button{grid-column:1/-1}}
+
+/* Design mixer uses the existing spacing and color tokens. */
+.combo-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px #18243116;padding:var(--s3) var(--s4);margin:var(--s4) 0;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.combo-bar strong{color:var(--primary);font-variant-numeric:tabular-nums}.combo-actions{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.combo-choice{display:flex;align-items:center;gap:var(--s2);min-height:48px;border:1px solid var(--border);border-radius:8px;padding:var(--s2) var(--s3);font-size:.875rem;font-weight:650;cursor:pointer;background:var(--surface);color:var(--text)}
+.combo-choice input{appearance:auto;width:20px;height:20px;min-height:0;min-width:20px;padding:0;margin:0;accent-color:var(--primary);cursor:pointer}
+.combo-choice:has(input:checked){background:var(--tint);border-color:var(--primary);color:var(--primary)}.card.combo-picked{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.combo-bar button:disabled,.combo-panel button:disabled{opacity:.5;cursor:not-allowed}.combo-panel{margin-bottom:var(--s6);scroll-margin-top:var(--s24);display:grid;gap:var(--s4)}.combo-panel .section-head{margin:0}.combo-selected{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.combo-chip{min-height:48px;max-width:100%;background:var(--tint);border:1px solid var(--primary);border-radius:8px;padding:var(--s2) var(--s3);color:var(--primary);font-size:.875rem;font-weight:650;overflow-wrap:anywhere}
+.combo-chip:hover{background:#d0e8df}.combo-label{display:grid;gap:var(--s2);font-weight:650;font-size:.875rem;min-width:0}.combo-label textarea{font-weight:400}.combo-panel #combo-copy{justify-self:start}
+@media(max-width:599px){.combo-bar{padding:var(--s2) var(--s3);gap:var(--s2)}.combo-bar .combo-actions{width:100%}.combo-bar .button{flex:1;font-size:.875rem;padding-inline:var(--s2)}.combo-panel{scroll-margin-top:var(--s24)}.combo-panel #combo-copy{width:100%}}
