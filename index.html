@@ -14,6 +14,7 @@
     />
     <link rel="stylesheet" href="style.css?v=study2" />
     <link rel="stylesheet" href="incremental.css?v=inc1" />
+    <link rel="stylesheet" href="sets.css?v=lab3" />
   </head>
   <body>
     <a class="skip" href="#catalog">図鑑へ移動</a>
@@ -28,7 +29,7 @@
           target="_blank"
           >出典と改訂記録 ↗</a
         >
-        <a class="button outline" href="designs.json?v=study2" download="designs.json">JSONを保存</a>
+        <a class="button outline" href="designs.json?v=lab3" download="designs.json">JSONを保存</a>
       </div>
     </header>
     <main>
@@ -38,6 +39,7 @@
           <h1>動きと手応えで選ぶ、<br />UIデザイン図鑑。</h1>
           <p>押した瞬間の反発から、報酬が届くまで。<br />デモで違いを比べて、次の画面の制作指示に。</p>
           <a class="button primary" href="#catalog">図鑑を見る</a>
+          <a class="set-open" href="#sets">Web・アプリの比較セット <span aria-hidden="true">→</span></a>
           <a class="ix-link" href="#incremental"
             >インクリゲームの操作を試す <span aria-hidden="true">→</span></a
           >
@@ -83,6 +85,25 @@
           >
           <div id="preset-grid" class="preset-grid"></div>
         </details>
+        <section id="set-bar" hidden aria-labelledby="set-bar-title">
+          <div>
+            <h3 id="set-bar-title" tabindex="-1">Web・アプリの比較セット</h3>
+            <p>
+              12セット・41案。案を切り替えるとデモと制作指示が連動します。
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://github.com/almondusagi/ui-atlas/blob/main/SOURCES.md"
+                >11サイトの調査記録 ↗</a
+              >
+            </p>
+          </div>
+          <label
+            >参考サイト<select id="set-source">
+              <option value="all">全サイト</option>
+            </select></label
+          >
+        </section>
         <div class="filters" id="filters">
           <label for="q">キーワード<input id="q" type="search" placeholder="例　長押し 採掘、HP、ID" /></label>
           <label for="purpose"
@@ -102,6 +123,7 @@
           <label for="source"
             >参考作品・テーマ<select id="source">
               <option value="all">すべて</option>
+              <option value="sets">Web・アプリの比較セット</option>
               <option value="web">基盤・Webサイト</option>
               <option value="incremental">インクリゲーム・操作と質感</option>
               <option value="click">Click the Button</option>
@@ -165,7 +187,7 @@
           </div>
           <div id="combo-selected" class="combo-selected" aria-label="選択済みデザイン"></div>
           <details class="chosen" id="mix-compare">
-            <summary>選んだ項目の役割を見比べる</summary>
+            <summary>役割を見比べる・比較案を変更する</summary>
             <ul id="compare-list"></ul>
           </details>
           <label class="combo-label" for="combo-project"
@@ -190,7 +212,9 @@
             ></textarea>
           </label>
           <button type="button" id="combo-copy" class="button primary" disabled>まとめてコピー</button>
-          <p class="small">絞り込みを変えても選択は残ります。保存対象は選択したIDと主軸だけです。</p>
+          <p class="small">
+            絞り込みを変えても選択は残ります。選択した項目・比較案・主軸のIDだけを保存します。
+          </p>
         </section>
 
         <div id="cards" class="cards"></div>
@@ -217,6 +241,19 @@
           </div>
           <a class="button outline" href="#prompt-panel" id="prompt-jump">制作プロンプトへ ↓</a>
         </div>
+        <section id="set-options" aria-labelledby="set-options-title" hidden>
+          <div class="set-option-head">
+            <h2 id="set-options-title">比較する案</h2>
+            <a href="#sets">比較セット一覧へ →</a>
+          </div>
+          <div id="set-option-group" role="group" aria-labelledby="set-options-title"></div>
+          <div class="set-use-row">
+            <span id="set-use" role="status"></span
+            ><button type="button" class="button outline" id="set-apply" hidden>
+              この案を組み合わせに反映
+            </button>
+          </div>
+        </section>
         <nav id="ix-nav" class="ix-nav" aria-label="インクリゲームの操作デモ" hidden></nav>
         <div class="detail-grid">
           <article class="panel study-demo">
@@ -255,6 +292,7 @@
           <div class="section-head">
             <div>
               <span class="kicker">BUILD</span>
+              <span id="set-prompt-name" class="kicker" hidden></span>
               <h2 id="prompt-heading" tabindex="-1">制作プロンプト</h2>
               <p>対象の画面名を入れると、適用箇所と合格条件を含む指示になります。</p>
             </div>
@@ -327,6 +365,7 @@
     <div role="status" class="toast" id="toast" hidden></div>
     <script src="motion.js?v=study2" defer></script>
     <script src="incremental.js?v=study2" defer></script>
-    <script src="app.js?v=study2" defer></script>
+    <script src="sets.js?v=lab3" defer></script>
+    <script src="app.js?v=lab3" defer></script>
   </body>
 </html>

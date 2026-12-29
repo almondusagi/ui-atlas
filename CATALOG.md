@@ -1,6 +1,6 @@
 # UI Atlas ─ 制作のための索引と改訂記録
 
-[図鑑で探す](https://almondusagi.github.io/ui-atlas/#catalog)　・　[操作の手引き](README.md)　・　[全項目のデータ](designs.json)
+[図鑑で探す](https://almondusagi.github.io/ui-atlas/#catalog)　・　[Web・アプリの比較セット](https://almondusagi.github.io/ui-atlas/#sets)　・　[11サイトの調査記録](SOURCES.md)　・　[操作の手引き](README.md)　・　[全項目のデータ](designs.json)
 
 ## 目的から探す
 
@@ -12,19 +12,23 @@
 
 | 制作の目的 | 詳細ページ |
 | --- | --- |
-| 配置と読みやすさ（6） | [共通の余白・列・文字](https://almondusagi.github.io/ui-atlas/#foundation-01) ・ [管理画面の配色](https://almondusagi.github.io/ui-atlas/#mori-01) ・ [装飾枠](https://almondusagi.github.io/ui-atlas/#da-panels) ・ [間隔と浮き上がり](https://almondusagi.github.io/ui-atlas/#ref-spacing) ・ [表示密度](https://almondusagi.github.io/ui-atlas/#ref-toggle) ・ [カードの幅配分](https://almondusagi.github.io/ui-atlas/#ref-columns) |
-| 探す・選ぶ（7） | [一覧の検索](https://almondusagi.github.io/ui-atlas/#filter-01) ・ [分岐と合流](https://almondusagi.github.io/ui-atlas/#skill-01) ・ [三択の登場](https://almondusagi.github.io/ui-atlas/#da-cards) ・ [収納先への移動](https://almondusagi.github.io/ui-atlas/#da-suck) ・ [ナビの現在地](https://almondusagi.github.io/ui-atlas/#ref-nav) ・ [詳細の展開](https://almondusagi.github.io/ui-atlas/#ref-expand) ・ [道具の固定枠](https://almondusagi.github.io/ui-atlas/#inc-slots) |
-| 導入と画面遷移（5） | [素材の変形](https://almondusagi.github.io/ui-atlas/#morph-01) ・ [動く言葉](https://almondusagi.github.io/ui-atlas/#type-01) ・ [一本線の入口](https://almondusagi.github.io/ui-atlas/#line-01) ・ [タイトル文字](https://almondusagi.github.io/ui-atlas/#da-logo) ・ [風の場面転換](https://almondusagi.github.io/ui-atlas/#da-wipe) |
+| 配置と読みやすさ（7） | [共通の余白・列・文字](https://almondusagi.github.io/ui-atlas/#foundation-01) ・ [管理画面の配色](https://almondusagi.github.io/ui-atlas/#mori-01) ・ [装飾枠](https://almondusagi.github.io/ui-atlas/#da-panels) ・ [間隔と浮き上がり](https://almondusagi.github.io/ui-atlas/#ref-spacing) ・ [表示密度](https://almondusagi.github.io/ui-atlas/#ref-toggle) ・ [カードの幅配分](https://almondusagi.github.io/ui-atlas/#ref-columns) ・ [最初の一画面と主役の配置](https://almondusagi.github.io/ui-atlas/#web-hero) |
+| 探す・選ぶ（8） | [一覧の検索](https://almondusagi.github.io/ui-atlas/#filter-01) ・ [分岐と合流](https://almondusagi.github.io/ui-atlas/#skill-01) ・ [三択の登場](https://almondusagi.github.io/ui-atlas/#da-cards) ・ [収納先への移動](https://almondusagi.github.io/ui-atlas/#da-suck) ・ [ナビの現在地](https://almondusagi.github.io/ui-atlas/#ref-nav) ・ [詳細の展開](https://almondusagi.github.io/ui-atlas/#ref-expand) ・ [道具の固定枠](https://almondusagi.github.io/ui-atlas/#inc-slots) ・ [次の行動を伝えるCTA](https://almondusagi.github.io/ui-atlas/#web-cta) |
+| 導入と画面遷移（6） | [素材の変形](https://almondusagi.github.io/ui-atlas/#morph-01) ・ [動く言葉](https://almondusagi.github.io/ui-atlas/#type-01) ・ [一本線の入口](https://almondusagi.github.io/ui-atlas/#line-01) ・ [タイトル文字](https://almondusagi.github.io/ui-atlas/#da-logo) ・ [風の場面転換](https://almondusagi.github.io/ui-atlas/#da-wipe) ・ [ページをつなぐ順序](https://almondusagi.github.io/ui-atlas/#web-path) |
 | 進捗と状態表示（10） | [道に沿う進捗](https://almondusagi.github.io/ui-atlas/#journey-01) ・ [到達と繰り越し](https://almondusagi.github.io/ui-atlas/#threshold-01) ・ [起動中の表示](https://almondusagi.github.io/ui-atlas/#da-boot) ・ [星図を伝う光](https://almondusagi.github.io/ui-atlas/#da-starpath) ・ [HPの残像](https://almondusagi.github.io/ui-atlas/#da-hp) ・ [経験値の予告](https://almondusagi.github.io/ui-atlas/#da-xp) ・ [再使用の残秒](https://almondusagi.github.io/ui-atlas/#da-cooldown) ・ [通知の優先度](https://almondusagi.github.io/ui-atlas/#da-notice) ・ [収束の予兆](https://almondusagi.github.io/ui-atlas/#dp-anticip) ・ [桁送り](https://almondusagi.github.io/ui-atlas/#inc-digits) |
-| 押し心地と入力（7） | [クリックの反発](https://almondusagi.github.io/ui-atlas/#juice-01) ・ [開始ボタン](https://almondusagi.github.io/ui-atlas/#da-play) ・ [案内役](https://almondusagi.github.io/ui-atlas/#da-mascot) ・ [命中と停止](https://almondusagi.github.io/ui-atlas/#da-hit) ・ [反応のリズム](https://almondusagi.github.io/ui-atlas/#dp-pattern) ・ [押し心地の材質](https://almondusagi.github.io/ui-atlas/#inc-press) ・ [連続採掘](https://almondusagi.github.io/ui-atlas/#inc-hold) |
+| 押し心地と入力（8） | [クリックの反発](https://almondusagi.github.io/ui-atlas/#juice-01) ・ [開始ボタン](https://almondusagi.github.io/ui-atlas/#da-play) ・ [案内役](https://almondusagi.github.io/ui-atlas/#da-mascot) ・ [命中と停止](https://almondusagi.github.io/ui-atlas/#da-hit) ・ [反応のリズム](https://almondusagi.github.io/ui-atlas/#dp-pattern) ・ [押し心地の材質](https://almondusagi.github.io/ui-atlas/#inc-press) ・ [連続採掘](https://almondusagi.github.io/ui-atlas/#inc-hold) ・ [アイコンの線・面・反応](https://almondusagi.github.io/ui-atlas/#web-icon) |
 | 報酬と達成感（11） | [単品の報酬](https://almondusagi.github.io/ui-atlas/#reward-01) ・ [衝撃の伝播](https://almondusagi.github.io/ui-atlas/#impact-01) ・ [段階的な開封](https://almondusagi.github.io/ui-atlas/#da-chest) ・ [複数結果の見せ方](https://almondusagi.github.io/ui-atlas/#da-reveal) ・ [合成](https://almondusagi.github.io/ui-atlas/#da-fusion) ・ [集計と新記録](https://almondusagi.github.io/ui-atlas/#da-results) ・ [ドロップ回収](https://almondusagi.github.io/ui-atlas/#da-magnet) ・ [節目の変化](https://almondusagi.github.io/ui-atlas/#dp-deviation) ・ [溜めと解放](https://almondusagi.github.io/ui-atlas/#dp-release) ・ [強弱と余韻](https://almondusagi.github.io/ui-atlas/#dp-decay) ・ [共通の記号](https://almondusagi.github.io/ui-atlas/#dp-motif) |
-| 質感と奥行き（5） | [風](https://almondusagi.github.io/ui-atlas/#da-wind) ・ [視差](https://almondusagi.github.io/ui-atlas/#da-parallax) ・ [背景の光](https://almondusagi.github.io/ui-atlas/#da-pulse) ・ [粒状の波](https://almondusagi.github.io/ui-atlas/#ref-wave) ・ [箔の反射](https://almondusagi.github.io/ui-atlas/#inc-foil) |
-| 誤操作・負荷対策（4） | [負荷と演出量](https://almondusagi.github.io/ui-atlas/#da-quality) ・ [長押し確認](https://almondusagi.github.io/ui-atlas/#da-hold) ・ [画面の向き](https://almondusagi.github.io/ui-atlas/#da-landscape) ・ [転生の確認](https://almondusagi.github.io/ui-atlas/#inc-prestige) |
+| 質感と奥行き（7） | [風](https://almondusagi.github.io/ui-atlas/#da-wind) ・ [視差](https://almondusagi.github.io/ui-atlas/#da-parallax) ・ [背景の光](https://almondusagi.github.io/ui-atlas/#da-pulse) ・ [粒状の波](https://almondusagi.github.io/ui-atlas/#ref-wave) ・ [箔の反射](https://almondusagi.github.io/ui-atlas/#inc-foil) ・ [立体カードと映像の構図](https://almondusagi.github.io/ui-atlas/#web-depth) ・ [焦点に反応する作品の壁](https://almondusagi.github.io/ui-atlas/#web-lens) |
+| 誤操作・負荷対策（5） | [負荷と演出量](https://almondusagi.github.io/ui-atlas/#da-quality) ・ [長押し確認](https://almondusagi.github.io/ui-atlas/#da-hold) ・ [画面の向き](https://almondusagi.github.io/ui-atlas/#da-landscape) ・ [転生の確認](https://almondusagi.github.io/ui-atlas/#inc-prestige) ・ [入力から変更案を確かめる](https://almondusagi.github.io/ui-atlas/#web-draft) |
 | 生産と資源管理（6） | [まとめ買い](https://almondusagi.github.io/ui-atlas/#inc-bulk) ・ [補充と搬出](https://almondusagi.github.io/ui-atlas/#inc-reserve) ・ [工程の詰まり](https://almondusagi.github.io/ui-atlas/#inc-flow) ・ [制作予約](https://almondusagi.github.io/ui-atlas/#inc-queue) ・ [自動運転](https://almondusagi.github.io/ui-atlas/#inc-auto) ・ [放置収益](https://almondusagi.github.io/ui-atlas/#inc-offline) |
 
-## 11種類の組み合わせ
+## Webとアプリの比較セット
 
-テンプレート名を開くと候補に移動します。適用するまで選択は変わりません。セットと選択が完全に一致すると、個別の指示に次の流れと仕上げの確認が加わります。項目を入れ替えた場合は、新しい組に応じて重複する動きや処理の分け方を表示します。
+[一覧で見る](https://almondusagi.github.io/ui-atlas/#sets)と、同じ題材で使い分ける12セット・41案を試せます。[サイトごとの調査結果と全案へのリンク](SOURCES.md)も用意しました。見出し、一覧、管理画面、数字、場面転換の5件は「元のデモ」へ切り替えられます。
+
+## 14種類の組み合わせ
+
+テンプレート名を開くと候補に移動します。適用するまで選択は変わりません。項目と比較案の両方がテンプレートに一致すると、個別の指示に次の流れと仕上げの確認が加わります。項目を入れ替えた場合は、新しい組に応じて重複する動きや処理の分け方を表示します。
 
 | テンプレート | 操作の流れ | 組み合わせてからの確認 |
 | --- | --- | --- |
@@ -39,6 +43,9 @@
 | [指に馴染むインクリゲーム](https://almondusagi.github.io/ui-atlas/#preset-incremental)（5件） | 押す → 採る → 買う → 自動化する | 単発から長押しへ移り、節目購入後に自動運転を切り替えても二重加算や巻き戻りがないか試す。 |
 | [生産ラインの最適化](https://almondusagi.github.io/ui-atlas/#preset-factory)（4件） | 詰まりを見つける → 在庫を守る → 制作を予約 | 下限付近で予約と取消を繰り返し、倉庫・予約・完成品の数量と固定枠を照合する。 |
 | [放置からの復帰と転生](https://almondusagi.github.io/ui-atlas/#preset-return)（4件） | 明細を読む → 受け取る → 次の周回を選ぶ | 受取後に転生確認を取り消し、報酬が一度だけ残り資産が初期化されていないか試す。 |
+| [新作の紹介ページ](https://almondusagi.github.io/ui-atlas/#preset-release)（4件） | 冒頭で伝える → 詳細を見る → 試す | 狭い画面で見出しを二行にし、下見から戻って開始しても二重に進まないか試す。 |
+| [作品を見せるギャラリー](https://almondusagi.github.io/ui-atlas/#preset-exhibit)（4件） | 絞る → 焦点を移す → 単独展示へ | 動きを抑えた状態とキー操作で同じ作品を選び、閉じた後に絞り込みと位置が残るか試す。 |
+| [初回設定とやり直し](https://almondusagi.github.io/ui-atlas/#preset-setup)（4件） | 段階を示す → 値を選ぶ → 変更を確認 | 途中で前の段へ戻り、5分と60分での適用と取り消しを試す。 |
 
 ## 出典と図鑑の作例を読み分ける
 
@@ -52,10 +59,22 @@
 | 報酬演出・強弱とリズム（6件） | [報酬予測](https://pubmed.ncbi.nlm.nih.gov/9054347/)、[音楽のリズム](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0094446)、[音楽体験の予期とピーク](https://pubmed.ncbi.nlm.nih.gov/21217764/)、[記憶に残る旋律](https://pure.au.dk/portal/en/publications/dissecting-an-earworm-melodic-features-and-song-popularity-predic/)に関する研究の要旨などを参照しました。視覚への応用は設計仮説です。参考動画は過去の文字起こしに関する記録だけで、今回は映像・音声を再確認できていません。 |
 | 録画からの着想（6件） | [元投稿として記録されたリンク](https://x.com/blackright0/status/2136452638153589164/video/1)と過去のメモを保存しました。元投稿と録画の映像を今回再確認できていません。旧記録の時刻と各社名は観察箇所の手がかりです。各社の公式資料はレイアウトや余白など関連する原則を調べるために併記しています。 |
 | インクリゲーム・操作と質感（12件） | [タッチ時の反応](https://developer.apple.com/videos/play/meet-with-apple/243/)、[物流の上下限](https://www.factorio.com/blog/post/fff-338)、[一括購入の計算](https://www.kongregate.com/en/pages/the-math-of-idle-games-part-i)などを参照しました。デモの材質、押し込み量、速度や経済設定は比較用です。実際のゲームデータは変更しません。 |
+| Web・アプリの比較セット（追加7件と拡充5件） | [11サイトの確認内容、採用と統合の理由、未確認点](SOURCES.md)をまとめました。各案の技術資料は詳細ページの出典にあります。 |
+
+項目と比較セットを合わせ、出典URLは重複を除いて160件です。
+
+## 今回の比較セットの確認範囲
+
+- [追加前の61件](https://github.com/almondusagi/ui-atlas/tree/6ff2d8086d13f8bf5246e07c0c3f16b771dbfe9a)の内容、動画、組み合わせを残しました。比較セットのデモは同じ題材で見比べられるように独自に作り、動画の見せ方は手動で時刻と画角を選べる操作例にしています。
+- 公開用ファイルで68件の表示と個別プロンプト、54本の動画、37件の時間操作、12セット全41案の切り替え、元の5例への復帰、11調査先の絞り込みを確認しました。テストではクリップボードに渡す内容を照合しました。
+- 2件の組み合わせ2,278通り、14テンプレート、全件の一括生成を検査しました。別々の比較セットから1案ずつ選ぶ766通りは、確認項目を含めた文と省いた文の両方を検査しました。保存済みの案、共有リンク、主軸の保持、元の案への変更も確認しました。
+- キー入力とタッチ相当の操作、動きを抑えた表示を確認しました。実機での操作感、利用者の選好、外部サービスの非公開部分は未検証です。
+
+## 前回の全体整理の記録（61件の時点）
 
 旧版の出典URLは57件すべて、元の項目に残しました。設計・技術資料24件と固定版のコードへの行指定リンク39件を加え、URLの重複を除くと120件です。リンク数は研究の数や検証済みの効果の数を表しません。
 
-## 統合と修正の理由
+### 統合と修正の理由
 
 [比較した旧版](https://github.com/almondusagi/ui-atlas/tree/1a0aabb8f5b6eed8d70d0e6b18dbefc9031f4ca2)から、項目・動画・テンプレートの削除はありません。ID、動画のパス、各テンプレートの構成項目を維持しました。似ていても入力条件、確認したい瞬間、参照元のどれかが異なる例は残し、同じ説明や処理を繰り返す部分を整理しました。
 
@@ -66,7 +85,7 @@
 - **制作指示**　全画面の列数は狭い幅から4・8・12列の順にそろえ、三枚のカード内で使う24分割と区別しました。出典の説明は詳細に集め、複合プロンプトでは共通指示を一度だけ記載します。11セットの既定文の最長は8,073文字から2,397文字になりました。制作対象は未入力、改訂版は各項目の合格条件を含む状態で比較しています。
 - **分類と選択**　制作物の中身とデモの形式を分け、録画の有無だけで「動画主体」にならないよう整理しました。別セットを追加しても選択中の主軸を保ちます。旧名やIDから引き続き探せます。
 
-## 動作の確認範囲
+### 全体整理時の動作の確認範囲
 
 - ChromeとEdgeの自動操作で、全61件の表示と個別プロンプト、54本の動画再生、37件の時間操作、検索・複数選択・選択の復元を確認しました。コピーはブラウザーから渡される文面を照合しました。
 - 2件ずつの組み合わせ1,830通り、11テンプレート、全61件の一括選択で生成文を検査しました。選択内容と指示の対応を確認した範囲で、各案を実際のゲームやサイトに組み込んだ評価は含みません。

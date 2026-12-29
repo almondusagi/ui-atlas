@@ -262,18 +262,289 @@ const presets=[
     "lead": "明細を読む → 受け取る → 次の周回を選ぶ",
     "note": "復帰時は受取だけで完了できるようにする。札の鑑賞は任意で、軽量時は反射を止める。転生は別画面に分け、受取後の最新値で前後を比較する。",
     "check": "受取後に転生確認を取り消し、報酬が一度だけ残り資産が初期化されていないか試す。"
+  },
+  {
+    "id": "release",
+    "title": "新作の紹介ページ",
+    "kind": "Web・告知",
+    "goal": "新作の特徴を伝え、体験まで案内するページ",
+    "ids": [
+      "web-hero",
+      "type-01",
+      "web-path",
+      "web-cta"
+    ],
+    "primary": "web-hero",
+    "lead": "冒頭で伝える → 詳細を見る → 試す",
+    "note": "冒頭のタイトルを一つにし、主操作と下見を一組にまとめる。詳細を経由する場合も最後の操作名と結果を統一する。",
+    "check": "狭い画面で見出しを二行にし、下見から戻って開始しても二重に進まないか試す。",
+    "choices": {
+      "type-01": "accent",
+      "web-hero": "split",
+      "web-path": "service",
+      "web-cta": "actions"
+    }
+  },
+  {
+    "id": "exhibit",
+    "title": "作品を見せるギャラリー",
+    "kind": "Web・展示",
+    "goal": "作品を絞り込み、選んだ作品だけを大きく見せるギャラリー",
+    "ids": [
+      "filter-01",
+      "web-lens",
+      "web-depth",
+      "da-wipe"
+    ],
+    "primary": "filter-01",
+    "lead": "絞る → 焦点を移す → 単独展示へ",
+    "note": "一覧では焦点への反応だけを使い、選んだ後に立体展示を開く。境界の演出は場面の切替時だけにし、同時に三つの動きを走らせない。",
+    "check": "動きを抑えた状態とキー操作で同じ作品を選び、閉じた後に絞り込みと位置が残るか試す。",
+    "choices": {
+      "filter-01": "palette",
+      "web-lens": "push",
+      "web-depth": "cover",
+      "da-wipe": "iris"
+    }
+  },
+  {
+    "id": "setup",
+    "title": "初回設定とやり直し",
+    "kind": "アプリ・設定",
+    "goal": "作業時間と表示を最初に設定し、後から変更できるアプリ",
+    "ids": [
+      "mori-01",
+      "web-icon",
+      "inc-digits",
+      "web-draft"
+    ],
+    "primary": "mori-01",
+    "lead": "段階を示す → 値を選ぶ → 変更を確認",
+    "note": "アイコンには操作名を添え、時間の入力は下書きに反映する。適用後だけ設定済みとし、取り消したときは時間と完了数を一緒に戻す。",
+    "check": "途中で前の段へ戻り、5分と60分での適用と取り消しを試す。",
+    "choices": {
+      "mori-01": "steps",
+      "web-icon": "tint",
+      "inc-digits": "wheel",
+      "web-draft": "point"
+    }
   }
 ];
+
+// Route, compare and save concrete examples independently of the source catalog.
+const choiceMap = new Map(),
+  setRoutes = new Map();
+let sampleState = {},
+  showingSets = false;
+const siteNames = [
+  'Godly / Recent',
+  'Neat Icons',
+  'Shotreel',
+  'Motion',
+  'Modulify',
+  'Wedoflow',
+  'Landdding',
+  'Wonderlist',
+  'The Internet Designs',
+  'CTA.gallery',
+  'Modulify Templates'
+];
+function defaultKey(d) {
+  return d.collection === 'studio' ? d.kit.variants[0].id : '';
+}
+function validKey(d, key) {
+  return d.kit?.variants.some((v) => v.id === key) ? key : defaultKey(d);
+}
+function optionDesign(d, key) {
+  if (!d.kit) return d;
+  const k = d.kit,
+    v = k.variants.find((item) => item.id === validKey(d, key));
+  if (!v) return d;
+  const shortName = k.title + '・' + v.label;
+  const address = 'set-' + d.id + '-' + v.id;
+  const prompt = [
+    '[制作する画面]の「' +
+      k.scope +
+      '」に、' +
+      k.title +
+      'の「' +
+      v.label +
+      '」案（' +
+      d.id.toUpperCase() +
+      '）を取り入れてください。',
+    v.rule,
+    '表現の例　' + v.visual,
+    k.guard,
+    '既存の機能と世界観を保ち、独自の素材を使う。狭い画面、キーボード、タッチ、動きの軽減に対応する。',
+    '合格条件　' + v.test,
+    '反映箇所と実際に試した結果、未確認点を報告してください。',
+    '設計例　https://almondusagi.github.io/ui-atlas/#' + address
+  ].join('\n');
+  const features = [
+    ['選ぶ目安', v.use],
+    ['組み立て方', v.rule],
+    ['見た目と動きの例', v.visual],
+    ['崩れやすいところ', k.guard]
+  ];
+  return {
+    ...d,
+    ...k,
+    id: d.id,
+    name: k.title,
+    shortName,
+    preview: 'kit:' + k.key,
+    mode: '操作デモ',
+    video: null,
+    status: '公開見本と独自案',
+    features,
+    rule: v.rule,
+    visual: v.visual,
+    test: v.test,
+    variant: v,
+    address,
+    prompt
+  };
+}
+function selectedDesign(d) {
+  return optionDesign(d, choiceMap.get(d.id));
+}
+function preferKit(d) {
+  return optionDesign(d, choiceMap.get(d.id) || d.kit.variants[0].id);
+}
+function kitSearch(k) {
+  if (!k) return '';
+  return [
+    k.title,
+    k.lead,
+    k.scope,
+    k.purpose,
+    k.why,
+    k.origin,
+    k.try,
+    k.guard,
+    k.kind,
+    k.limits,
+    ...k.media,
+    ...k.tags,
+    ...k.sites.map((n) => siteNames[n - 1]),
+    ...k.sources.map((row) => row[0]),
+    ...k.variants.flatMap((v) => [v.label, v.use, v.rule, v.visual, v.test])
+  ].join(' ');
+}
+function prepareKits() {
+  const kits = data.filter((d) => d.kit);
+  for (const d of kits) {
+    setRoutes.set('set-' + d.id, { d });
+    for (const v of d.kit.variants) setRoutes.set('set-' + d.id + '-' + v.id, { d, key: v.id });
+  }
+  siteNames.forEach((name, i) => {
+    const n = kits.filter((d) => d.kit.sites.includes(i + 1)).length;
+    $('set-source').add(new Option(name + '（' + n + '）', String(i + 1)));
+  });
+}
+function variantOptions(d) {
+  const opts = d.kit.variants.map((v) => [v.id, v.label]);
+  if (d.collection !== 'studio') opts.unshift(['', '元のデモ']);
+  return opts;
+}
+function variantSelect(part, d) {
+  const base = byId.get(d.id);
+  const label = node('label', 'mix-version', base.kit.title + 'の案');
+  const select = node('select');
+  select.dataset.version = d.id;
+  variantOptions(base).forEach(([key, name]) => select.add(new Option(name, key)));
+  select.value = d.variant?.id || '';
+  select.addEventListener('change', () => {
+    choiceMap.set(d.id, select.value);
+    syncCombo();
+    for (const newEl of $('compare-list').querySelectorAll('select')) {
+      if (newEl.dataset.version === d.id) newEl.focus({ preventScroll: true });
+    }
+  });
+  label.append(select);
+  part.append(label);
+}
+function syncApply() {
+  const mismatch =
+    selected?.kit &&
+    comboIds.has(selected.id) &&
+    (selected.variant?.id || '') !== validKey(byId.get(selected.id), choiceMap.get(selected.id));
+  $('set-apply').hidden = !mismatch;
+  if (selected?.kit) {
+    const note = selected.variant ? selected.variant.use : '案を選ぶとデモと制作指示が切り替わります。';
+    $('set-use').textContent =
+      note +
+      (comboIds.has(selected.id)
+        ? mismatch
+          ? '　組み合わせには別の案が入っています。'
+          : '　案を切り替えると組み合わせにも反映されます。'
+        : '');
+  }
+}
+function renderOptions(d) {
+  const wrap = $('set-options');
+  wrap.hidden = !d.kit;
+  $('detail').classList.toggle('kit-active', !!d.variant);
+  if (!d.kit) return;
+  const base = byId.get(d.id),
+    k = d.kit;
+  $('set-options-title').textContent = d.variant ? '比較する案' : k.title + 'も試す';
+  $('set-option-group').replaceChildren(
+    ...variantOptions(base).map(([key, label]) => {
+      const active = key === (d.variant?.id || '');
+      const b = node('button', 'set-tab', label);
+      b.type = 'button';
+      b.dataset.variant = key;
+      b.setAttribute('aria-pressed', String(active));
+      b.addEventListener('click', () => {
+        if (active) return;
+        const version = optionDesign(base, key);
+        choiceMap.set(d.id, key);
+        leaveDemo();
+        history.replaceState(history.state, '', '#' + (version.address || base.id));
+        show(version, true);
+        syncCombo();
+        $('set-option-group').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
+      });
+      return b;
+    })
+  );
+  $('set-prompt-name').textContent = d.variant ? '選択中　' + d.variant.label : '';
+  $('set-prompt-name').hidden = !d.variant;
+  syncApply();
+}
+$('set-apply').addEventListener('click', () => {
+  if (!selected?.kit || !comboIds.has(selected.id)) return;
+  choiceMap.set(selected.id, selected.variant?.id || '');
+  syncCombo();
+  $('detail-combo-check').focus();
+  flash('表示中の案を組み合わせに反映しました');
+});
+$('set-source').addEventListener('change', list);
 
 // Each ID has one job. Source notes, historic timings and demo controls stay in the catalog.
 function exactPreset(rows) {
   const ids = new Set(rows.map((d) => d.id));
-  return presets.find((p) => p.ids.length === ids.size && p.ids.every((id) => ids.has(id)));
+  return presets.find(
+    (p) =>
+      p.ids.length === ids.size &&
+      p.ids.every((id) => {
+        const d = rows.find((r) => r.id === id);
+        if (!d) return false;
+        const expected = p.choices?.[id] ?? defaultKey(d);
+        return (d.variant?.id ?? defaultKey(d)) === expected;
+      })
+  );
 }
 function applyPreset(p) {
   const merge = $('preset-merge').checked && comboIds.size > 0;
   if (!merge) comboIds.clear();
-  for (const id of p.ids) if (byId.has(id)) comboIds.add(id);
+  for (const id of p.ids) {
+    const base = byId.get(id);
+    if (!base) continue;
+    if (!comboIds.has(id) && base.kit) choiceMap.set(id, validKey(base, p.choices?.[id]));
+    comboIds.add(id);
+  }
   if (!merge) comboPrimary = p.primary;
   showCombo();
 }
@@ -330,7 +601,9 @@ function mixGuidance(rows) {
   );
   together(
     ['inc-digits', 'da-results'],
-    '常時の桁送りと終了時の集計を別の場所で使う。数値の確定元は共通にする。'
+    rows.some((d) => d.id === 'inc-digits' && d.variant)
+      ? '量を選ぶ欄と終了時の集計を分け、集計には確定した値だけを使う。'
+      : '常時の桁送りと終了時の集計を別の場所で使う。数値の確定元は共通にする。'
   );
   together(['skill-01', 'da-starpath'], '前提条件の判定と経路表示を分ける。取得後だけ確定した枝を光らせる。');
   together(
@@ -358,6 +631,25 @@ function mixGuidance(rows) {
     ['type-01', 'da-logo', 'line-01', 'da-wipe'],
     '導入の主役を一つ決め、残りは見出し・次章・画面切替へ振り分ける。'
   );
+  if (ids.has('web-hero'))
+    together(
+      ['web-hero', 'type-01', 'da-logo'],
+      '冒頭の見出しは一つにまとめ、配置と登場の指示を同じ見出しに適用する。'
+    );
+  together(['web-hero', 'web-cta', 'web-path'], '紹介と詳細で同じ主操作名を使い、下見の段階で確定しない。');
+  together(
+    ['web-depth', 'web-lens', 'da-wipe', 'da-parallax'],
+    '一度に動く領域は一つにする。選択・展示・切り替えに分けて再生を止める。'
+  );
+  if (ids.has('web-icon'))
+    together(
+      ['web-icon', 'juice-01', 'inc-press'],
+      '動かすのは記号か押下面の一方にし、当たり判定とラベルを固定する。'
+    );
+  together(
+    ['web-draft', 'web-cta', 'inc-prestige'],
+    '下書き・内容確認・確定を分け、実際の変更は最後の操作で一度だけ行う。'
+  );
   return notes;
 }
 function combinePrompt(rows, project = '', primaryId = '', full = true) {
@@ -368,7 +660,9 @@ function combinePrompt(rows, project = '', primaryId = '', full = true) {
     '【制作対象】' + (project.trim() || preset?.goal || '[制作するゲーム・サイトと画面名]'),
     '既存の機能と世界観を保ち、次の役割を一つのUIに統合してください。素材は独自に用意してください。',
     ...(preset ? ['【' + preset.title + '】' + preset.lead] : []),
-    '【主軸】' + primary.name + 'を優先し、同じ操作や動きが競合したら他の案を別の場面に分けてください。',
+    '【主軸】' +
+      (primary.shortName || primary.name) +
+      'を優先し、同じ操作や動きが競合したら他の案を別の場面に分けてください。',
     ...mixGuidance(rows).map((s) => '・' + s),
     '【共通】文字と形で状態を示し、対象端末の入力方法、狭い幅でも読める配置、動きの軽減に対応してください。Webはキーボードとフォーカスを含むWCAG 2.2 AAを目標にしてください。',
     '',
@@ -376,12 +670,20 @@ function combinePrompt(rows, project = '', primaryId = '', full = true) {
   ];
   rows.forEach((d, i) => {
     out.push(
-      i + 1 + '. ' + d.scope + '（' + d.id.toUpperCase() + '）',
+      i +
+        1 +
+        '. ' +
+        d.scope +
+        '（' +
+        d.id.toUpperCase() +
+        '）' +
+        (d.variant ? '　' + d.variant.label + '案' : ''),
       d.rule,
       '表現の例　' + d.visual,
       d.guard
     );
     if (full) out.push('確認　' + d.test);
+    if (d.variant) out.push('案を見る　https://almondusagi.github.io/ui-atlas/#' + d.address);
     out.push('');
   });
   out.push(
@@ -392,7 +694,10 @@ function combinePrompt(rows, project = '', primaryId = '', full = true) {
   return out.join('\n');
 }
 function comboRows() {
-  return [...comboIds].map((id) => byId.get(id)).filter(Boolean);
+  return [...comboIds]
+    .map((id) => byId.get(id))
+    .filter(Boolean)
+    .map(selectedDesign);
 }
 function updateMix() {
   const rows = comboRows();
@@ -423,11 +728,12 @@ function syncCombo() {
     el.classList.toggle('combo-picked', on);
   }
   $('detail-combo-check').checked = !!selected && comboIds.has(selected.id);
+  syncApply();
   const chips = rows.map((d, i) => {
-    const chip = node('button', 'combo-chip', d.name + ' ×');
+    const chip = node('button', 'combo-chip', (d.shortName || d.name) + ' ×');
     chip.type = 'button';
     chip.dataset.comboRemove = d.id;
-    chip.setAttribute('aria-label', d.name + 'を選択解除');
+    chip.setAttribute('aria-label', (d.shortName || d.name) + 'を選択解除');
     chip.addEventListener('click', () => {
       setCombo(d.id, false);
       const children = $('combo-selected').querySelectorAll('button');
@@ -440,17 +746,18 @@ function syncCombo() {
   $('compare-list').replaceChildren(
     ...rows.map((d) => {
       const item = node('li');
-      const a = link(d.id, d.id.toUpperCase() + ' ↗');
-      a.setAttribute('aria-label', d.name + 'を開く');
+      const a = link(d.address || d.id, d.id.toUpperCase() + ' ↗');
+      a.setAttribute('aria-label', (d.shortName || d.name) + 'を開く');
       const part = node('div');
       part.append(node('strong', '', d.scope), node('p', 'small', d.lead));
+      if (d.kit) variantSelect(part, d);
       item.append(a, part);
       return item;
     })
   );
   if (n < 2) $('combo-selected').append(node('p', 'small', '一覧で2件以上を選ぶと制作指示が表示されます。'));
   const sel = $('combo-primary');
-  sel.replaceChildren(...rows.map((d) => new Option(d.name, d.id)));
+  sel.replaceChildren(...rows.map((d) => new Option(d.shortName || d.name, d.id)));
   sel.value = comboPrimary;
   sel.disabled = n < 2;
   const notes = mixGuidance(rows);
@@ -458,13 +765,22 @@ function syncCombo() {
   $('mix-note').textContent = notes.join('\n');
   updateMix();
   try {
-    localStorage.setItem('ui-atlas-combo-v1', JSON.stringify({ ids: [...comboIds], primary: comboPrimary }));
+    localStorage.setItem(
+      'ui-atlas-combo-v1',
+      JSON.stringify({
+        ids: [...comboIds],
+        primary: comboPrimary,
+        variants: Object.fromEntries(rows.filter((d) => d.variant).map((d) => [d.id, d.variant.id]))
+      })
+    );
   } catch {}
 }
 function setCombo(id, on) {
   if (!byId.has(id)) return;
-  if (on) comboIds.add(id);
-  else comboIds.delete(id);
+  if (on) {
+    if (selected?.id === id && selected.kit) choiceMap.set(id, selected.variant?.id || '');
+    comboIds.add(id);
+  } else comboIds.delete(id);
   syncCombo();
 }
 function makeComboChoice(d) {
@@ -474,7 +790,11 @@ function makeComboChoice(d) {
   c.value = d.id;
   c.checked = comboIds.has(d.id);
   c.setAttribute('aria-label', d.name + 'を組み合わせに追加');
-  c.addEventListener('change', () => setCombo(d.id, c.checked));
+  c.addEventListener('change', () => {
+    if (c.checked && d.kit && (!choiceMap.has(d.id) || (showingSets && !choiceMap.get(d.id))))
+      choiceMap.set(d.id, d.variant?.id || '');
+    setCombo(d.id, c.checked);
+  });
   label.append(c, node('span', '', '組み合わせに追加'));
   return label;
 }
@@ -483,6 +803,10 @@ function restoreCombo() {
     const v = JSON.parse(localStorage.getItem('ui-atlas-combo-v1') || 'null');
     if (Array.isArray(v?.ids)) v.ids.filter((id) => byId.has(id)).forEach((id) => comboIds.add(id));
     if (typeof v?.primary === 'string') comboPrimary = v.primary;
+    for (const id of comboIds) {
+      const d = byId.get(id);
+      if (d.kit) choiceMap.set(id, validKey(d, v?.variants?.[id]));
+    }
   } catch {}
 }
 
@@ -513,6 +837,7 @@ function searchText(d) {
       d.try,
       d.limits,
       source,
+      kitSearch(d.kit),
       ...(d.aliases || []),
       ...d.tags,
       ...d.media,
@@ -523,10 +848,13 @@ function searchText(d) {
 }
 function renderStill(preview) {
   if (preview.firstChild) return;
-  const d = byId.get(preview.dataset.study);
+  const base = byId.get(preview.dataset.study);
+  const d = preview.dataset.kit ? preferKit(base) : base;
   const inner = node('div', 'render');
   preview.append(inner);
-  if (d.preview === 'motion:impact') {
+  if (d.preview.startsWith('kit:')) {
+    AtlasSets.poster(inner, d.kit);
+  } else if (d.preview === 'motion:impact') {
     const img = node('img', 'motion-poster');
     img.src = 'videos/impact.jpg';
     img.alt = '';
@@ -560,15 +888,27 @@ function makeCard(d) {
   const preview = node('div', 'card-preview');
   preview.setAttribute('aria-hidden', 'true');
   preview.dataset.study = d.id;
+  if (d.variant) preview.dataset.kit = d.kit.key;
   preview.inert = true;
   const body = node('div', 'card-content'),
     tags = node('div', 'tags');
   tags.append(node('span', 'tag kind', d.purpose), node('span', 'tag', d.kind));
-  const link = node('a', 'button outline', d.mode + 'へ →');
-  link.setAttribute('aria-label', d.name + 'の詳細・' + d.mode);
-  link.href = '#' + d.id;
+  const link = node(
+    'a',
+    'button outline',
+    d.variant ? d.kit.variants.length + '案を比べる →' : d.mode + 'へ →'
+  );
+  link.setAttribute(
+    'aria-label',
+    d.name + 'の詳細・' + (d.variant ? d.kit.variants.length + '案を比べる' : d.mode)
+  );
+  link.href = '#' + (d.variant ? 'set-' + d.id : d.id);
   const meta = node('div', 'card-meta');
   meta.append(node('span', 'status', d.id.toUpperCase()));
+  if (d.kit)
+    meta.append(
+      node('span', 'clip-time', d.variant ? '比較セット' : '比較 ' + d.kit.variants.length + '案も収録')
+    );
   if (d.video) meta.append(node('span', 'clip-time', '▶ ' + d.duration + '秒'));
   body.append(tags, node('h3', '', d.name), node('p', '', d.lead), meta, makeComboChoice(d), link);
   card.classList.toggle('combo-picked', comboIds.has(d.id));
@@ -581,9 +921,24 @@ function makeCard(d) {
 function list() {
   const query = normalized($('q').value).trim().split(/\s+/).filter(Boolean);
   const { kind, media, mode, source, purpose } = Object.fromEntries(filterIds.map((k) => [k, $(k).value]));
-  const found = data.filter(
+  const kitsOnly = source === 'sets';
+  $('set-bar').hidden = !kitsOnly;
+  if (!kitsOnly) $('set-source').value = 'all';
+  if (showingSets !== kitsOnly) {
+    visibleCards?.disconnect();
+    cards.clear();
+    showingSets = kitsOnly;
+  }
+  const site = $('set-source').value;
+  const candidates = kitsOnly
+    ? data
+        .filter((d) => d.kit && (site === 'all' || d.kit.sites.includes(Number(site))))
+        .map(preferKit)
+        .sort((a, b) => a.kit.order - b.kit.order)
+    : data.map((d) => (d.collection === 'studio' ? selectedDesign(d) : d));
+  const found = candidates.filter(
     (d) =>
-      (source === 'all' || source === d.collection) &&
+      (kitsOnly || source === 'all' || source === d.collection) &&
       (purpose === 'all' || purpose === d.purpose) &&
       (mode === 'all' || mode === d.mode || (mode === 'video' && d.video)) &&
       (kind === 'all' || kind === d.kind) &&
@@ -591,15 +946,23 @@ function list() {
       query.every((term) => searchTerms.get(d.id).includes(term))
   );
   $('cards').replaceChildren(...found.map(makeCard));
-  $('result-count').textContent = found.length + ' / ' + data.length + ' 件';
+  $('result-count').textContent =
+    found.length +
+    ' / ' +
+    (kitsOnly ? data.filter((d) => d.kit).length : data.length) +
+    (kitsOnly ? ' セット' : ' 件');
   $('empty').hidden = found.length !== 0;
 }
 function clearFilters() {
   $('q').value = '';
+  $('set-source').value = 'all';
   filterIds.forEach((id) => ($(id).value = 'all'));
 }
 function filterCatalog() {
-  if (location.hash === '#incremental' && $('source').value !== 'incremental') {
+  if (
+    (location.hash === '#incremental' && $('source').value !== 'incremental') ||
+    (location.hash === '#sets' && $('source').value !== 'sets')
+  ) {
     history.replaceState(history.state, '', '#catalog');
   }
   list();
@@ -1146,7 +1509,9 @@ function demo(d) {
   if (host.hidden) return;
   const visual = node('div', 'render');
   host.append(visual);
-  if (d.preview === 'motion:skill') {
+  if (d.variant) {
+    disposeDemo = AtlasSets.mount(visual, d.kit, d.variant, sampleState);
+  } else if (d.preview === 'motion:skill') {
     drawSkills(visual, true);
   } else if (d.preview === 'motion:threshold') {
     drawGauge(visual, true);
@@ -1179,8 +1544,9 @@ function updateSingle() {
   const context = $('single-project').value.trim();
   $('prompt').value = context ? selected.prompt.replace('[制作する画面]', () => context) : selected.prompt;
 }
-function show(d) {
-  document.title = d.name + '｜UI Atlas';
+function show(d, switching = false) {
+  if (!switching) sampleState = {};
+  document.title = (d.shortName || d.name) + '｜UI Atlas';
   document.body.classList.add('reading');
   $('detail').hidden = false;
   selected = d;
@@ -1218,8 +1584,10 @@ function show(d) {
     return li;
   });
   $('sources').replaceChildren(...links);
+  renderOptions(d);
   updateSingle();
   demo(d);
+  if (switching) return;
   window.scrollTo({ top: 0, behavior: 'instant' });
   $('detail-title').focus({ preventScroll: true });
 }
@@ -1236,9 +1604,16 @@ function route() {
   }
   const wasReading = !!selected;
   leaveDemo();
-  if (byId.has(id)) {
-    if (!wasReading) returnId = id;
-    show(byId.get(id));
+  const routeSet = setRoutes.get(id);
+  if (byId.has(id) || routeSet) {
+    const base = routeSet?.d || byId.get(id);
+    if (!wasReading) returnId = base.id;
+    const design = routeSet
+      ? routeSet.key
+        ? optionDesign(base, routeSet.key)
+        : preferKit(base)
+      : optionDesign(base, defaultKey(base));
+    show(design);
     return;
   }
   $('detail').hidden = true;
@@ -1250,6 +1625,13 @@ function route() {
     $('presets').open = true;
     $(id).focus({ preventScroll: true });
     $(id).scrollIntoView({ block: 'center', behavior: 'instant' });
+  } else if (id === 'sets') {
+    if ($('source').value !== 'sets') {
+      clearFilters();
+      $('source').value = 'sets';
+    }
+    list();
+    focusAt('set-bar-title', 'set-bar');
   } else if (id === 'incremental') {
     clearFilters();
     $('source').value = 'incremental';
@@ -1320,7 +1702,7 @@ $('detail-combo-check').addEventListener('change', (e) => {
   if (selected) setCombo(selected.id, e.target.checked);
 });
 async function init() {
-  const response = await fetch('./designs.json?v=study2');
+  const response = await fetch('./designs.json?v=lab3');
   if (!response.ok) throw Error('catalog HTTP ' + response.status);
   data = await response.json();
   for (const d of data) {
@@ -1328,11 +1710,13 @@ async function init() {
     searchTerms.set(d.id, searchText(d));
   }
   for (const purpose of new Set(data.map((d) => d.purpose))) $('purpose').add(new Option(purpose, purpose));
+  prepareKits();
   restoreCombo();
   renderPresets();
   $('count').textContent = data.length;
   if (location.hash.startsWith('#inc-') && byId.has(location.hash.slice(1))) $('source').value = 'incremental';
-  if (location.hash !== '#incremental') list();
+  if (location.hash.startsWith('#set-')) $('source').value = 'sets';
+  if (!['#incremental', '#sets'].includes(location.hash)) list();
   syncCombo();
   window.addEventListener('hashchange', route);
   route();

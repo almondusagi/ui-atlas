@@ -170,7 +170,104 @@
       "選択によって面積を変えたい"
     ],
     "try": "ライトとダークを往復。進捗60%と目標の並び、背景との明暗差を見比べます。",
-    "visual": "カード半径12px、ボタン8px。明るい面には濃緑 #126453、暗い面には明るい緑 #87DFC6 を使う。"
+    "visual": "カード半径12px、ボタン8px。明るい面には濃緑 #126453、暗い面には明るい緑 #87DFC6 を使う。",
+    "kit": {
+      "key": "board",
+      "title": "状況把握と作業の進め方",
+      "order": 7,
+      "kind": "操作パターン",
+      "purpose": "進捗と状態表示",
+      "media": [
+        "データ主体",
+        "ミックス"
+      ],
+      "scope": "進捗を見ながら次の作業を決める画面",
+      "lead": "同じ三つの準備を、達成率・作業リスト・一問ずつの手順で比較する。",
+      "why": "学習のホーム、クエスト一覧、初回セットアップ。",
+      "guard": "完了状態は項目IDで一元管理し、件数と割合はそこから算出する。色だけに頼らず完了名を示し、入力の訂正経路を用意する。",
+      "origin": "The Internet Designsの部品別分類と、入力不足を含む一連の画面を参照。Modulifyのダッシュボード例とテンプレート一覧、Wonderlistの複数画面を並べた見本を比較した。",
+      "limits": "図鑑独自の三項目。認証や実アプリとの連携、公開見本の内部動作は含まない。",
+      "sites": [
+        9,
+        11,
+        5,
+        8
+      ],
+      "sources": [
+        [
+          "The Internet Designs｜操作・画面・タイポグラフィ",
+          "https://theinternetdesigns.com/"
+        ],
+        [
+          "Modulify Templates｜業種別件数と公開見本",
+          "https://modulify.ai/templates"
+        ],
+        [
+          "Modulify｜入力例と編集への入口",
+          "https://modulify.ai/"
+        ],
+        [
+          "Wonderlist｜Figma向けデザインの公開見本",
+          "https://wonderlist.design/"
+        ],
+        [
+          "The Internet Designs｜操作順に並べた画面",
+          "https://theinternetdesigns.com/apps/flows"
+        ],
+        [
+          "The Internet Designs｜部品と状態の分類",
+          "https://theinternetdesigns.com/apps/elements"
+        ],
+        [
+          "Modulify Templates｜業務アプリの公開一覧",
+          "https://modulify.ai/templates?category=saas"
+        ],
+        [
+          "W3C｜ステータスメッセージ",
+          "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+        ]
+      ],
+      "compare": [
+        "inc-queue",
+        "素材を消費する予約を扱いたい"
+      ],
+      "variants": [
+        {
+          "id": "meter",
+          "label": "達成率を先に",
+          "use": "日々の総量をすぐ知りたいとき。",
+          "rule": "全体の達成率を大きく置き、すぐ下に未完了の先頭と次の一手を示す。",
+          "visual": "大きな数字と完了数を並べ、進みを一つの円で表す。",
+          "test": "一件で33%、二件で67%、三件で100%となり、完了後は次の作業を提案しない。"
+        },
+        {
+          "id": "list",
+          "label": "全件を並べる",
+          "use": "好きな順で処理できる作業に。",
+          "rule": "各行に完了状態と名称を示し、選んでも並べ替えず同じ位置で再操作できるようにする。",
+          "visual": "左端のチェックと右端の短い状態名を全行でそろえる。",
+          "test": "二番目だけを終えても位置が変わらず、再度押すと元の数に戻る。"
+        },
+        {
+          "id": "steps",
+          "label": "一段ずつ進む",
+          "use": "初回の操作に案内が必要なとき。",
+          "rule": "現在の段と全体数を表示し、完了と次へ進む操作を結びつける。前へ戻って内容を訂正できるようにする。",
+          "visual": "段番号を小さく上に置き、中央の課題名と下の操作を固定する。",
+          "test": "最初に戻っても他の完了状態が消えず、同じ段の再確認で件数が増えない。"
+        }
+      ],
+      "tags": [
+        "アプリ",
+        "ダッシュボード",
+        "画面遷移",
+        "チェックリスト",
+        "オンボーディング",
+        "進捗",
+        "初回"
+      ],
+      "try": "準備を一つ完了して表示を変えます。完了数が同じ状態で、次の作業とやり直しを見つけられるか比べてください。"
+    }
   },
   {
     "id": "filter-01",
@@ -225,7 +322,117 @@
       "絞り込みをせず情報密度だけ変えたい"
     ],
     "try": "「復習」で1件、状態を「完了」に変えると0件。「条件をクリア」で全3件に戻します。",
-    "visual": "検索、状態、件数、一覧、解除を一つの面に置く。件数だけを穏やかに通知し、入力し直すたびに一覧全体を読み上げない。"
+    "visual": "検索、状態、件数、一覧、解除を一つの面に置く。件数だけを穏やかに通知し、入力し直すたびに一覧全体を読み上げない。",
+    "kit": {
+      "key": "filter",
+      "title": "作品一覧の探し方",
+      "order": 4,
+      "kind": "操作パターン",
+      "purpose": "探す・選ぶ",
+      "media": [
+        "画像主体",
+        "データ主体"
+      ],
+      "scope": "作品集やテンプレート一覧",
+      "lead": "同じ六つの作例を、用途・更新順と色・件数付き分類で絞る。",
+      "why": "ギャラリー、商品一覧、ゲームの装備図鑑。",
+      "guard": "選択中の条件と件数を文字で示す。0件でも条件解除を残し、色だけに頼らず名称を付ける。",
+      "origin": "Godlyから転送されたRecentのWeb作品一覧、Landddingの更新時期とタグ・配色、Modulify Templatesの件数付き分類を比較。Wedoflowのタグ、The Internet DesignsとCTA.galleryの目的別分類も参照。",
+      "limits": "確認したのは転送先と各公開一覧。旧Godly固有の挙動、並べ替えの内部基準、会員用の保存機能は未確認。",
+      "sites": [
+        1,
+        7,
+        11,
+        6,
+        9,
+        10
+      ],
+      "sources": [
+        [
+          "Godly｜確認時はRecentへ転送",
+          "https://godly.website/"
+        ],
+        [
+          "Landdding｜更新時期とタグで探すサイト集",
+          "https://landdding.com/"
+        ],
+        [
+          "Modulify Templates｜業種別件数と公開見本",
+          "https://modulify.ai/templates"
+        ],
+        [
+          "Wedoflow｜業種とタグで選ぶWebflow作例",
+          "https://wedoflow.com/"
+        ],
+        [
+          "The Internet Designs｜操作・画面・タイポグラフィ",
+          "https://theinternetdesigns.com/"
+        ],
+        [
+          "CTA.gallery｜操作の種類・業種・表示モード",
+          "https://cta.gallery/"
+        ],
+        [
+          "Recent｜転送先のデザイン一覧",
+          "https://recent.design/?ref=godly"
+        ],
+        [
+          "Recent｜Web制作例のカテゴリと横長カード",
+          "https://recent.design/websites"
+        ],
+        [
+          "Landdding｜スタジオのタグと配色表示",
+          "https://landdding.com/l/holographik-co-618d7e9d"
+        ],
+        [
+          "Modulify Templates｜業務アプリの公開一覧",
+          "https://modulify.ai/templates?category=saas"
+        ],
+        [
+          "W3C｜ステータスメッセージ",
+          "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+        ]
+      ],
+      "compare": [
+        "ref-expand",
+        "選んだ一枚の中で詳細を見せたい"
+      ],
+      "variants": [
+        {
+          "id": "chips",
+          "label": "用途のチップ",
+          "use": "少ない分類をすぐ往復したいとき。",
+          "rule": "一覧直上で用途を一つ選び、同じ比率のサムネイルを保ったまま入れ替える。",
+          "visual": "角丸の選択肢に濃い面とチェックを置き、カードの下に題名を残す。",
+          "test": "選択を往復しても元の件数と並びに戻り、選択状態が音声でも伝わる。"
+        },
+        {
+          "id": "palette",
+          "label": "色と更新順",
+          "use": "見た目から候補を集めるとき。",
+          "rule": "配色を色名と見本で選び、更新の新しい順と古い順を切り替える。絞り込みと並び替えを独立させる。",
+          "visual": "色見本は小円にし、各作例に月日を添える。",
+          "test": "色を保ったまま順序だけを逆転でき、同じ候補が残る。"
+        },
+        {
+          "id": "facets",
+          "label": "件数と検索",
+          "use": "カテゴリが多く、目的の語があるとき。",
+          "rule": "検索語を先に適用し、分類ごとの件数を計算してから選択分類で結果を絞る。",
+          "visual": "分類名と件数を両端にそろえ、狭いときは一覧の上へ移す。",
+          "test": "検索に一致しない分類は0件を示し、解除すると全件が戻る。"
+        }
+      ],
+      "tags": [
+        "ファセット",
+        "絞り込み",
+        "パレット",
+        "サムネイル",
+        "タグ",
+        "サイト集"
+      ],
+      "try": "条件を切り替え、残る作例と件数を確認します。検索には「月」「海」「星」を試し、0件から条件を解除してください。"
+    }
   },
   {
     "id": "morph-01",
@@ -353,7 +560,111 @@
       "一つのタイトルを文字単位で組み上げたい"
     ],
     "try": "「次の言葉」を3回押し、最初の文へ戻るときに行やボタンの位置が跳ねないか確認します。",
-    "visual": "濃い無地に大きな太字を置く。長文では文節ごとに切り、最終文は読める状態で止める。"
+    "visual": "濃い無地に大きな太字を置く。長文では文節ごとに切り、最終文は読める状態で止める。",
+    "kit": {
+      "key": "type",
+      "title": "見出しの書体と現れ方",
+      "order": 3,
+      "kind": "デザインスタイル",
+      "purpose": "導入と画面遷移",
+      "media": [
+        "テキスト主体"
+      ],
+      "scope": "作品名や章タイトルの導入",
+      "lead": "同じ短いタイトルを、字形・行単位・面の切り替えで読み比べる。",
+      "why": "展覧会の扉、映像の章、イベント告知。",
+      "guard": "見出しの実テキストは一組だけ読み上げる。動きを抑える設定では完成形を即表示し、長い訳文では行数の固定を外す。",
+      "origin": "Motionの冒頭で文字の形が変わる様子、Shotreelの細身で太い見出し、Wonderlistの語ごとの強調を参照。Landddingの書体タグとModulifyの見本も比較した。",
+      "limits": "端末にある書体を使用。原作のフォント、字幅、補間方法は未特定。",
+      "sites": [
+        4,
+        3,
+        8,
+        7,
+        11
+      ],
+      "sources": [
+        [
+          "Motion｜インタラクティブなセクション集",
+          "https://motionin.design/"
+        ],
+        [
+          "Shotreel｜静止画の見せ方と画角の一覧",
+          "https://shotreel.app/"
+        ],
+        [
+          "Wonderlist｜Figma向けデザインの公開見本",
+          "https://wonderlist.design/"
+        ],
+        [
+          "Landdding｜更新時期とタグで探すサイト集",
+          "https://landdding.com/"
+        ],
+        [
+          "Modulify Templates｜業種別件数と公開見本",
+          "https://modulify.ai/templates"
+        ],
+        [
+          "Motion｜見出しとレンズの作例",
+          "https://motionin.design/gallery/loupe"
+        ],
+        [
+          "Shotreel｜中央で止める立体展示",
+          "https://shotreel.app/templates/cover-flow"
+        ],
+        [
+          "Modulify Templates｜建築スタジオの公開一覧",
+          "https://modulify.ai/templates?category=architecture"
+        ],
+        [
+          "MDN｜動きを減らす設定",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+        ],
+        [
+          "W3C｜テキストのサイズ変更",
+          "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+        ]
+      ],
+      "compare": [
+        "da-logo",
+        "タイトルの一文字ごとの着地を見たい"
+      ],
+      "variants": [
+        {
+          "id": "serif",
+          "label": "明朝と余白",
+          "use": "静かな展示・読み物の扉に。",
+          "rule": "欧文のセリフ体と和文の明朝を組み、小さな章番号の後に題名全体を一度だけ出す。",
+          "visual": "文字間を少し広く取り、淡い生成りに藍色を合わせる。",
+          "test": "細い線が消えず、拡大後も章番号と題名が重ならない。"
+        },
+        {
+          "id": "condensed",
+          "label": "太字を行で送る",
+          "use": "短い宣言を強く見せたいとき。",
+          "rule": "太めの見出しを意味の切れ目で折り、各行を小さく下から出す。最終位置の高さを先に確保する。",
+          "visual": "二行の開始を約80msずらし、下端の基準線をそろえる。",
+          "test": "再生中でも本文とボタンが動かず、末尾が切れない。"
+        },
+        {
+          "id": "accent",
+          "label": "語を切り替える",
+          "use": "ブランド名の一部だけに変化を付けたいとき。",
+          "rule": "語単位の枠を確保し、その中だけ斜体と色を切り替える。前後の語は静止させる。",
+          "visual": "黄緑の札を横から出し、上の字を濃色へ切り替える。",
+          "test": "再生を繰り返しても見出しは一回だけ読み上げられ、改行位置が跳ねない。"
+        }
+      ],
+      "tags": [
+        "タイポグラフィ",
+        "書体",
+        "フォント",
+        "typography",
+        "モーション",
+        "キネティック"
+      ],
+      "try": "「もう一度」で登場を再生します。和文を添えた状態で、文字の欠けと読み始めの位置を確認してください。"
+    }
   },
   {
     "id": "line-01",
@@ -1442,7 +1753,101 @@
         1.9,
         "通過"
       ]
-    ]
+    ],
+    "kit": {
+      "key": "wipe",
+      "title": "二画面をつなぐ境界",
+      "order": 12,
+      "kind": "デザインスタイル",
+      "purpose": "導入と画面遷移",
+      "media": [
+        "画像主体",
+        "動画主体"
+      ],
+      "scope": "画面の入れ替えや前後比較",
+      "lead": "同じ夕景と夜景を、斜線・円・短冊の三つの境界でつなぐ。",
+      "why": "ステージ切り替え、製品の前後比較、章タイトル。",
+      "guard": "二枚を同じ座標に置き、上の面だけを切り抜く。表示の進捗と実際の画面確定を分け、スキップしても一度だけ遷移させる。",
+      "origin": "Shotreelの斜線と発光の紹介、Motionの画面全体を使う作例、RecentのWeb作品一覧から場面の境界に着目。元の風のデモは別に残している。",
+      "limits": "円と短冊は独自の比較案。図鑑は同じ大きさの二枚を描き、通信を伴うページ遷移は行わない。",
+      "sites": [
+        3,
+        4,
+        1
+      ],
+      "sources": [
+        [
+          "Shotreel｜静止画の見せ方と画角の一覧",
+          "https://shotreel.app/"
+        ],
+        [
+          "Motion｜インタラクティブなセクション集",
+          "https://motionin.design/"
+        ],
+        [
+          "Godly｜確認時はRecentへ転送",
+          "https://godly.website/"
+        ],
+        [
+          "Shotreel｜斜めに切り替える表現",
+          "https://shotreel.app/templates/diagonal-wipe"
+        ],
+        [
+          "Recent｜Web制作例のカテゴリと横長カード",
+          "https://recent.design/websites"
+        ],
+        [
+          "MDN｜切り抜き範囲",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/clip-path"
+        ],
+        [
+          "MDN｜フレーム時刻でアニメーションを進める",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+        ],
+        [
+          "MDN｜動きを減らす設定",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+        ]
+      ],
+      "compare": [
+        "morph-01",
+        "画面を保ち一つの形だけを変えたい"
+      ],
+      "variants": [
+        {
+          "id": "diagonal",
+          "label": "斜めに払う",
+          "use": "横方向へ勢いをつけたいとき。",
+          "rule": "斜めの境界を画面の外から外へ動かす。始点と終点で傾き分も移動させる。",
+          "visual": "境界に細い明線を添え、二つの面で地平線の高さを合わせる。",
+          "test": "0%と100%で前後の絵が一枚ずつ見え、斜めの隅に残像がない。"
+        },
+        {
+          "id": "iris",
+          "label": "円で開く",
+          "use": "物語の焦点を決めたいとき。",
+          "rule": "主題の位置から一番遠い隅までの距離を求め、半径をそこまで広げる。",
+          "visual": "空の月を中心に夜の色を見せ、最後に外周を覆う。",
+          "test": "縦長でも横長でも全ての隅まで次の面が届く。"
+        },
+        {
+          "id": "slats",
+          "label": "短冊で送る",
+          "use": "場面を段階的に変えたいとき。",
+          "rule": "画面を平行な帯に分け、帯ごとに開始時刻をずらす。各帯の進捗は0〜1に収める。",
+          "visual": "細い隙間が残らないよう境界をわずかに重ねる。",
+          "test": "手前と奥の帯が順番に開き、最終時刻でつなぎ目が残らない。"
+        }
+      ],
+      "tags": [
+        "トランジション",
+        "ワイプ",
+        "動画",
+        "シャッター",
+        "場面転換"
+      ],
+      "try": "つまみを半分に動かし、境界の形を切り替えて見比べます。先頭と末尾に前の絵が残らないかも確認してください。"
+    }
   },
   {
     "id": "da-mascot",
@@ -4301,7 +4706,98 @@
       "複数項目を最後にまとめて見せたい"
     ],
     "visual": "六つの窓を同じ幅で並べ、使っていない上位の0は薄くする。7桁目に進む仕様なら省略時も正確な値を確認できるようにする。",
-    "fps": 30.0
+    "fps": 30.0,
+    "kit": {
+      "key": "picker",
+      "title": "動く数字で量を選ぶ",
+      "order": 8,
+      "kind": "操作パターン",
+      "purpose": "押し心地と入力",
+      "media": [
+        "データ主体"
+      ],
+      "scope": "作業時間や生産量を決める入力欄",
+      "lead": "35・40・45の隣り合う値を、回転する列・近道・つまみで選び比べる。",
+      "why": "遠征時間、制作枠、休憩タイマー、個数指定。",
+      "guard": "範囲は5〜60分、5分刻みの例。実値を一つにし、境界と現在値を文字で示す。ドラッグ以外の操作も用意する。",
+      "origin": "The Internet Designsの時間入力で前後の値を見せる列、増減ボタンと候補を確認。Recentの小さな計器とNeat Iconsの記号比較を参照した。",
+      "limits": "値の上下限・単位・操作の組み合わせは図鑑で設定したもの。端末固有の慣性や振動は含まない。",
+      "sites": [
+        9,
+        1,
+        2
+      ],
+      "sources": [
+        [
+          "The Internet Designs｜操作・画面・タイポグラフィ",
+          "https://theinternetdesigns.com/"
+        ],
+        [
+          "Godly｜確認時はRecentへ転送",
+          "https://godly.website/"
+        ],
+        [
+          "Neat Icons｜同じ図柄の6つのスタイル",
+          "https://neaticons.com/"
+        ],
+        [
+          "The Internet Designs｜部品と状態の分類",
+          "https://theinternetdesigns.com/apps/elements"
+        ],
+        [
+          "Recent｜転送先のデザイン一覧",
+          "https://recent.design/?ref=godly"
+        ],
+        [
+          "MDN｜範囲入力の最小・最大・刻み",
+          "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range"
+        ],
+        [
+          "W3C｜ドラッグ操作の代替手段",
+          "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+        ]
+      ],
+      "compare": [
+        "inc-bulk",
+        "実際の消費量とまとめ買いを比較したい"
+      ],
+      "variants": [
+        {
+          "id": "wheel",
+          "label": "前後をのぞかせる",
+          "use": "少しずつ量を調整したいとき。",
+          "rule": "現在値の上下に隣の値を並べ、増減に合わせて数字の列だけを短く送る。",
+          "visual": "中央の値は太く、前後は小さくする。領域外の候補は空ける。",
+          "test": "最小のときに0、最大のときに65が候補として表示されない。"
+        },
+        {
+          "id": "quick",
+          "label": "候補から選ぶ",
+          "use": "よく使う時間が決まっているとき。",
+          "rule": "代表値を直接選べるボタンと、5分単位の微調整を併記する。",
+          "visual": "候補は同じ幅にそろえ、現在値に一致するときだけ印を付ける。",
+          "test": "候補にない値に微調整したときに、前の選択印が外れる。"
+        },
+        {
+          "id": "range",
+          "label": "範囲から選ぶ",
+          "use": "大きな差を一度で動かしたいとき。",
+          "rule": "最小値と最大値を示した範囲入力に刻みを設定し、上下のボタンと同じ値に同期する。",
+          "visual": "つまみの上に確定値を置き、指で隠れにくくする。",
+          "test": "矢印キーと増減ボタンが同じ刻みで動き、境界を越えない。"
+        }
+      ],
+      "tags": [
+        "ホイール",
+        "タイマー",
+        "増減",
+        "入力",
+        "数値",
+        "ピッカー",
+        "スライダー"
+      ],
+      "try": "40分から5分ずつ増減し、上限と下限も試してください。表示を切り替えても同じ値が引き継がれます。"
+    }
   },
   {
     "id": "inc-bulk",
@@ -4933,5 +5429,1453 @@
     ],
     "visual": "数値を左右に並べ、確認中は比較を妨げない。星の印と完了ラベルを確定後だけ変える。",
     "fps": 30.0
+  },
+  {
+    "id": "web-hero",
+    "name": "最初の一画面と主役の配置",
+    "preview": "kit:hero",
+    "kind": "デザインスタイル",
+    "mode": "操作デモ",
+    "collection": "studio",
+    "tags": [
+      "ファーストビュー",
+      "LP",
+      "ヒーロー",
+      "FV",
+      "ヒーローセクション",
+      "キービジュアル",
+      "ランディングページ",
+      "hero",
+      "header"
+    ],
+    "kit": {
+      "key": "hero",
+      "title": "最初の一画面と主役の配置",
+      "order": 1,
+      "kind": "デザインスタイル",
+      "purpose": "配置と読みやすさ",
+      "media": [
+        "画像主体",
+        "ミックス"
+      ],
+      "scope": "新作を紹介するページの冒頭",
+      "lead": "同じ星空観測会を、言葉・製品・一枚絵のどれから見せるか選ぶ。",
+      "why": "イベント告知、新作の紹介、ゲームの特設ページ。",
+      "guard": "主操作と補助リンクの強さを分ける。狭い幅は本文と操作を優先し、大判の絵が重なる部分には十分な明暗差を取る。",
+      "origin": "Wonderlistの中央見出しと二つの導線、Wedoflowの製品紹介、Landddingのサイト事例とModulifyの業種別見本を参照。Neat Iconsでは背景の図柄から中央の文へ明度が変わる。",
+      "limits": "図鑑の題材と絵は独自。縮小表示はコンテナ幅を変える比較で、実機サイズの計測ではない。",
+      "sites": [
+        8,
+        6,
+        7,
+        11,
+        2
+      ],
+      "sources": [
+        [
+          "Wonderlist｜Figma向けデザインの公開見本",
+          "https://wonderlist.design/"
+        ],
+        [
+          "Wedoflow｜業種とタグで選ぶWebflow作例",
+          "https://wedoflow.com/"
+        ],
+        [
+          "Landdding｜更新時期とタグで探すサイト集",
+          "https://landdding.com/"
+        ],
+        [
+          "Modulify Templates｜業種別件数と公開見本",
+          "https://modulify.ai/templates"
+        ],
+        [
+          "Neat Icons｜同じ図柄の6つのスタイル",
+          "https://neaticons.com/"
+        ],
+        [
+          "Wedoflow｜製品写真と機能紹介の構成",
+          "https://www.wedoflow.com/t/maxero"
+        ],
+        [
+          "Landdding｜スタジオのタグと配色表示",
+          "https://landdding.com/l/holographik-co-618d7e9d"
+        ],
+        [
+          "Modulify Templates｜建築スタジオの公開一覧",
+          "https://modulify.ai/templates?category=architecture"
+        ],
+        [
+          "W3C｜テキストのサイズ変更",
+          "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+        ]
+      ],
+      "compare": [
+        "type-01",
+        "見出しの動きだけを調整したい"
+      ],
+      "variants": [
+        {
+          "id": "center",
+          "label": "中央に宣言",
+          "use": "一言で内容が伝わる催しに。",
+          "rule": "短い見出しを中央で二行以内に収め、ひとこと説明、主操作、補足の順に置く。",
+          "visual": "明るい紙色に濃紺の大きな活字を置き、キーワードだけ朱色にする。",
+          "test": "見出しを二行にしても主操作が隠れず、補足と区別できる。"
+        },
+        {
+          "id": "split",
+          "label": "左右に分割",
+          "use": "仕組みと実物の両方を見せたいとき。",
+          "rule": "左に名称と操作、右に主役の図版を置く。幅が足りないときは文章とボタンを先に縦積みにする。",
+          "visual": "濃紺の面に真鍮色の観測器を描き、斜めの筒を見出しの方向へ向ける。",
+          "test": "狭い幅と広い幅で操作順が一致し、図版がボタンを覆わない。"
+        },
+        {
+          "id": "bleed",
+          "label": "一枚絵に重ねる",
+          "use": "雰囲気を先に伝える作品に。",
+          "rule": "風景を端まで敷き、読み始める側に暗い階調を重ね、焦点を反対側に逃がす。",
+          "visual": "水平線を下三分の一に置き、月と見出しの間に余白を残す。",
+          "test": "左右を切り詰めても主題の月が見え、文字と背景の明暗差を維持する。"
+        }
+      ],
+      "tags": [
+        "ファーストビュー",
+        "LP",
+        "ヒーロー",
+        "FV",
+        "ヒーローセクション",
+        "キービジュアル",
+        "ランディングページ",
+        "hero",
+        "header"
+      ],
+      "try": "「小さい画面」を切り替え、見出しが長くなっても日程ボタンを見つけられるか試します。"
+    },
+    "status": "公開見本と独自案",
+    "features": [
+      [
+        "選ぶ目安",
+        "一言で内容が伝わる催しに。"
+      ],
+      [
+        "組み立て方",
+        "短い見出しを中央で二行以内に収め、ひとこと説明、主操作、補足の順に置く。"
+      ],
+      [
+        "見た目と動きの例",
+        "明るい紙色に濃紺の大きな活字を置き、キーワードだけ朱色にする。"
+      ],
+      [
+        "崩れやすいところ",
+        "主操作と補助リンクの強さを分ける。狭い幅は本文と操作を優先し、大判の絵が重なる部分には十分な明暗差を取る。"
+      ]
+    ],
+    "prompt": "[制作する画面]の「新作を紹介するページの冒頭」に、最初の一画面と主役の配置の「中央に宣言」案（WEB-HERO）を取り入れてください。\n短い見出しを中央で二行以内に収め、ひとこと説明、主操作、補足の順に置く。\n表現の例　明るい紙色に濃紺の大きな活字を置き、キーワードだけ朱色にする。\n主操作と補助リンクの強さを分ける。狭い幅は本文と操作を優先し、大判の絵が重なる部分には十分な明暗差を取る。\n既存の機能と世界観を保ち、独自の素材を使う。狭い画面、キーボード、タッチ、動きの軽減に対応する。\n合格条件　見出しを二行にしても主操作が隠れず、補足と区別できる。\n反映箇所と実際に試した結果、未確認点を報告してください。\n設計例　https://almondusagi.github.io/ui-atlas/#set-web-hero-center",
+    "purpose": "配置と読みやすさ",
+    "lead": "同じ星空観測会を、言葉・製品・一枚絵のどれから見せるか選ぶ。",
+    "media": [
+      "画像主体",
+      "ミックス"
+    ],
+    "scope": "新作を紹介するページの冒頭",
+    "try": "「小さい画面」を切り替え、見出しが長くなっても日程ボタンを見つけられるか試します。",
+    "why": "イベント告知、新作の紹介、ゲームの特設ページ。",
+    "guard": "主操作と補助リンクの強さを分ける。狭い幅は本文と操作を優先し、大判の絵が重なる部分には十分な明暗差を取る。",
+    "compare": [
+      "type-01",
+      "見出しの動きだけを調整したい"
+    ],
+    "origin": "Wonderlistの中央見出しと二つの導線、Wedoflowの製品紹介、Landddingのサイト事例とModulifyの業種別見本を参照。Neat Iconsでは背景の図柄から中央の文へ明度が変わる。",
+    "limits": "図鑑の題材と絵は独自。縮小表示はコンテナ幅を変える比較で、実機サイズの計測ではない。",
+    "sources": [
+      [
+        "Wonderlist｜Figma向けデザインの公開見本",
+        "https://wonderlist.design/"
+      ],
+      [
+        "Wedoflow｜業種とタグで選ぶWebflow作例",
+        "https://wedoflow.com/"
+      ],
+      [
+        "Landdding｜更新時期とタグで探すサイト集",
+        "https://landdding.com/"
+      ],
+      [
+        "Modulify Templates｜業種別件数と公開見本",
+        "https://modulify.ai/templates"
+      ],
+      [
+        "Neat Icons｜同じ図柄の6つのスタイル",
+        "https://neaticons.com/"
+      ],
+      [
+        "Wedoflow｜製品写真と機能紹介の構成",
+        "https://www.wedoflow.com/t/maxero"
+      ],
+      [
+        "Landdding｜スタジオのタグと配色表示",
+        "https://landdding.com/l/holographik-co-618d7e9d"
+      ],
+      [
+        "Modulify Templates｜建築スタジオの公開一覧",
+        "https://modulify.ai/templates?category=architecture"
+      ],
+      [
+        "W3C｜テキストのサイズ変更",
+        "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+      ]
+    ],
+    "rule": "短い見出しを中央で二行以内に収め、ひとこと説明、主操作、補足の順に置く。",
+    "visual": "明るい紙色に濃紺の大きな活字を置き、キーワードだけ朱色にする。",
+    "test": "見出しを二行にしても主操作が隠れず、補足と区別できる。"
+  },
+  {
+    "id": "web-path",
+    "name": "ページをつなぐ順序",
+    "preview": "kit:path",
+    "kind": "操作パターン",
+    "mode": "操作デモ",
+    "collection": "studio",
+    "tags": [
+      "情報設計",
+      "サイトマップ",
+      "CMS",
+      "ナビゲーション",
+      "実績",
+      "ポートフォリオ",
+      "サービス",
+      "導線"
+    ],
+    "kit": {
+      "key": "path",
+      "title": "ページをつなぐ順序",
+      "order": 2,
+      "kind": "操作パターン",
+      "purpose": "導入と画面遷移",
+      "media": [
+        "テキスト主体",
+        "ミックス"
+      ],
+      "scope": "紹介から詳細・次の行動までのページ構成",
+      "lead": "同じ観測施設のサイトを、利用目的・記録・展示の三つの入口からたどる。",
+      "why": "サービス紹介、イベントのアーカイブ、作品集。",
+      "guard": "現在地と途中から戻る手段を見せる。各ページには内容を表す見出しを一つ置き、繰り返す項目は同じ見出し構造で描画する。",
+      "origin": "WedoflowのCataniaではサービス・事例・記事ごとに一覧と詳細が分かれる。Landddingのゲーム関連事例にはトップと更新記事があり、WonderlistとModulifyの公開見本で図版を先に見せる配置を比較した。",
+      "limits": "実際のページ間遷移を一つの枠に縮めた模擬例。CMSの内部構造や各製品の管理機能は未検証。",
+      "sites": [
+        6,
+        7,
+        8,
+        11
+      ],
+      "sources": [
+        [
+          "Wedoflow｜業種とタグで選ぶWebflow作例",
+          "https://wedoflow.com/"
+        ],
+        [
+          "Landdding｜更新時期とタグで探すサイト集",
+          "https://landdding.com/"
+        ],
+        [
+          "Wonderlist｜Figma向けデザインの公開見本",
+          "https://wonderlist.design/"
+        ],
+        [
+          "Modulify Templates｜業種別件数と公開見本",
+          "https://modulify.ai/templates"
+        ],
+        [
+          "Wedoflow｜サービス紹介と個別事例の構成",
+          "https://www.wedoflow.com/t/catania"
+        ],
+        [
+          "Wedoflow｜製品写真と機能紹介の構成",
+          "https://www.wedoflow.com/t/maxero"
+        ],
+        [
+          "Landdding｜ゲーム関連サイトの複数ページを比較",
+          "https://landdding.com/l/nexplayground-com-a35753a6"
+        ],
+        [
+          "Modulify Templates｜建築スタジオの公開一覧",
+          "https://modulify.ai/templates?category=architecture"
+        ],
+        [
+          "W3C｜フォーカスの可視化",
+          "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+        ]
+      ],
+      "compare": [
+        "journey-01",
+        "一続きの道で工程を示したい"
+      ],
+      "variants": [
+        {
+          "id": "service",
+          "label": "目的から探す",
+          "use": "初めての人に選択を手伝いたいとき。",
+          "rule": "利用目的を先に選び、対応する体験と必要な持ち物を示してから日程を案内する。",
+          "visual": "短い二択、所要時間付きの説明、日程の順に一段ずつ開く。",
+          "test": "目的を変えると対応する体験名と最後の日程が両方変わる。"
+        },
+        {
+          "id": "journal",
+          "label": "記事からたどる",
+          "use": "更新が続くサービスやゲームに。",
+          "rule": "新しい順の見出し一覧から記事を開き、日付と関連する観測回へつなぐ。",
+          "visual": "日付を小さな等幅数字でそろえ、記事名を一段太くする。",
+          "test": "別の記事を開いても記事名と日付が混ざらず、戻ると選択行が残る。"
+        },
+        {
+          "id": "folio",
+          "label": "作品から入る",
+          "use": "絵や制作例が判断材料になるとき。",
+          "rule": "図版を選んで制作背景へ進み、同じシリーズの関連作を示す。",
+          "visual": "最初は絵を大きく、詳細では図版を縮めて解説に幅を渡す。",
+          "test": "作品名をキーボードで選択でき、詳細から戻って同じ作品を特定できる。"
+        }
+      ],
+      "tags": [
+        "情報設計",
+        "サイトマップ",
+        "CMS",
+        "ナビゲーション",
+        "実績",
+        "ポートフォリオ",
+        "サービス",
+        "導線"
+      ],
+      "try": "図の各段を選び、次へ進んで前の段に戻ります。何を選んだかが引き継がれる場所を確認してください。"
+    },
+    "status": "公開見本と独自案",
+    "features": [
+      [
+        "選ぶ目安",
+        "初めての人に選択を手伝いたいとき。"
+      ],
+      [
+        "組み立て方",
+        "利用目的を先に選び、対応する体験と必要な持ち物を示してから日程を案内する。"
+      ],
+      [
+        "見た目と動きの例",
+        "短い二択、所要時間付きの説明、日程の順に一段ずつ開く。"
+      ],
+      [
+        "崩れやすいところ",
+        "現在地と途中から戻る手段を見せる。各ページには内容を表す見出しを一つ置き、繰り返す項目は同じ見出し構造で描画する。"
+      ]
+    ],
+    "prompt": "[制作する画面]の「紹介から詳細・次の行動までのページ構成」に、ページをつなぐ順序の「目的から探す」案（WEB-PATH）を取り入れてください。\n利用目的を先に選び、対応する体験と必要な持ち物を示してから日程を案内する。\n表現の例　短い二択、所要時間付きの説明、日程の順に一段ずつ開く。\n現在地と途中から戻る手段を見せる。各ページには内容を表す見出しを一つ置き、繰り返す項目は同じ見出し構造で描画する。\n既存の機能と世界観を保ち、独自の素材を使う。狭い画面、キーボード、タッチ、動きの軽減に対応する。\n合格条件　目的を変えると対応する体験名と最後の日程が両方変わる。\n反映箇所と実際に試した結果、未確認点を報告してください。\n設計例　https://almondusagi.github.io/ui-atlas/#set-web-path-service",
+    "purpose": "導入と画面遷移",
+    "lead": "同じ観測施設のサイトを、利用目的・記録・展示の三つの入口からたどる。",
+    "media": [
+      "テキスト主体",
+      "ミックス"
+    ],
+    "scope": "紹介から詳細・次の行動までのページ構成",
+    "try": "図の各段を選び、次へ進んで前の段に戻ります。何を選んだかが引き継がれる場所を確認してください。",
+    "why": "サービス紹介、イベントのアーカイブ、作品集。",
+    "guard": "現在地と途中から戻る手段を見せる。各ページには内容を表す見出しを一つ置き、繰り返す項目は同じ見出し構造で描画する。",
+    "compare": [
+      "journey-01",
+      "一続きの道で工程を示したい"
+    ],
+    "origin": "WedoflowのCataniaではサービス・事例・記事ごとに一覧と詳細が分かれる。Landddingのゲーム関連事例にはトップと更新記事があり、WonderlistとModulifyの公開見本で図版を先に見せる配置を比較した。",
+    "limits": "実際のページ間遷移を一つの枠に縮めた模擬例。CMSの内部構造や各製品の管理機能は未検証。",
+    "sources": [
+      [
+        "Wedoflow｜業種とタグで選ぶWebflow作例",
+        "https://wedoflow.com/"
+      ],
+      [
+        "Landdding｜更新時期とタグで探すサイト集",
+        "https://landdding.com/"
+      ],
+      [
+        "Wonderlist｜Figma向けデザインの公開見本",
+        "https://wonderlist.design/"
+      ],
+      [
+        "Modulify Templates｜業種別件数と公開見本",
+        "https://modulify.ai/templates"
+      ],
+      [
+        "Wedoflow｜サービス紹介と個別事例の構成",
+        "https://www.wedoflow.com/t/catania"
+      ],
+      [
+        "Wedoflow｜製品写真と機能紹介の構成",
+        "https://www.wedoflow.com/t/maxero"
+      ],
+      [
+        "Landdding｜ゲーム関連サイトの複数ページを比較",
+        "https://landdding.com/l/nexplayground-com-a35753a6"
+      ],
+      [
+        "Modulify Templates｜建築スタジオの公開一覧",
+        "https://modulify.ai/templates?category=architecture"
+      ],
+      [
+        "W3C｜フォーカスの可視化",
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+      ]
+    ],
+    "rule": "利用目的を先に選び、対応する体験と必要な持ち物を示してから日程を案内する。",
+    "visual": "短い二択、所要時間付きの説明、日程の順に一段ずつ開く。",
+    "test": "目的を変えると対応する体験名と最後の日程が両方変わる。"
+  },
+  {
+    "id": "web-cta",
+    "name": "次の行動を伝えるCTA",
+    "preview": "kit:cta",
+    "kind": "操作パターン",
+    "mode": "操作デモ",
+    "collection": "studio",
+    "tags": [
+      "CTA",
+      "主ボタン",
+      "副ボタン",
+      "料金",
+      "フォーム",
+      "購入",
+      "モーダル",
+      "エラー",
+      "行動喚起"
+    ],
+    "kit": {
+      "key": "cta",
+      "title": "次の行動を伝えるCTA",
+      "order": 5,
+      "kind": "操作パターン",
+      "purpose": "探す・選ぶ",
+      "media": [
+        "テキスト主体",
+        "ミックス"
+      ],
+      "scope": "次の行動と確定の手前",
+      "lead": "同じ体験案内を、主副ボタン・入力・プラン比較・確認の四つの段階で試す。",
+      "why": "ゲームの体験開始、招待の下書き、料金比較と最終確認。",
+      "guard": "何が起こるかを動詞と対象で書く。入力を直せるようにし、戻る操作と確定を同じ座標で連続させない。事実のない残数や期限は載せない。",
+      "origin": "CTA.galleryのボタン・フォーム・料金・ダイアログの分類と文言の解説、WonderlistとShotreelの主副導線、Modulifyの入力欄、The Internet Designsの画面例を参照。",
+      "limits": "すべて端末内の試作。登録、送信、決済を行わず、実際の成約率や効果は未検証。",
+      "sites": [
+        10,
+        8,
+        3,
+        5,
+        9
+      ],
+      "sources": [
+        [
+          "CTA.gallery｜操作の種類・業種・表示モード",
+          "https://cta.gallery/"
+        ],
+        [
+          "Wonderlist｜Figma向けデザインの公開見本",
+          "https://wonderlist.design/"
+        ],
+        [
+          "Shotreel｜静止画の見せ方と画角の一覧",
+          "https://shotreel.app/"
+        ],
+        [
+          "Modulify｜入力例と編集への入口",
+          "https://modulify.ai/"
+        ],
+        [
+          "The Internet Designs｜操作・画面・タイポグラフィ",
+          "https://theinternetdesigns.com/"
+        ],
+        [
+          "CTA.gallery｜ボタンの言葉と配置の考え方",
+          "https://www.cta.gallery/cta-tips"
+        ],
+        [
+          "CTA.gallery｜入力とボタンの配置",
+          "https://www.cta.gallery/categories/form"
+        ],
+        [
+          "CTA.gallery｜プラン選択の作例",
+          "https://www.cta.gallery/categories/pricing"
+        ],
+        [
+          "The Internet Designs｜部品と状態の分類",
+          "https://theinternetdesigns.com/apps/elements"
+        ],
+        [
+          "W3C｜ステータスメッセージ",
+          "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+        ],
+        [
+          "W3C｜フォーカスの可視化",
+          "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+        ]
+      ],
+      "compare": [
+        "web-hero",
+        "見出しから操作までの全体を決めたい"
+      ],
+      "variants": [
+        {
+          "id": "actions",
+          "label": "主操作と下見",
+          "use": "今すぐ試す人と、先に見たい人を案内する。",
+          "rule": "主操作は始まる内容を明示し、補助操作は見本に限定する。別々の結果を同じ場所へ返す。",
+          "visual": "濃い面のボタンと下線付きテキストで強さを分ける。",
+          "test": "補助操作で開始状態にならず、どちらもキーボードで戻れる。"
+        },
+        {
+          "id": "field",
+          "label": "入力と結果",
+          "use": "一つの値で次へ進むとき。",
+          "rule": "入力欄に常時ラベルを添え、不足は近くで説明する。修正したら同じ欄から再試行できるようにする。",
+          "visual": "欄とボタンを一列に置き、幅が足りなければボタンを下へ送る。",
+          "test": "空白だけでは完了せず、修正後に値が消えずに一度だけ完了する。"
+        },
+        {
+          "id": "plans",
+          "label": "プラン比較",
+          "use": "選ぶ条件が操作より先にあるとき。",
+          "rule": "期間と違いを各選択肢に明記し、選択した名前と合計を最後のボタンにも反映する。",
+          "visual": "同じ高さの二枚に内容と費用をそろえ、選択枠にチェックを付ける。",
+          "test": "切り替えるたびに選択名と確認内容が一致し、選択だけでは確定しない。"
+        },
+        {
+          "id": "confirm",
+          "label": "確認と取消",
+          "use": "変更内容を読み直してほしいとき。",
+          "rule": "影響と対象を示す確認面を開き、取消に最初のフォーカスを置く。確定は別の操作にする。",
+          "visual": "元の位置に取消を残し、確定を右へ分ける。",
+          "test": "二度押しやEscapeでは確定せず、取消後に最初の操作へ戻れる。"
+        }
+      ],
+      "tags": [
+        "CTA",
+        "主ボタン",
+        "副ボタン",
+        "料金",
+        "フォーム",
+        "購入",
+        "モーダル",
+        "エラー",
+        "行動喚起"
+      ],
+      "try": "案を切り替え、押す前の予想と結果を比べます。入力は空のまま確定し、確認画面では一度取り消してください。"
+    },
+    "status": "公開見本と独自案",
+    "features": [
+      [
+        "選ぶ目安",
+        "今すぐ試す人と、先に見たい人を案内する。"
+      ],
+      [
+        "組み立て方",
+        "主操作は始まる内容を明示し、補助操作は見本に限定する。別々の結果を同じ場所へ返す。"
+      ],
+      [
+        "見た目と動きの例",
+        "濃い面のボタンと下線付きテキストで強さを分ける。"
+      ],
+      [
+        "崩れやすいところ",
+        "何が起こるかを動詞と対象で書く。入力を直せるようにし、戻る操作と確定を同じ座標で連続させない。事実のない残数や期限は載せない。"
+      ]
+    ],
+    "prompt": "[制作する画面]の「次の行動と確定の手前」に、次の行動を伝えるCTAの「主操作と下見」案（WEB-CTA）を取り入れてください。\n主操作は始まる内容を明示し、補助操作は見本に限定する。別々の結果を同じ場所へ返す。\n表現の例　濃い面のボタンと下線付きテキストで強さを分ける。\n何が起こるかを動詞と対象で書く。入力を直せるようにし、戻る操作と確定を同じ座標で連続させない。事実のない残数や期限は載せない。\n既存の機能と世界観を保ち、独自の素材を使う。狭い画面、キーボード、タッチ、動きの軽減に対応する。\n合格条件　補助操作で開始状態にならず、どちらもキーボードで戻れる。\n反映箇所と実際に試した結果、未確認点を報告してください。\n設計例　https://almondusagi.github.io/ui-atlas/#set-web-cta-actions",
+    "purpose": "探す・選ぶ",
+    "lead": "同じ体験案内を、主副ボタン・入力・プラン比較・確認の四つの段階で試す。",
+    "media": [
+      "テキスト主体",
+      "ミックス"
+    ],
+    "scope": "次の行動と確定の手前",
+    "try": "案を切り替え、押す前の予想と結果を比べます。入力は空のまま確定し、確認画面では一度取り消してください。",
+    "why": "ゲームの体験開始、招待の下書き、料金比較と最終確認。",
+    "guard": "何が起こるかを動詞と対象で書く。入力を直せるようにし、戻る操作と確定を同じ座標で連続させない。事実のない残数や期限は載せない。",
+    "compare": [
+      "web-hero",
+      "見出しから操作までの全体を決めたい"
+    ],
+    "origin": "CTA.galleryのボタン・フォーム・料金・ダイアログの分類と文言の解説、WonderlistとShotreelの主副導線、Modulifyの入力欄、The Internet Designsの画面例を参照。",
+    "limits": "すべて端末内の試作。登録、送信、決済を行わず、実際の成約率や効果は未検証。",
+    "sources": [
+      [
+        "CTA.gallery｜操作の種類・業種・表示モード",
+        "https://cta.gallery/"
+      ],
+      [
+        "Wonderlist｜Figma向けデザインの公開見本",
+        "https://wonderlist.design/"
+      ],
+      [
+        "Shotreel｜静止画の見せ方と画角の一覧",
+        "https://shotreel.app/"
+      ],
+      [
+        "Modulify｜入力例と編集への入口",
+        "https://modulify.ai/"
+      ],
+      [
+        "The Internet Designs｜操作・画面・タイポグラフィ",
+        "https://theinternetdesigns.com/"
+      ],
+      [
+        "CTA.gallery｜ボタンの言葉と配置の考え方",
+        "https://www.cta.gallery/cta-tips"
+      ],
+      [
+        "CTA.gallery｜入力とボタンの配置",
+        "https://www.cta.gallery/categories/form"
+      ],
+      [
+        "CTA.gallery｜プラン選択の作例",
+        "https://www.cta.gallery/categories/pricing"
+      ],
+      [
+        "The Internet Designs｜部品と状態の分類",
+        "https://theinternetdesigns.com/apps/elements"
+      ],
+      [
+        "W3C｜ステータスメッセージ",
+        "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+      ],
+      [
+        "W3C｜フォーカスの可視化",
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+      ]
+    ],
+    "rule": "主操作は始まる内容を明示し、補助操作は見本に限定する。別々の結果を同じ場所へ返す。",
+    "visual": "濃い面のボタンと下線付きテキストで強さを分ける。",
+    "test": "補助操作で開始状態にならず、どちらもキーボードで戻れる。"
+  },
+  {
+    "id": "web-icon",
+    "name": "アイコンの線・面・反応",
+    "preview": "kit:icon",
+    "kind": "デザインスタイル",
+    "mode": "操作デモ",
+    "collection": "studio",
+    "tags": [
+      "icon",
+      "SVG",
+      "線画",
+      "ツートーン",
+      "デュオトーン",
+      "ピクトグラム",
+      "hover",
+      "モーション"
+    ],
+    "kit": {
+      "key": "icon",
+      "title": "アイコンの線・面・反応",
+      "order": 6,
+      "kind": "デザインスタイル",
+      "purpose": "押し心地と入力",
+      "media": [
+        "画像主体"
+      ],
+      "scope": "操作を見分ける小さな記号",
+      "lead": "ベル・しおり・方位磁針の形を保ち、輪郭と塗りの6案を比べる。",
+      "why": "道具欄、ナビゲーション、通知と保存。",
+      "guard": "図形と操作領域を分離する。記号に操作名を添え、動きと色を消しても状態を読めるようにする。選択の有無は独立した文字と押下状態で示す。",
+      "origin": "Neat Iconsの24px基準、丸形4案・角形2案とホバー動作の公開説明を参照。RecentとThe Internet Designsで記号単体の見本と使用中の状態を比較した。",
+      "limits": "図形と動作は図鑑用に描き起こしたもの。配布SVG、有料の動作コード、Figmaコンポーネントは使用していない。",
+      "sites": [
+        2,
+        1,
+        9
+      ],
+      "sources": [
+        [
+          "Neat Icons｜同じ図柄の6つのスタイル",
+          "https://neaticons.com/"
+        ],
+        [
+          "Godly｜確認時はRecentへ転送",
+          "https://godly.website/"
+        ],
+        [
+          "The Internet Designs｜操作・画面・タイポグラフィ",
+          "https://theinternetdesigns.com/"
+        ],
+        [
+          "Neat Icons｜24pxのグリッドと形式の説明",
+          "https://neaticons.com/docs"
+        ],
+        [
+          "Recent｜転送先のデザイン一覧",
+          "https://recent.design/?ref=godly"
+        ],
+        [
+          "The Internet Designs｜部品と状態の分類",
+          "https://theinternetdesigns.com/apps/elements"
+        ],
+        [
+          "WAI-ARIA APG｜ボタンの状態と操作",
+          "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+        ],
+        [
+          "MDN｜動きを減らす設定",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+        ]
+      ],
+      "compare": [
+        "inc-press",
+        "ボタン本体の沈み方を選びたい"
+      ],
+      "variants": [
+        {
+          "id": "round",
+          "label": "丸い線",
+          "use": "親しみを出し、密度を抑えたいとき。",
+          "rule": "24角の座標で端と接合を丸くする。反応は中心から小さく回転させる。",
+          "visual": "太さ約2の輪郭を主役にし、内側の抜きを大きく残す。",
+          "test": "小さい表示でもベルの舌と輪郭がつぶれない。"
+        },
+        {
+          "id": "fill",
+          "label": "丸い面",
+          "use": "一瞬で形を拾いたいとき。",
+          "rule": "丸い輪郭を塗り、意味に必要な内部の形を背景色で抜く。",
+          "visual": "大きな一色面にし、しおりの切り欠きは深く取る。",
+          "test": "輪郭だけの表示と同じ向き・同じ中心で形を認識できる。"
+        },
+        {
+          "id": "tint",
+          "label": "同色の濃淡",
+          "use": "補助的な面で奥行きを見せる。",
+          "rule": "同じ色相で本体の淡い面と濃い輪郭を分ける。輪郭は背景に対して単独でも読める色にする。",
+          "visual": "淡色は面だけに使い、細い針や舌は濃く残す。",
+          "test": "淡い面を非表示にしても三つの記号を区別できる。"
+        },
+        {
+          "id": "pair",
+          "label": "二色で分ける",
+          "use": "動く部分を先に見せたいとき。",
+          "rule": "本体と可動部の色を分ける。形でも区切り、一つの部品が何を示すかを統一する。",
+          "visual": "深い藍を輪郭、朱色を舌・留め・針に用いる。",
+          "test": "単色に戻しても主要な部品が消えず、状態名を読める。"
+        },
+        {
+          "id": "sharp",
+          "label": "角のある線",
+          "use": "計器や編集ツールの見切りをそろえる。",
+          "rule": "曲線を短い直線へ置き換え、端は直角にする。鋭角の突き出しを制限する。",
+          "visual": "輪郭の角と基準線をそろえ、線の端に余計な丸みを出さない。",
+          "test": "縮小しても突き出した角が隣の記号に触れない。"
+        },
+        {
+          "id": "block",
+          "label": "角のある面",
+          "use": "小さな装備欄で輪郭を強くしたいとき。",
+          "rule": "直線中心のシルエットにし、必要な切り欠きと穴だけを残す。",
+          "visual": "正方形の枠内で余白を広めに取り、塗りの重さを調整する。",
+          "test": "点灯しても隣との境界とラベルが隠れず、押す領域が動かない。"
+        }
+      ],
+      "tags": [
+        "icon",
+        "SVG",
+        "線画",
+        "ツートーン",
+        "デュオトーン",
+        "ピクトグラム",
+        "hover",
+        "モーション"
+      ],
+      "try": "三つの記号を押して、揺れ・留め・回転の違いを確認します。「小さく見る」で縮小時の輪郭も比較できます。"
+    },
+    "status": "公開見本と独自案",
+    "features": [
+      [
+        "選ぶ目安",
+        "親しみを出し、密度を抑えたいとき。"
+      ],
+      [
+        "組み立て方",
+        "24角の座標で端と接合を丸くする。反応は中心から小さく回転させる。"
+      ],
+      [
+        "見た目と動きの例",
+        "太さ約2の輪郭を主役にし、内側の抜きを大きく残す。"
+      ],
+      [
+        "崩れやすいところ",
+        "図形と操作領域を分離する。記号に操作名を添え、動きと色を消しても状態を読めるようにする。選択の有無は独立した文字と押下状態で示す。"
+      ]
+    ],
+    "prompt": "[制作する画面]の「操作を見分ける小さな記号」に、アイコンの線・面・反応の「丸い線」案（WEB-ICON）を取り入れてください。\n24角の座標で端と接合を丸くする。反応は中心から小さく回転させる。\n表現の例　太さ約2の輪郭を主役にし、内側の抜きを大きく残す。\n図形と操作領域を分離する。記号に操作名を添え、動きと色を消しても状態を読めるようにする。選択の有無は独立した文字と押下状態で示す。\n既存の機能と世界観を保ち、独自の素材を使う。狭い画面、キーボード、タッチ、動きの軽減に対応する。\n合格条件　小さい表示でもベルの舌と輪郭がつぶれない。\n反映箇所と実際に試した結果、未確認点を報告してください。\n設計例　https://almondusagi.github.io/ui-atlas/#set-web-icon-round",
+    "purpose": "押し心地と入力",
+    "lead": "ベル・しおり・方位磁針の形を保ち、輪郭と塗りの6案を比べる。",
+    "media": [
+      "画像主体"
+    ],
+    "scope": "操作を見分ける小さな記号",
+    "try": "三つの記号を押して、揺れ・留め・回転の違いを確認します。「小さく見る」で縮小時の輪郭も比較できます。",
+    "why": "道具欄、ナビゲーション、通知と保存。",
+    "guard": "図形と操作領域を分離する。記号に操作名を添え、動きと色を消しても状態を読めるようにする。選択の有無は独立した文字と押下状態で示す。",
+    "compare": [
+      "inc-press",
+      "ボタン本体の沈み方を選びたい"
+    ],
+    "origin": "Neat Iconsの24px基準、丸形4案・角形2案とホバー動作の公開説明を参照。RecentとThe Internet Designsで記号単体の見本と使用中の状態を比較した。",
+    "limits": "図形と動作は図鑑用に描き起こしたもの。配布SVG、有料の動作コード、Figmaコンポーネントは使用していない。",
+    "sources": [
+      [
+        "Neat Icons｜同じ図柄の6つのスタイル",
+        "https://neaticons.com/"
+      ],
+      [
+        "Godly｜確認時はRecentへ転送",
+        "https://godly.website/"
+      ],
+      [
+        "The Internet Designs｜操作・画面・タイポグラフィ",
+        "https://theinternetdesigns.com/"
+      ],
+      [
+        "Neat Icons｜24pxのグリッドと形式の説明",
+        "https://neaticons.com/docs"
+      ],
+      [
+        "Recent｜転送先のデザイン一覧",
+        "https://recent.design/?ref=godly"
+      ],
+      [
+        "The Internet Designs｜部品と状態の分類",
+        "https://theinternetdesigns.com/apps/elements"
+      ],
+      [
+        "WAI-ARIA APG｜ボタンの状態と操作",
+        "https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+      ],
+      [
+        "MDN｜動きを減らす設定",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+      ]
+    ],
+    "rule": "24角の座標で端と接合を丸くする。反応は中心から小さく回転させる。",
+    "visual": "太さ約2の輪郭を主役にし、内側の抜きを大きく残す。",
+    "test": "小さい表示でもベルの舌と輪郭がつぶれない。"
+  },
+  {
+    "id": "web-depth",
+    "name": "立体カードと映像の構図",
+    "preview": "kit:depth",
+    "kind": "デザインスタイル",
+    "mode": "操作デモ",
+    "collection": "studio",
+    "tags": [
+      "3D",
+      "ショーリール",
+      "動画",
+      "カルーセル",
+      "スライダー",
+      "立体",
+      "奥行き",
+      "アイソメトリック",
+      "サムネイル",
+      "画像",
+      "ループ"
+    ],
+    "kit": {
+      "key": "depth",
+      "title": "立体カードと映像の構図",
+      "order": 10,
+      "kind": "デザインスタイル",
+      "purpose": "質感と奥行き",
+      "media": [
+        "画像主体",
+        "動画主体"
+      ],
+      "scope": "画像や実績を束ねた短い映像の構図",
+      "lead": "同じ図版を正面・周回・斜めの段・束で見せ、横長と縦長の収まりを比べる。",
+      "why": "ショーリール、ゲーム内図鑑、製品の画面紹介。",
+      "guard": "奥行きを持つ親の内側で札を変形し、切り抜きはその外の要素で行う。時刻を基準に描き、再生中だけ更新する。重要な説明は動画の外にも置く。",
+      "origin": "ShotreelのCover Flowの公開見本と、周回・等角配置・束をめくる各紹介を参照。Motionの奥行きのある作品選択、Wonderlistの複数画面とRecentの映像分類から用途を整理した。",
+      "limits": "CSSの立体変形で作った図鑑独自の6秒の動き。映像ファイルの生成・書き出し、各サービスの内部描画や有料テンプレートの動作は未検証。",
+      "sites": [
+        3,
+        4,
+        8,
+        1
+      ],
+      "sources": [
+        [
+          "Shotreel｜静止画の見せ方と画角の一覧",
+          "https://shotreel.app/"
+        ],
+        [
+          "Motion｜インタラクティブなセクション集",
+          "https://motionin.design/"
+        ],
+        [
+          "Wonderlist｜Figma向けデザインの公開見本",
+          "https://wonderlist.design/"
+        ],
+        [
+          "Godly｜確認時はRecentへ転送",
+          "https://godly.website/"
+        ],
+        [
+          "Shotreel｜中央で止める立体展示",
+          "https://shotreel.app/templates/cover-flow"
+        ],
+        [
+          "Shotreel｜楕円軌道の公開解説",
+          "https://shotreel.app/templates/photo-orbit"
+        ],
+        [
+          "Shotreel｜斜めに並べた画面",
+          "https://shotreel.app/templates/iso-cascade"
+        ],
+        [
+          "Shotreel｜束からめくる表現",
+          "https://shotreel.app/templates/deck-peel"
+        ],
+        [
+          "Recent｜転送先のデザイン一覧",
+          "https://recent.design/?ref=godly"
+        ],
+        [
+          "MDN｜透視投影の距離",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/perspective"
+        ],
+        [
+          "MDN｜立体配置を保つ条件",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style"
+        ],
+        [
+          "MDN｜フレーム時刻でアニメーションを進める",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+        ],
+        [
+          "MDN｜動きを減らす設定",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+        ]
+      ],
+      "compare": [
+        "da-parallax",
+        "背景と前景の視差だけをつけたい"
+      ],
+      "variants": [
+        {
+          "id": "cover",
+          "label": "正面で止める",
+          "use": "読ませたい画面が一枚ずつあるとき。",
+          "rule": "中央の札だけを正対させ、両脇を奥へ傾ける。移動区間と停止区間を交互に置く。",
+          "visual": "両側を約50度振り、中央の余白に別の札を重ねない。",
+          "test": "各停止位置で一枚だけが正対し、縦長にしても見出しが残る。"
+        },
+        {
+          "id": "orbit",
+          "label": "楕円を回る",
+          "use": "全体の量と奥行きを感じさせたいとき。",
+          "rule": "各札に等間隔の角度を割り当て、横位置と奥行きを正弦と余弦で計算する。",
+          "visual": "手前の札をやや低く、遠くの札を上へ小さく見せる。",
+          "test": "一周の前後で位置が一致し、奥の札が手前を横切らない。"
+        },
+        {
+          "id": "iso",
+          "label": "斜めの段",
+          "use": "同系統の複数画面をまとめて見せる。",
+          "rule": "共通の傾いた面上に行と列を作り、対角の順に短く浮かせる。",
+          "visual": "全体を同じ消失方向にそろえ、浮いた札の影だけ広げる。",
+          "test": "一時停止すると札の向きがそろい、上下関係が判別できる。"
+        },
+        {
+          "id": "peel",
+          "label": "束をめくる",
+          "use": "一枚ずつ内容を交代させたいとき。",
+          "rule": "手前の札だけを上へ送り、抜ける間に背後の札を一段ずつ前へ出す。",
+          "visual": "上端を軸に軽く倒しながら退場させ、後続は角度を戻す。",
+          "test": "早送りと逆方向の時間移動で、同じ時刻なら同じ札が先頭になる。"
+        }
+      ],
+      "tags": [
+        "3D",
+        "ショーリール",
+        "動画",
+        "カルーセル",
+        "スライダー",
+        "立体",
+        "奥行き",
+        "アイソメトリック",
+        "サムネイル",
+        "画像",
+        "ループ"
+      ],
+      "try": "再生してからつまみを止め、画角を切り替えてください。同じ時刻で中央の札がどれだけ読めるかを比べます。"
+    },
+    "status": "公開見本と独自案",
+    "features": [
+      [
+        "選ぶ目安",
+        "読ませたい画面が一枚ずつあるとき。"
+      ],
+      [
+        "組み立て方",
+        "中央の札だけを正対させ、両脇を奥へ傾ける。移動区間と停止区間を交互に置く。"
+      ],
+      [
+        "見た目と動きの例",
+        "両側を約50度振り、中央の余白に別の札を重ねない。"
+      ],
+      [
+        "崩れやすいところ",
+        "奥行きを持つ親の内側で札を変形し、切り抜きはその外の要素で行う。時刻を基準に描き、再生中だけ更新する。重要な説明は動画の外にも置く。"
+      ]
+    ],
+    "prompt": "[制作する画面]の「画像や実績を束ねた短い映像の構図」に、立体カードと映像の構図の「正面で止める」案（WEB-DEPTH）を取り入れてください。\n中央の札だけを正対させ、両脇を奥へ傾ける。移動区間と停止区間を交互に置く。\n表現の例　両側を約50度振り、中央の余白に別の札を重ねない。\n奥行きを持つ親の内側で札を変形し、切り抜きはその外の要素で行う。時刻を基準に描き、再生中だけ更新する。重要な説明は動画の外にも置く。\n既存の機能と世界観を保ち、独自の素材を使う。狭い画面、キーボード、タッチ、動きの軽減に対応する。\n合格条件　各停止位置で一枚だけが正対し、縦長にしても見出しが残る。\n反映箇所と実際に試した結果、未確認点を報告してください。\n設計例　https://almondusagi.github.io/ui-atlas/#set-web-depth-cover",
+    "purpose": "質感と奥行き",
+    "lead": "同じ図版を正面・周回・斜めの段・束で見せ、横長と縦長の収まりを比べる。",
+    "media": [
+      "画像主体",
+      "動画主体"
+    ],
+    "scope": "画像や実績を束ねた短い映像の構図",
+    "try": "再生してからつまみを止め、画角を切り替えてください。同じ時刻で中央の札がどれだけ読めるかを比べます。",
+    "why": "ショーリール、ゲーム内図鑑、製品の画面紹介。",
+    "guard": "奥行きを持つ親の内側で札を変形し、切り抜きはその外の要素で行う。時刻を基準に描き、再生中だけ更新する。重要な説明は動画の外にも置く。",
+    "compare": [
+      "da-parallax",
+      "背景と前景の視差だけをつけたい"
+    ],
+    "origin": "ShotreelのCover Flowの公開見本と、周回・等角配置・束をめくる各紹介を参照。Motionの奥行きのある作品選択、Wonderlistの複数画面とRecentの映像分類から用途を整理した。",
+    "limits": "CSSの立体変形で作った図鑑独自の6秒の動き。映像ファイルの生成・書き出し、各サービスの内部描画や有料テンプレートの動作は未検証。",
+    "sources": [
+      [
+        "Shotreel｜静止画の見せ方と画角の一覧",
+        "https://shotreel.app/"
+      ],
+      [
+        "Motion｜インタラクティブなセクション集",
+        "https://motionin.design/"
+      ],
+      [
+        "Wonderlist｜Figma向けデザインの公開見本",
+        "https://wonderlist.design/"
+      ],
+      [
+        "Godly｜確認時はRecentへ転送",
+        "https://godly.website/"
+      ],
+      [
+        "Shotreel｜中央で止める立体展示",
+        "https://shotreel.app/templates/cover-flow"
+      ],
+      [
+        "Shotreel｜楕円軌道の公開解説",
+        "https://shotreel.app/templates/photo-orbit"
+      ],
+      [
+        "Shotreel｜斜めに並べた画面",
+        "https://shotreel.app/templates/iso-cascade"
+      ],
+      [
+        "Shotreel｜束からめくる表現",
+        "https://shotreel.app/templates/deck-peel"
+      ],
+      [
+        "Recent｜転送先のデザイン一覧",
+        "https://recent.design/?ref=godly"
+      ],
+      [
+        "MDN｜透視投影の距離",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/perspective"
+      ],
+      [
+        "MDN｜立体配置を保つ条件",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-style"
+      ],
+      [
+        "MDN｜フレーム時刻でアニメーションを進める",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+      ],
+      [
+        "MDN｜動きを減らす設定",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+      ]
+    ],
+    "rule": "中央の札だけを正対させ、両脇を奥へ傾ける。移動区間と停止区間を交互に置く。",
+    "visual": "両側を約50度振り、中央の余白に別の札を重ねない。",
+    "test": "各停止位置で一枚だけが正対し、縦長にしても見出しが残る。"
+  },
+  {
+    "id": "web-lens",
+    "name": "焦点に反応する作品の壁",
+    "preview": "kit:lens",
+    "kind": "操作パターン",
+    "mode": "操作デモ",
+    "collection": "studio",
+    "tags": [
+      "レンズ",
+      "ポインター",
+      "インタラクティブ",
+      "視差",
+      "マウス",
+      "ホバー",
+      "フォーカス",
+      "スポットライト"
+    ],
+    "kit": {
+      "key": "lens",
+      "title": "焦点に反応する作品の壁",
+      "order": 11,
+      "kind": "操作パターン",
+      "purpose": "質感と奥行き",
+      "media": [
+        "画像主体",
+        "ミックス"
+      ],
+      "scope": "作品集や地図で指した付近の強調",
+      "lead": "周囲をよける、局所を拡大する、明るさを変える。視線を集める方法を同じ図版で比べる。",
+      "why": "展示の導入、アイテムの観察、探索マップ。",
+      "guard": "移動する図柄とは別に、位置を測る固定枠を持つ。タッチはタップで位置を指定できるようにし、スクロールを奪わない。キーとボタンでも同じ場所を選べるようにする。",
+      "origin": "MotionのMomentsで指す位置に応じて手前の写真と周囲の空きが変わる様子を確認。LoupeとApertureの公開説明、ShotreelとThe Internet Designsの近接・操作例から異なる強調を比較した。",
+      "limits": "拡大は円形の切り抜きと再描画で近似。光の物理屈折、元作の画像やプログラムの再現は行わない。",
+      "sites": [
+        4,
+        3,
+        9
+      ],
+      "sources": [
+        [
+          "Motion｜インタラクティブなセクション集",
+          "https://motionin.design/"
+        ],
+        [
+          "Shotreel｜静止画の見せ方と画角の一覧",
+          "https://shotreel.app/"
+        ],
+        [
+          "The Internet Designs｜操作・画面・タイポグラフィ",
+          "https://theinternetdesigns.com/"
+        ],
+        [
+          "Motion｜写真の間に焦点を作る作例",
+          "https://motionin.design/gallery/moments"
+        ],
+        [
+          "Motion｜見出しとレンズの作例",
+          "https://motionin.design/gallery/loupe"
+        ],
+        [
+          "Motion｜大きさの異なる写真の流れ",
+          "https://motionin.design/gallery/aperture"
+        ],
+        [
+          "MDN｜ポインターイベント",
+          "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events"
+        ],
+        [
+          "W3C｜ドラッグ操作の代替手段",
+          "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+        ],
+        [
+          "MDN｜動きを減らす設定",
+          "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+        ]
+      ],
+      "compare": [
+        "ref-spacing",
+        "枠の浮き上がりだけを試したい"
+      ],
+      "variants": [
+        {
+          "id": "push",
+          "label": "周囲をよける",
+          "use": "選択中の一枚を最前面に出すとき。",
+          "rule": "焦点から各タイルへの距離を測り、近いタイルほど外へ押し、選択した一枚を中央に浮かせる。",
+          "visual": "遠い列は固定し、近い列だけ隙間と影を広げる。",
+          "test": "端を選んでも前景の札が枠に収まり、元の並びを見失わない。"
+        },
+        {
+          "id": "lens",
+          "label": "丸い拡大鏡",
+          "use": "細部を位置関係ごと見せたいとき。",
+          "rule": "同じ場面をもう一度拡大して描き、焦点を中心とする円で切り取る。",
+          "visual": "薄い縁と一筋の反射を付け、円外の倍率を固定する。",
+          "test": "中央と四隅で拡大する位置がずれず、円を外すと元の絵に戻る。"
+        },
+        {
+          "id": "light",
+          "label": "光で探す",
+          "use": "周囲を動かさず注目させたいとき。",
+          "rule": "暗幕の一部を柔らかく抜き、指した付近だけ元の明るさを見せる。",
+          "visual": "外周の暗さを控えめにし、選択位置には細い十字を重ねる。",
+          "test": "焦点を移してもタイルの位置が変わらず、文字で選択箇所を確認できる。"
+        }
+      ],
+      "tags": [
+        "レンズ",
+        "ポインター",
+        "インタラクティブ",
+        "視差",
+        "マウス",
+        "ホバー",
+        "フォーカス",
+        "スポットライト"
+      ],
+      "try": "図の上を指すかタップし、矢印や下の位置ボタンでも焦点を移します。どの範囲まで影響が及ぶか見てください。"
+    },
+    "status": "公開見本と独自案",
+    "features": [
+      [
+        "選ぶ目安",
+        "選択中の一枚を最前面に出すとき。"
+      ],
+      [
+        "組み立て方",
+        "焦点から各タイルへの距離を測り、近いタイルほど外へ押し、選択した一枚を中央に浮かせる。"
+      ],
+      [
+        "見た目と動きの例",
+        "遠い列は固定し、近い列だけ隙間と影を広げる。"
+      ],
+      [
+        "崩れやすいところ",
+        "移動する図柄とは別に、位置を測る固定枠を持つ。タッチはタップで位置を指定できるようにし、スクロールを奪わない。キーとボタンでも同じ場所を選べるようにする。"
+      ]
+    ],
+    "prompt": "[制作する画面]の「作品集や地図で指した付近の強調」に、焦点に反応する作品の壁の「周囲をよける」案（WEB-LENS）を取り入れてください。\n焦点から各タイルへの距離を測り、近いタイルほど外へ押し、選択した一枚を中央に浮かせる。\n表現の例　遠い列は固定し、近い列だけ隙間と影を広げる。\n移動する図柄とは別に、位置を測る固定枠を持つ。タッチはタップで位置を指定できるようにし、スクロールを奪わない。キーとボタンでも同じ場所を選べるようにする。\n既存の機能と世界観を保ち、独自の素材を使う。狭い画面、キーボード、タッチ、動きの軽減に対応する。\n合格条件　端を選んでも前景の札が枠に収まり、元の並びを見失わない。\n反映箇所と実際に試した結果、未確認点を報告してください。\n設計例　https://almondusagi.github.io/ui-atlas/#set-web-lens-push",
+    "purpose": "質感と奥行き",
+    "lead": "周囲をよける、局所を拡大する、明るさを変える。視線を集める方法を同じ図版で比べる。",
+    "media": [
+      "画像主体",
+      "ミックス"
+    ],
+    "scope": "作品集や地図で指した付近の強調",
+    "try": "図の上を指すかタップし、矢印や下の位置ボタンでも焦点を移します。どの範囲まで影響が及ぶか見てください。",
+    "why": "展示の導入、アイテムの観察、探索マップ。",
+    "guard": "移動する図柄とは別に、位置を測る固定枠を持つ。タッチはタップで位置を指定できるようにし、スクロールを奪わない。キーとボタンでも同じ場所を選べるようにする。",
+    "compare": [
+      "ref-spacing",
+      "枠の浮き上がりだけを試したい"
+    ],
+    "origin": "MotionのMomentsで指す位置に応じて手前の写真と周囲の空きが変わる様子を確認。LoupeとApertureの公開説明、ShotreelとThe Internet Designsの近接・操作例から異なる強調を比較した。",
+    "limits": "拡大は円形の切り抜きと再描画で近似。光の物理屈折、元作の画像やプログラムの再現は行わない。",
+    "sources": [
+      [
+        "Motion｜インタラクティブなセクション集",
+        "https://motionin.design/"
+      ],
+      [
+        "Shotreel｜静止画の見せ方と画角の一覧",
+        "https://shotreel.app/"
+      ],
+      [
+        "The Internet Designs｜操作・画面・タイポグラフィ",
+        "https://theinternetdesigns.com/"
+      ],
+      [
+        "Motion｜写真の間に焦点を作る作例",
+        "https://motionin.design/gallery/moments"
+      ],
+      [
+        "Motion｜見出しとレンズの作例",
+        "https://motionin.design/gallery/loupe"
+      ],
+      [
+        "Motion｜大きさの異なる写真の流れ",
+        "https://motionin.design/gallery/aperture"
+      ],
+      [
+        "MDN｜ポインターイベント",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events"
+      ],
+      [
+        "W3C｜ドラッグ操作の代替手段",
+        "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+      ],
+      [
+        "MDN｜動きを減らす設定",
+        "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+      ]
+    ],
+    "rule": "焦点から各タイルへの距離を測り、近いタイルほど外へ押し、選択した一枚を中央に浮かせる。",
+    "visual": "遠い列は固定し、近い列だけ隙間と影を広げる。",
+    "test": "端を選んでも前景の札が枠に収まり、元の並びを見失わない。"
+  },
+  {
+    "id": "web-draft",
+    "name": "入力から変更案を確かめる",
+    "preview": "kit:draft",
+    "kind": "操作パターン",
+    "mode": "操作デモ",
+    "collection": "studio",
+    "tags": [
+      "AI",
+      "ビルダー",
+      "プロンプト",
+      "下書き",
+      "取り消し",
+      "プレビュー",
+      "undo"
+    ],
+    "kit": {
+      "key": "draft",
+      "title": "入力から変更案を確かめる",
+      "order": 9,
+      "kind": "操作パターン",
+      "purpose": "誤操作・負荷対策",
+      "media": [
+        "データ主体",
+        "テキスト主体"
+      ],
+      "scope": "編集前の提案と取り消し",
+      "lead": "題名を文章で入れる、ひな形から選ぶ、変更箇所を指す。どこが変わるかを先に確かめる。",
+      "why": "ページ編集、拠点の模様替え、プロフィールの設定。",
+      "guard": "下書き、プレビュー、反映済みを分ける。入力を変えたら前の提案を無効にし、取り消したら実際の表示も元に戻す。",
+      "origin": "Modulifyの例文付き入力欄と、公式の変更前の計画・場所指定・取り消しの説明を参照。Modulify Templatesのひな形選びとThe Internet Designsの手順別表示にも着目した。",
+      "limits": "図鑑の処理はあらかじめ決めた置換だけ。AIへの送信・生成、ひな形の複製、実ファイルの編集は行わない。",
+      "sites": [
+        5,
+        11,
+        9
+      ],
+      "sources": [
+        [
+          "Modulify｜入力例と編集への入口",
+          "https://modulify.ai/"
+        ],
+        [
+          "Modulify Templates｜業種別件数と公開見本",
+          "https://modulify.ai/templates"
+        ],
+        [
+          "The Internet Designs｜操作・画面・タイポグラフィ",
+          "https://theinternetdesigns.com/"
+        ],
+        [
+          "Modulify｜計画・箇所の指定・取り消し",
+          "https://modulify.ai/platform/ai-builder"
+        ],
+        [
+          "Modulify Templates｜業務アプリの公開一覧",
+          "https://modulify.ai/templates?category=saas"
+        ],
+        [
+          "The Internet Designs｜操作順に並べた画面",
+          "https://theinternetdesigns.com/apps/flows"
+        ],
+        [
+          "W3C｜ステータスメッセージ",
+          "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+        ]
+      ],
+      "compare": [
+        "web-cta",
+        "最後の確定操作を磨きたい"
+      ],
+      "variants": [
+        {
+          "id": "words",
+          "label": "文章で指定",
+          "use": "置きたい言葉が決まっているとき。",
+          "rule": "例文から始められる一行の題名欄を置き、空の入力や長すぎる入力を適用前に知らせる。",
+          "visual": "変更前後の文字を同じ大きさで並べ、差分を下線で示す。",
+          "test": "文面を再編集すると旧案を反映できず、新しい案だけを確定できる。"
+        },
+        {
+          "id": "template",
+          "label": "ひな形を選ぶ",
+          "use": "雰囲気から決めたいとき。",
+          "rule": "ひな形の候補を名前付きで見せ、確定前に見出しと配色が変わる範囲を伝える。",
+          "visual": "同じ部品に異なる背景色と見出しを当てて並べる。",
+          "test": "選択だけでは反映されず、元に戻すと題名も配色も戻る。"
+        },
+        {
+          "id": "point",
+          "label": "箇所を指定",
+          "use": "一か所だけ変えたいとき。",
+          "rule": "現在の画面で対象を選び、変更対象の名前と元の値を提案に含める。",
+          "visual": "対象を輪郭で囲い、対象外の行は同じ色と配置を保つ。",
+          "test": "見出しを選べばボタン名が、ボタンを選べば見出しが変わらない。"
+        }
+      ],
+      "tags": [
+        "AI",
+        "ビルダー",
+        "プロンプト",
+        "下書き",
+        "取り消し",
+        "プレビュー",
+        "undo"
+      ],
+      "try": "「変更案を見る」を押し、変更前後を比べてから反映します。「元に戻す」で元の内容と配色が戻るか試してください。"
+    },
+    "status": "公開見本と独自案",
+    "features": [
+      [
+        "選ぶ目安",
+        "置きたい言葉が決まっているとき。"
+      ],
+      [
+        "組み立て方",
+        "例文から始められる一行の題名欄を置き、空の入力や長すぎる入力を適用前に知らせる。"
+      ],
+      [
+        "見た目と動きの例",
+        "変更前後の文字を同じ大きさで並べ、差分を下線で示す。"
+      ],
+      [
+        "崩れやすいところ",
+        "下書き、プレビュー、反映済みを分ける。入力を変えたら前の提案を無効にし、取り消したら実際の表示も元に戻す。"
+      ]
+    ],
+    "prompt": "[制作する画面]の「編集前の提案と取り消し」に、入力から変更案を確かめるの「文章で指定」案（WEB-DRAFT）を取り入れてください。\n例文から始められる一行の題名欄を置き、空の入力や長すぎる入力を適用前に知らせる。\n表現の例　変更前後の文字を同じ大きさで並べ、差分を下線で示す。\n下書き、プレビュー、反映済みを分ける。入力を変えたら前の提案を無効にし、取り消したら実際の表示も元に戻す。\n既存の機能と世界観を保ち、独自の素材を使う。狭い画面、キーボード、タッチ、動きの軽減に対応する。\n合格条件　文面を再編集すると旧案を反映できず、新しい案だけを確定できる。\n反映箇所と実際に試した結果、未確認点を報告してください。\n設計例　https://almondusagi.github.io/ui-atlas/#set-web-draft-words",
+    "purpose": "誤操作・負荷対策",
+    "lead": "題名を文章で入れる、ひな形から選ぶ、変更箇所を指す。どこが変わるかを先に確かめる。",
+    "media": [
+      "データ主体",
+      "テキスト主体"
+    ],
+    "scope": "編集前の提案と取り消し",
+    "try": "「変更案を見る」を押し、変更前後を比べてから反映します。「元に戻す」で元の内容と配色が戻るか試してください。",
+    "why": "ページ編集、拠点の模様替え、プロフィールの設定。",
+    "guard": "下書き、プレビュー、反映済みを分ける。入力を変えたら前の提案を無効にし、取り消したら実際の表示も元に戻す。",
+    "compare": [
+      "web-cta",
+      "最後の確定操作を磨きたい"
+    ],
+    "origin": "Modulifyの例文付き入力欄と、公式の変更前の計画・場所指定・取り消しの説明を参照。Modulify Templatesのひな形選びとThe Internet Designsの手順別表示にも着目した。",
+    "limits": "図鑑の処理はあらかじめ決めた置換だけ。AIへの送信・生成、ひな形の複製、実ファイルの編集は行わない。",
+    "sources": [
+      [
+        "Modulify｜入力例と編集への入口",
+        "https://modulify.ai/"
+      ],
+      [
+        "Modulify Templates｜業種別件数と公開見本",
+        "https://modulify.ai/templates"
+      ],
+      [
+        "The Internet Designs｜操作・画面・タイポグラフィ",
+        "https://theinternetdesigns.com/"
+      ],
+      [
+        "Modulify｜計画・箇所の指定・取り消し",
+        "https://modulify.ai/platform/ai-builder"
+      ],
+      [
+        "Modulify Templates｜業務アプリの公開一覧",
+        "https://modulify.ai/templates?category=saas"
+      ],
+      [
+        "The Internet Designs｜操作順に並べた画面",
+        "https://theinternetdesigns.com/apps/flows"
+      ],
+      [
+        "W3C｜ステータスメッセージ",
+        "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html"
+      ]
+    ],
+    "rule": "例文から始められる一行の題名欄を置き、空の入力や長すぎる入力を適用前に知らせる。",
+    "visual": "変更前後の文字を同じ大きさで並べ、差分を下線で示す。",
+    "test": "文面を再編集すると旧案を反映できず、新しい案だけを確定できる。"
   }
 ]
