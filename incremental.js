@@ -42,6 +42,10 @@
       const controller=new AbortController();
       const listeners=[];
       const action = id => root.querySelector(`[data-act="${id}"]`);
+      // Completed actions disable their trigger. Keep keyboard focus in the study.
+      const focusRestart = () => {
+        if(live) action('restart').focus({preventScroll:true});
+      };
       const field = id => root.querySelector(`[data-val="${id}"]`);
       const set = (id, text) => {field(id).textContent=text};
       const status = text => {if (live) set('status',text)};
@@ -66,7 +70,7 @@
         listeners.forEach(fn=>fn());
         root.getAnimations({subtree:true}).forEach(anim=>anim.cancel());
       };
-      studies[key]({root,live,show,field,set,status,on,action,click,select,animate,pulse,cleanup});
+      studies[key]({root,live,show,field,set,status,on,action,click,select,animate,pulse,cleanup,focusRestart});
       click('restart',()=>{
         if (!live) return;
         build();
@@ -574,7 +578,7 @@
     update();
   }
 
-  function offline({show,field,action,click,set,status,animate,pulse}){
+  function offline({focusRestart,show,field,action,click,set,status,animate,pulse}){
     let claimed=false;
     const elapsed=90, rate=3, extra=90, reward=elapsed*rate+extra;
     show(`<div class="ix-paper">
@@ -601,11 +605,12 @@
       action('claim').textContent='受取済み';
       set('wallet',num(840+reward)+' G');
       pulse(field('wallet'));
+      focusRestart();
       status('360 G を加算 · 残高 1,200 G');
     });
   }
 
-  function prestige({show,root,field,action,click,set,status,pulse}){
+  function prestige({focusRestart,show,root,field,action,click,set,status,pulse}){
     let state='preview';
     show(`<div class="ix-orbit">
       <div class="ix-seal"><div>${icon('sun')}</div></div>
@@ -643,6 +648,7 @@
       set('rig','0台');
       set('keep','星の欠片 5個');
       pulse(field('effect'));
+      focusRestart();
       status('転生完了 · 欠片を3個獲得');
     });
   }

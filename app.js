@@ -1,13 +1,71 @@
 'use strict';
-const $=id=>document.getElementById(id); let data=[],selected=null,timer;
-const guide="このサイトをUIデザイン図鑑に追加してください。URL：[ここに貼る]。デザイン名・ID、共通基盤／スタイル／操作パターン／ゲームUI、テキスト／画像／動画／データ主体等の分類、視覚・余白・文字・配色・レイアウト、操作と状態、動き・レスポンシブ・アクセシビリティを分析。実際の観察と推定・未確認を分離し、元サイトの素材・コードをコピーせず独自の操作デモ（動きが重要なら無音の短い動画も）と再現用プロンプトを用意。UI Atlasのデータを更新し、動作確認して公開してください。";
-function flash(message){clearTimeout(timer);$('toast').textContent=message;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,3000)}
-async function copy(text){try{await navigator.clipboard.writeText(text)}catch{const el=document.createElement('textarea');el.value=text;el.style.position='fixed';el.style.left='-9999px';document.body.append(el);el.select();const ok=document.execCommand('copy');el.remove();if(!ok){flash('コピーできませんでした。本文を選択してコピーしてください。');return}}flash('コピーしました')}
-function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-const render={foundation:'<div class="mini"><div class="foundation-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="token-row"><i style="background:#126453"></i><i style="background:#182431"></i><i style="background:#f4f6f8"></i><i style="background:#fff"></i><strong>4px / 12列</strong></div></div>',mori:'<div class="mini"><div class="mori-shell"><div class="mori-nav"><i></i><i></i><i></i></div><div class="mori-main"><div class="met"><span>進捗</span><strong>60%</strong></div><div class="mori-bars"><span style="height:40%"></span><span style="height:65%"></span><span style="height:35%"></span><span style="height:100%"></span><span style="height:60%"></span></div><div>今日の目標</div></div></div></div>',filter:'<div class="mini"><div class="sample-list"><div class="mini-search">検索： すべて</div><span>スケジュール　完了</span><span>復習ノート　未完了</span><span>デザイン確認　未完了</span></div></div>',morph:'<div class="mini morph-demo"><div class="shape"></div><div class="demo-message">素材 → 完成形</div></div>',type:'<div class="mini type-demo"><div class="type-word">MAKE<br><span>IT.</span></div></div>',line:'<div class="mini line-demo"><div class="line-element"></div></div>',journey:'<div class="mini journey-demo"><svg class="journey-svg" viewBox="0 0 280 112" aria-hidden="true"><path d="M18 94 L18 42 Q18 21 40 21 L103 21 Q125 21 125 44 L125 72 Q125 94 148 94 L260 94" fill="none" stroke="#9bafd9" stroke-width="12" stroke-linecap="round"/><path d="M18 94 L18 42 Q18 21 40 21 L103 21 Q125 21 125 44 L125 72 Q125 94 148 94 L260 94" fill="none" stroke="#344d77" stroke-dasharray="4 8" stroke-width="2" class="journey-path"/><circle class="journey-marker" cx="18" cy="94" r="9"/><circle cx="260" cy="94" r="6" fill="#344d77"/></svg><div class="demo-message">旅の途中 · 0%</div></div>'};
-render.juice='<div class="mini game-stage"><p class="game-label">CLICK FEEDBACK</p><p class="game-counter">0</p><button class="game-click" type="button">CLICK!</button><div class="game-fx" aria-hidden="true"></div></div>';render.reward='<div class="mini game-stage"><p class="game-label">REWARD REVEAL</p><div class="game-crystal" aria-hidden="true">◈</div><div class="game-fx" aria-hidden="true"></div><div class="reward-text" role="status">報酬を開封</div><button class="game-click" type="button">OPEN</button></div>';
+const $ = (id) => document.getElementById(id);
+let data = [],
+  selected = null,
+  timer;
+const guide =
+  '次の参考資料をUIデザイン図鑑に追加してください。[URL] [気になった場面]。既存IDとの違い、用途・種類・制作物の主体・デモ形式を整理し、実際に確認できた範囲と提案を分けてください。一次資料と確認した版を記録し、独自のデモ、試し方、制作指示、合格条件、使い分けのリンクを用意してください。動きが重要なら独自の無音動画も添え、検索・操作・コピー・狭い画面を検証してください。';
+function flash(message) {
+  clearTimeout(timer);
+  $('toast').textContent = message;
+  $('toast').hidden = false;
+  timer = setTimeout(() => ($('toast').hidden = true), 3000);
+}
+async function copy(text, field) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const before = document.activeElement;
+    const temp = field || node('textarea');
+    if (!field) {
+      temp.value = text;
+      temp.readOnly = true;
+      temp.style.cssText = 'position:fixed;left:-9999px';
+      document.body.append(temp);
+    }
+    temp.focus({ preventScroll: true });
+    temp.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {}
+    if (!field) temp.remove();
+    if (copied || !field) before?.focus({ preventScroll: true });
+    if (!copied) {
+      if (field) flash('本文を選択しました。端末のコピー操作を使ってください。');
+      else window.prompt('依頼文を選択してコピーしてください。', text);
+      return;
+    }
+  }
+  flash('コピーしました');
+}
+function node(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const render = {
+  foundation:
+    '<div class="mini"><div class="foundation-grid"><i></i><i></i><i></i><i></i></div><div class="token-row"><i style="background:#126453"></i><i style="background:#182431"></i><i style="background:#f4f6f8"></i><i style="background:#fff"></i><strong>余白 8px / 4列</strong></div></div>',
+  mori: '<div class="mini"><div class="mori-shell"><div class="mori-nav"><i></i><i></i><i></i></div><div class="mori-main"><div class="met"><span>進捗</span><strong>60%</strong></div><div class="mori-bars"><span style="height:40%"></span><span style="height:65%"></span><span style="height:35%"></span><span style="height:100%"></span><span style="height:60%"></span></div><div>今日の目標</div></div></div></div>',
+  filter:
+    '<div class="mini"><div class="sample-list"><div class="mini-search">検索： すべて</div><span>スケジュール作成　完了</span><span>復習ノート　未完了</span><span>デザイン確認　未完了</span></div></div>',
+  morph:
+    '<div class="mini morph-demo"><div class="shape"></div><div class="demo-message">素材 → 完成形</div></div>',
+  type: '<div class="mini type-demo"><div class="type-word">MAKE<br><span>IT.</span></div></div>',
+  line: '<div class="mini line-demo"><div class="line-element"></div></div>',
+  journey:
+    '<div class="mini journey-demo"><svg class="journey-svg" viewBox="0 0 280 112" aria-hidden="true"><path d="M18 94 L18 42 Q18 21 40 21 L103 21 Q125 21 125 44 L125 72 Q125 94 148 94 L260 94" fill="none" stroke="#9bafd9" stroke-width="12" stroke-linecap="round"/><path d="M18 94 L18 42 Q18 21 40 21 L103 21 Q125 21 125 44 L125 72 Q125 94 148 94 L260 94" fill="none" stroke="#344d77" stroke-dasharray="4 8" stroke-width="2" class="journey-path"/><circle class="journey-marker" cx="18" cy="94" r="9"/><circle cx="260" cy="94" r="6" fill="#344d77"/></svg><div class="demo-message">旅の途中 · 0%</div></div>'
+};
+render.juice =
+  '<div class="mini game-stage"><p class="game-label">CLICK FEEDBACK</p><p class="game-counter">0</p><button class="game-click" type="button">CLICK!</button><div class="game-fx" aria-hidden="true"></div></div>';
+render.reward =
+  '<div class="mini game-stage"><p class="game-label">REWARD REVEAL</p><div class="game-crystal" aria-hidden="true">◈</div><div class="game-fx" aria-hidden="true"></div><div class="reward-text" role="status">報酬を開封</div><button class="game-click" type="button">OPEN</button></div>';
 // Keep selections independent of catalog filtering and detail navigation.
-const comboIds=new Set();let comboPrimary='';
+const comboIds = new Set();
+let comboPrimary = '';
+
 const presets=[
   {
     "id": "practical",
@@ -22,8 +80,9 @@ const presets=[
       "ref-columns"
     ],
     "primary": "mori-01",
-    "lead": "落ち着いた配色と検索、状態切替。情報を見つけやすく。",
-    "note": "一覧と設定はMORIを主軸に、検索はFILTER、表示密度はCOUPLED SWITCH。カード配分の変化は局所の詳細表示に限定し、過剰な演出を避ける。"
+    "lead": "進捗を読む → 検索で絞る → 密度を選ぶ",
+    "note": "主領域は目標と進捗、補助領域は履歴に使う。全体の列数と三枚のカード内の24分割を区別し、検索や表示密度を変えても選択を保つ。",
+    "check": "検索で0件にして解除し、表示密度を往復しても選んだ行が残るか試す。"
   },
   {
     "id": "media",
@@ -38,8 +97,9 @@ const presets=[
       "ref-columns"
     ],
     "primary": "ref-expand",
-    "lead": "光るナビ、連続するカードの展開、選択に連動した配置。",
-    "note": "LUMINOUS NAVはナビゲーション、EXPANDING CARDは同じカードの詳細展開、他は余白と密度の連動に限定。同一レイアウトで別々のグリッドを混用しない。"
+    "lead": "タブで探す → 一覧から開く → 同じ位置へ戻る",
+    "note": "上部ナビは現在地を示す。広い面では隣の幅を譲って詳細を開き、狭い面では下へ開く。行間の変更とホバー時の浮き上がりを別々に扱う。",
+    "check": "キーボードで詳細を閉じて元のカードに戻り、表示密度を変えても同じ作品を開けるか試す。"
   },
   {
     "id": "story",
@@ -53,8 +113,9 @@ const presets=[
       "line-01"
     ],
     "primary": "type-01",
-    "lead": "文字と素材の変化、スクロールで進む物語。",
-    "note": "入口はLINE GATE、見出しはKINETIC TYPE、工程は素材モーフ、区間の進捗はJOURNEY。基本のナビと内容は演出無しでも利用できるようにする。"
+    "lead": "線の入口 → 短い見出し → 工程と道をたどる",
+    "note": "入口を一度だけ開き、見出しを読んでから工程へ進む。道の進捗を一つの基準にし、工程の区間内だけ素材を変形する。本文への直接移動も用意する。",
+    "check": "途中から戻って同じ位置へ進み、現在地、工程名、形が一致するか試す。"
   },
   {
     "id": "fantasy",
@@ -73,8 +134,9 @@ const presets=[
       "da-quality"
     ],
     "primary": "da-panels",
-    "lead": "風で組み上がるロゴ、鼓動する光、奥行きと開始演出。",
-    "note": "起動はLOADING RITUAL、タイトルはWIND LETTERS・BREATHING WIND・PARALLAX・WORLD PULSE、開始操作はPULSE CTAからGUST WIPE。常時背景と一時的演出の強弱を分ける。"
+    "lead": "読み込み → タイトル → 開始 → メニュー",
+    "note": "読み込み中は進捗を優先。タイトル文字の着地後に開始を目立たせ、風・光・視差は背面で控えめにする。開始後は帯でメニューへ渡し、軽量時は背景から静止させる。",
+    "check": "再訪・低速読込・演出省略を試し、準備前の開始と二重遷移が起きないことを確認する。"
   },
   {
     "id": "click",
@@ -91,8 +153,9 @@ const presets=[
       "da-quality"
     ],
     "primary": "juice-01",
-    "lead": "押下の反発・粒子・数値、節目だけ大きな衝撃。",
-    "note": "通常クリックは軽く明確に反応し、節目の達成だけTHRESHOLDとIMPACT PHYSICSを強く使う。基本動作は予測可能にし、変化は演出の範囲に限定。意図した終了を妨げない。"
+    "lead": "入力 → 小さな反発 → 節目で強調",
+    "note": "通常入力は1回につき数値更新1回と局所反発だけ。節目だけゲージ、命中感、最後の一拍を同じイベントに結び、揺れと粒を重複させない。",
+    "check": "単発、連打、一括加算で同じ総量を与え、達成数と残量を比較する。"
   },
   {
     "id": "reward",
@@ -109,8 +172,9 @@ const presets=[
       "dp-decay"
     ],
     "primary": "impact-01",
-    "lead": "予兆から中央への収束、衝撃、余韻、収納まで滑らかに。",
-    "note": "予兆→開封→連動衝撃→結果確定→収納という一本のタイムラインに統合。衝撃は到着と同期し、別々の爆発を重ねない。明示的なスキップ・終了を用意し、課金や反復を誘導しない。"
+    "lead": "ためる → 開く → 結果を読む → 収納する",
+    "note": "箱を開ける前に内容を確定。単品なら一枚、複数なら最後の注目枠だけを着地の主役にする。光と衝撃を同じ瞬間に集め、収納は結果を読んだ後に行う。",
+    "check": "各段階でスキップし、通常再生と同じ所持数・収納先になるか試す。"
   },
   {
     "id": "battle",
@@ -127,8 +191,9 @@ const presets=[
       "da-landscape"
     ],
     "primary": "da-panels",
-    "lead": "HP残像、準備完了、ヒット衝撃、重要度別通知。",
-    "note": "HUDの数値と実際のゲーム状態を優先。減少残像・準備完了・通知・ヒット反応は別レイヤーに分離。負荷と可読性に応じて演出を減らす。"
+    "lead": "状態を見る → 命中 → 回復・再使用",
+    "note": "体力・残秒・操作面を固定し、反動は戦闘領域内に限定する。通知は操作面を避け、軽量時は装飾から減らす。端末回転時は表示とタッチ座標を一緒に更新する。",
+    "check": "回転・低負荷設定・連続被弾を重ねても現在HPと使用可否を判別できるか試す。"
   },
   {
     "id": "growth",
@@ -145,8 +210,9 @@ const presets=[
       "da-hold"
     ],
     "primary": "da-starpath",
-    "lead": "経路の点灯、素材の吸着、段階的な達成の可視化。",
-    "note": "成長の通常進捗はALMOST THERE、スキル解放はSTAR TRACEとLINK UNLOCKをひとつの反応に。FUSION COREは合成、STAGGER CARDSは選択、RESULT COUNT-UPは結果に使い、消費操作は長押し確認。"
+    "lead": "経験を積む → 候補を選ぶ → 経路を開く",
+    "note": "取得条件を一箇所で判定し、取得済みの枝だけに光を通す。選択、合成、集計を別の段階に置く。取り消せない合成がある場合だけ確認を追加し、通常の取得は短く保つ。",
+    "check": "合流条件が一つ足りない時と全て満たした時を比べ、取消時の所持品も確認する。"
   },
   {
     "id": "incremental",
@@ -161,8 +227,9 @@ const presets=[
       "inc-auto"
     ],
     "primary": "inc-press",
-    "lead": "押し心地を選び、連打から自動運転まで同じテンポで。",
-    "note": "採掘はPRESSの押し面とHOLDの入力処理を1個のボタンに統合し、手動の1回を二重計上しない。所持金はDIGITS、強化はBULK、設備の周回はAUTOに任せる。手動採掘と設備の収入は別々に記録し、表示だけをまとめる。"
+    "lead": "押す → 採る → 買う → 自動化する",
+    "note": "採掘の当たり領域を固定し、押し心地は面、加算は採掘、合計表示は計数器に任せる。連続採掘の代替と設備の自動運転を別の状態で示し、購入時だけ消費する。",
+    "check": "単発から長押しへ移り、節目購入後に自動運転を切り替えても二重加算や巻き戻りがないか試す。"
   },
   {
     "id": "factory",
@@ -176,8 +243,9 @@ const presets=[
       "inc-slots"
     ],
     "primary": "inc-flow",
-    "lead": "詰まりを見抜き、在庫の範囲と生産の順番を整える。",
-    "note": "FLOWで流量を比較し、RESERVEは倉庫の範囲指定、QUEUEは制作予約、SLOTSは消耗品の固定位置に使う。倉庫と予約の在庫は別枠にして二重に引かない。"
+    "lead": "詰まりを見つける → 在庫を守る → 制作を予約",
+    "note": "能力の試算は在庫に触れない。予約済みの分を利用可能数から外してから搬出を判定する。道具欄の登録と倉庫の数量を分け、取消時だけ確保分を戻す。",
+    "check": "下限付近で予約と取消を繰り返し、倉庫・予約・完成品の数量と固定枠を照合する。"
   },
   {
     "id": "return",
@@ -191,168 +259,1085 @@ const presets=[
       "da-quality"
     ],
     "primary": "inc-offline",
-    "lead": "明細を確かめ、特別な報酬を眺めてから次の周回へ。",
-    "note": "復帰はOFFLINEの明細と受取だけで完結させる。FOILは本人が選んだ報酬の鑑賞用に限定。転生は別画面に分け、PRESTIGEの比較後にだけ確定する。負荷と動きの軽減設定に応じて反射を静止させる。"
+    "lead": "明細を読む → 受け取る → 次の周回を選ぶ",
+    "note": "復帰時は受取だけで完了できるようにする。札の鑑賞は任意で、軽量時は反射を止める。転生は別画面に分け、受取後の最新値で前後を比較する。",
+    "check": "受取後に転生確認を取り消し、報酬が一度だけ残り資産が初期化されていないか試す。"
   }
 ];
-function exactPreset(rows){const ids=new Set(rows.map(d=>d.id));return presets.find(p=>p.ids.length===ids.size&&p.ids.every(id=>ids.has(id)))}
-function applyPreset(p){if(!$('preset-merge').checked)comboIds.clear();p.ids.filter(id=>data.some(d=>d.id===id)).forEach(id=>comboIds.add(id));comboPrimary=p.primary;showCombo();}
-function renderPresets(){
- $('preset-total').textContent=presets.length+'種類';
- $('preset-grid').replaceChildren(...presets.map(p=>{
-  const b=node('button','preset-card');b.type='button';b.dataset.preset=p.id;b.setAttribute('aria-pressed','false');
-  b.append(node('span','preset-kind',p.kind),node('strong','preset-title',p.title),node('span','preset-lead',p.lead),node('span','preset-count',p.ids.length+'件を選択 →'));
-  b.addEventListener('click',()=>applyPreset(p));return b;
- }));
-}
-function showCombo(){if(comboIds.size<2)return;$('combo-panel').hidden=false;$('combo-generate').setAttribute('aria-expanded','true');syncCombo();$('combo-title').focus({preventScroll:true});$('combo-panel').scrollIntoView({block:'start'})}
 
-function combinePrompt(rows, project, primaryId){
- if(!rows.length)return '';
- const primary=rows.find(d=>d.id===primaryId)||rows[0];
- const scope={'共通基盤':'全体の設計規約','デザインスタイル':'画面の見た目・情報階層','操作パターン':'該当の操作や状態遷移','ゲームUI':'該当するゲーム内の操作・演出'};
- const preset=exactPreset(rows);
- const goal=project.trim()||('[制作したいサイト・ゲームの概要を記入]'+(preset?'（用途例：'+preset.goal+'）':''));
- const header=[
-  '【制作対象】'+goal,
-  'UI Atlasの次の'+rows.length+'種類を組み合わせ、単一の一貫したUIを設計・実装してください。',
-  '【統合方針】',
-  ...(preset?['・選択テンプレート：'+preset.title+'。'+preset.note]:[]),
-  '・共通UI基盤（FOUNDATION-01）：4px基準の余白トークンを統一し、PC/タブレット/スマホの4/8/12列、可読性、WCAG 2.2 AA、キーボード・フォーカス、主要操作48px以上、動きの軽減設定を優先する。ゲームは入力方式・プラットフォームに合わせる。',
-  '・主軸：'+primary.name+'（'+primary.id.toUpperCase()+'）。同じ画面・部品で視覚や動きの規則が競合するときは、共通基盤と制作目的を優先した上で、この主軸を参考にする。',
-  '・各デザインの適用先（画面・部品・状態・演出のタイミング）を整理し、矛盾する特徴を同じ箇所に無理に重ねない。主軸以外の特徴も適した箇所で活かす。不要な競合が残る場合は選択理由を示す。',
-  '・以下の個別仕様は上の制作対象に読み替える。個別に別作品を作らず、元作品の素材やコードを無断転載しない。既存作品の機能と世界観を維持する。'
- ];
- const parts=rows.map((d,i)=>[
-  '【'+(i+1)+'. '+d.name+'（'+d.id.toUpperCase()+'）】',
-  '適用の目安：'+(scope[d.kind]||d.kind)+'／'+d.why,
-  '特徴：'+d.lead,
-  ...d.features.map(([k,v])=>'・'+k+'：'+v),
-  '個別の設計指示：'+d.prompt,
-  '参考の限界：'+d.limits,
-  '図鑑：https://almondusagi.github.io/ui-atlas/#'+d.id
- ].join('\n'));
- return [...header,'',...parts.map(p=>p+'\n'),'【合格条件】選んだ各デザインがどこに反映されたか一覧で示す。余白・色・文字・状態とモーションの競合をレビューし、PC/スマホ、キーボード、動きの軽減、主要操作と既存機能の回帰を確認。未確認事項は正直に明記する。'].join('\n');
+// Each ID has one job. Source notes, historic timings and demo controls stay in the catalog.
+function exactPreset(rows) {
+  const ids = new Set(rows.map((d) => d.id));
+  return presets.find((p) => p.ids.length === ids.size && p.ids.every((id) => ids.has(id)));
 }
-function comboRows(){return [...comboIds].map(id=>data.find(d=>d.id===id)).filter(Boolean)}
-function syncCombo(){
- const rows=comboRows();const n=rows.length;const preset=exactPreset(rows);
- document.querySelectorAll('.preset-card').forEach(e=>{const on=e.dataset.preset===preset?.id;e.classList.toggle('preset-active',on);e.setAttribute('aria-pressed',String(on))});
- if(!rows.some(d=>d.id===comboPrimary))comboPrimary=rows[0]?.id||'';
- $('combo-count').textContent=n+'件選択中';$('combo-generate').disabled=n<2;$('combo-clear').disabled=n===0;$('combo-copy').disabled=n<2;
- document.querySelectorAll('.combo-check').forEach(e=>{e.checked=comboIds.has(e.value);e.closest('.card')?.classList.toggle('combo-picked',e.checked)});
- $('detail-combo-check').checked=!!selected&&comboIds.has(selected.id);
- const chips=rows.map(d=>{const chip=node('button','combo-chip',d.name+' ×');chip.type='button';chip.dataset.comboRemove=d.id;chip.setAttribute('aria-label',d.name+'を選択解除');chip.addEventListener('click',()=>{setCombo(d.id,false);($('combo-selected').querySelector('button')||$('combo-close')).focus()});return chip});$('combo-selected').replaceChildren(...chips);
- if(!n)$('combo-selected').append(node('p','small','図鑑のチェックボックスで2件以上選択してください。'));
- const sel=$('combo-primary');sel.replaceChildren(...rows.map(d=>{const o=node('option','',d.name);o.value=d.id;return o}));sel.value=comboPrimary;sel.disabled=n<2;
- $('combo-output').value=n>=2?combinePrompt(rows,$('combo-project').value,comboPrimary):'';
- try{localStorage.setItem('ui-atlas-combo-v1',JSON.stringify({ids:[...comboIds],primary:comboPrimary}))}catch{}
+function applyPreset(p) {
+  const merge = $('preset-merge').checked && comboIds.size > 0;
+  if (!merge) comboIds.clear();
+  for (const id of p.ids) if (byId.has(id)) comboIds.add(id);
+  if (!merge) comboPrimary = p.primary;
+  showCombo();
 }
-function setCombo(id,on){if(!data.some(d=>d.id===id))return;if(on)comboIds.add(id);else comboIds.delete(id);syncCombo()}
-function makeComboChoice(d){const l=node('label','combo-choice');const c=node('input','combo-check');c.type='checkbox';c.value=d.id;c.checked=comboIds.has(d.id);c.setAttribute('aria-label',d.name+'を組み合わせに追加');c.addEventListener('change',()=>setCombo(d.id,c.checked));l.append(c,node('span','','組み合わせに追加'));return l}
-function restoreCombo(){try{const v=JSON.parse(localStorage.getItem('ui-atlas-combo-v1')||'null');if(Array.isArray(v?.ids))v.ids.filter(id=>data.some(d=>d.id===id)).forEach(id=>comboIds.add(id));if(typeof v?.primary==='string')comboPrimary=v.primary}catch{}}
-function makeCard(d){const a=node('article','card');const preview=node('div','card-preview');preview.setAttribute('aria-hidden','true');preview.innerHTML='<div class="render">'+(render[d.preview]||'')+'</div>';preview.inert=true;
-if(d.preview==='motion:impact'){const img=node('img','motion-poster');img.src='videos/impact.jpg';img.alt='';preview.querySelector('.render').append(img)}
-else if(d.preview.startsWith('motion:'))AtlasMotion.mount(preview.querySelector('.render'),d,false);
-else if(d.preview.startsWith('incremental:'))AtlasIncremental.mount(preview.querySelector('.render'),d,false);
-a.append(preview);const c=node('div','card-content');const tags=node('div','tags');tags.append(node('span','tag kind',d.kind));d.media.forEach(x=>tags.append(node('span','tag',x)));c.append(tags,node('h3','',d.name),node('p','',d.lead),node('span','status',d.status+' · '+d.id.toUpperCase()));if(d.video)c.append(node('span','motion-badge','モーション動画あり'));const link=node('a','button outline','詳細・操作デモ');link.href='#'+d.id;c.append(makeComboChoice(d),link);a.classList.toggle('combo-picked',comboIds.has(d.id));a.append(c);return a}
-function list(){const q=$('q').value.trim().toLowerCase();const k=$('kind').value,m=$('media').value,source=$('source').value;const found=data.filter(d=>(source==='all'||(source==='incremental'&&d.id.startsWith('inc-'))||(source==='divinity'&&d.id.startsWith('da-'))||(source==='click'&&['juice-01','reward-01','threshold-01','skill-01','impact-01'].includes(d.id))||(source==='web'&&d.kind!=='ゲームUI'&&!d.id.startsWith('ref-'))||(source==='reward'&&d.id.startsWith('dp-'))||(source==='reference6'&&d.id.startsWith('ref-')))&&(k==='all'||k===d.kind)&&(m==='all'||d.media.includes(m))&&[d.id,d.name,d.kind,d.lead,d.origin,...d.tags,...d.media].join(' ').toLowerCase().includes(q));$('cards').replaceChildren(...found.map(makeCard));$('result-count').textContent=found.length+' / '+data.length+' 件';$('empty').hidden=found.length!==0}
-function addControls(host){const c=node('div','controls');host.append(c);return c}
-function slider(parent,label,onInput){const l=node('label','',label);const range=node('input');range.type='range';range.min='0';range.max='100';range.value='0';range.setAttribute('aria-label',label);const counter=node('span','small','0%');l.append(range);parent.append(l,counter);const run=()=>{counter.textContent=range.value+'%';onInput(Number(range.value)/100)};range.addEventListener('input',run);run();return range}
-let disposeDemo;
-function leaveDemo(){
-  disposeDemo?.();
-  disposeDemo=undefined;
-  $('ix-nav').hidden=true;
-}
-function incrementalNav(d){
-  const group=data.filter(row=>row.id.startsWith('inc-'));
-  const i=group.indexOf(d);
-  const nav=$('ix-nav');
-  const link=(id,label)=>{
-    const a=node('a','',label);
-    a.href='#'+id;
-    return a;
-  };
-  nav.replaceChildren(
-    link(group[(i+group.length-1)%group.length].id,'← 前へ'),
-    link('incremental','インクリ一覧 '+(i+1)+' / '+group.length),
-    link(group[(i+1)%group.length].id,'次へ →')
+function renderPresets() {
+  $('preset-total').textContent = presets.length + '種類';
+  $('preset-grid').replaceChildren(
+    ...presets.map((p) => {
+      const b = node('button', 'preset-card');
+      b.type = 'button';
+      b.dataset.preset = p.id;
+      b.id = 'preset-' + p.id;
+      b.setAttribute('aria-describedby', 'preset-help');
+      b.append(
+        node('span', 'preset-kind', p.kind),
+        node('strong', 'preset-title', p.title),
+        node('span', 'preset-lead', p.lead),
+        node('span', 'preset-count', p.ids.length + '件を選択 →')
+      );
+      b.addEventListener('click', () => applyPreset(p));
+      return b;
+    })
   );
-  nav.hidden=false;
 }
-function demo(d){const host=$('live-demo');host.replaceChildren();const visual=node('div','render');visual.innerHTML=render[d.preview]||'';host.append(visual);if(d.preview==='motion:impact'){visual.replaceChildren();const img=node('img','motion-poster');img.src='videos/impact.jpg';img.alt='カードと周囲が衝撃で揺れる瞬間';const msg=node('p','impact-note','採用された60fps版を下の動画で再生できます。');visual.append(img,msg)}
-else if(d.preview.startsWith('motion:')){visual.replaceChildren();AtlasMotion.mount(visual,d,true);}
-else if(d.preview.startsWith('incremental:')){
-  incrementalNav(d);
-  disposeDemo=AtlasIncremental.mount(visual,d,true);
+function showCombo() {
+  if (comboIds.size < 2) return;
+  $('combo-panel').hidden = false;
+  $('combo-generate').setAttribute('aria-expanded', 'true');
+  syncCombo();
+  focusAt('combo-title', 'combo-panel');
 }
-$('demo-note').textContent=d.try || (d.id.startsWith('ref-')?'参考録画の動きを独自の素材とモーションで再現したスタディです。元映像の素材やコードは使用していません。':d.id.startsWith('dp-')?'研究と参考動画の考え方を視覚化したオリジナルデモです。ドーパミンの実測ではありません。':d.status==='記事参考・独自デモ'?'このデモは記事に記載された発想を独自に実装したものです。元サイトの挙動・素材のコピーではありません。':(d.kind==='ゲームUI'?'元作品の動きを設計の単位に分けた独自サンプルです。素材はオリジナル。':'共通仕様の考え方を体験する独自のサンプルです。'));
-const video=$('motion-video');video.pause();$('video-panel').hidden=!d.video;if(d.video){video.src=d.video;video.load()}else video.removeAttribute('src');
-if(d.preview==='juice'||d.preview==='reward'){const stage=visual.querySelector('.game-stage');const btn=stage.querySelector('.game-click');const fx=stage.querySelector('.game-fx');let count=0,busy=false,bounce=null,shake=null;const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;const pop=(label)=>{if(reduced())return;while(fx.children.length>36)fx.firstElementChild.remove();const n=node('span','fx-number',label);fx.append(n);n.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-56px)',opacity:0}],{duration:560,easing:'ease-out'}).onfinish=()=>n.remove();for(let i=0;i<10;i++){const e=node('i','fx');fx.append(e);const a=i*Math.PI*2/10;const r=48+(i%3)*12;e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate(120deg) scale(.4)',opacity:0}],{duration:520,easing:'ease-out'}).onfinish=()=>e.remove()}};const pulse=()=>{if(reduced())return;bounce?.cancel();shake?.cancel();bounce=btn.animate([{transform:'translateY(5px) scale(.9)'},{transform:'translateY(-4px) scale(1.10)',offset:.35},{transform:'translateY(0) scale(1)'}],{duration:300,easing:'cubic-bezier(.2,.65,.35,1)'});shake=stage.animate([{transform:'translateX(-2px)'},{transform:'translateX(2px)'},{transform:'translateX(0)'}],{duration:100})};btn.addEventListener('click',()=>{if(d.preview==='juice'){count++;stage.querySelector('.game-counter').textContent=count;pulse();pop('+1');return}if(busy)return;busy=true;btn.disabled=true;const gem=stage.querySelector('.game-crystal'),msg=stage.querySelector('.reward-text');gem.classList.remove('revealed');msg.textContent='開封中…';if(!reduced())gem.animate([{transform:'scale(.80) rotate(-8deg)'},{transform:'scale(1.18) rotate(8deg)',offset:.4},{transform:'scale(1) rotate(0deg)'}],{duration:500});setTimeout(()=>{gem.classList.add('revealed');msg.textContent='スター × 3 を獲得！';pop('+3');btn.disabled=false;btn.textContent='もう一度';busy=false},reduced()?0:420)})}
-if(d.preview==='foundation'){const c=addControls(host);const l=node('label','','表示する余白');const sel=node('select');[4,8,12,16,24,32].forEach(n=>{const o=node('option','',n+'px');o.value=String(n);sel.append(o)});sel.value='8';l.append(sel);c.append(l);sel.addEventListener('change',()=>visual.querySelector('.foundation-grid').style.gap=sel.value+'px')}
-if(d.preview==='mori'){let dark=false;const c=addControls(host);const b=node('button','button outline','ダーク表示を試す');b.type='button';b.addEventListener('click',()=>{dark=!dark;const shell=visual.querySelector('.mori-shell');shell.style.background=dark?'#1c2a34':'';visual.querySelector('.mini').style.background=dark?'#111b24':'';visual.querySelector('.mori-nav').style.background=dark?'#233d37':'';visual.querySelectorAll('.mori-main>div').forEach(e=>{e.style.background=dark?'#233d37':'';e.style.color=dark?'#edf4f6':''});b.textContent=dark?'ライト表示に戻す':'ダーク表示を試す'});c.append(b)}
-if(d.preview==='filter'){visual.replaceChildren();const c=addControls(host);const label=node('label','','タスクを検索');const input=node('input');input.type='search';input.placeholder='例：復習';label.append(input);const stateLabel=node('label','','状態');const select=node('select');['すべて','完了','未完了'].forEach(t=>select.append(node('option','',t)));stateLabel.append(select);const results=node('div','small-list');const count=node('div','small');count.setAttribute('role','status');const clear=node('button','button outline','条件をクリア');clear.type='button';c.append(label,stateLabel,results,count,clear);const records=[['スケジュール作成','完了'],['復習ノート','未完了'],['デザイン確認','未完了']];const sync=()=>{const r=records.filter(([name,state])=>name.includes(input.value.trim())&&(select.value==='すべて'||select.value===state));results.replaceChildren(...r.map(([name,state])=>node('div','',name+' · '+state)));count.textContent=r.length?r.length+' 件':'該当なし。条件をクリアしてください。'};input.addEventListener('input',sync);select.addEventListener('change',sync);clear.addEventListener('click',()=>{input.value='';select.value='すべて';sync();input.focus()});sync()}
-if(d.preview==='morph'){const c=addControls(host);const shape=visual.querySelector('.shape'),msg=visual.querySelector('.demo-message');slider(c,'変形の進捗',p=>{const a=[8,25,40,0,84,14,98,60,62,100,5,76],b=[5,5,50,5,95,5,95,95,50,95,5,95],v=a.map((x,i)=>x+(b[i]-x)*p);shape.style.clipPath='polygon('+Array.from({length:6},(_,i)=>v[2*i]+'% '+v[2*i+1]+'%').join(',')+')';shape.style.transform='rotate('+(-18+18*p)+'deg)';shape.style.background='rgb('+Math.round(157+52*p)+','+Math.round(115+51*p)+','+Math.round(83+38*p)+')';msg.textContent=p===1?'完成形':p===0?'素材':'加工中'})}
-if(d.preview==='type'){const c=addControls(host),word=visual.querySelector('.type-word');const phrases=['MAKE IT.','SHAPE IT.','FEEL IT.'];let i=0;const b=node('button','button outline','次の言葉');b.addEventListener('click',()=>{i=(i+1)%phrases.length;word.textContent=phrases[i];if(!matchMedia('(prefers-reduced-motion: reduce)').matches)word.animate([{opacity:.15,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'})});c.append(b)}
-if(d.preview==='line'){const v=visual.querySelector('.mini');v.replaceChildren();const b=node('button','line-button');b.type='button';b.setAttribute('aria-label','一本線の入口を開閉');b.setAttribute('aria-expanded','false');b.append(node('span','line-element'));const reveal=node('div','line-reveal');reveal.append(node('h3','','ここから始まる。'),node('p','','余白の中から、内容が現れる。'));const hint=node('span','small','線をタップして開く');v.append(b,reveal,hint);b.addEventListener('click',()=>{let open=reveal.classList.toggle('open');b.setAttribute('aria-expanded',String(open));hint.textContent=open?'線をタップして閉じる':'線をタップして開く'})}
-if(d.preview==='journey'){const c=addControls(host);const path=visual.querySelector('.journey-path'),mark=visual.querySelector('.journey-marker'),msg=visual.querySelector('.demo-message');slider(c,'旅の進捗',p=>{const pt=path.getPointAtLength(path.getTotalLength()*p);mark.setAttribute('cx',pt.x);mark.setAttribute('cy',pt.y);msg.textContent=(p===1?'到着':p===0?'出発':'旅の途中')+' · '+Math.round(p*100)+'%'})}}
-function show(id,focus=true){const d=data.find(x=>x.id===id);if(!d){$('detail').hidden=true;selected=null;$('motion-video').pause();return}selected=d;$('detail-combo-check').checked=comboIds.has(d.id);$('detail').hidden=false;$('detail-id').textContent=d.id.toUpperCase()+' / '+d.kind+' / '+d.status;$('detail-title').textContent=d.name;$('detail-lead').textContent=d.lead;$('why').textContent=d.why;$('limits').textContent=d.origin+' '+d.limits;$('feature-list').replaceChildren(...d.features.map(([k,v])=>{const f=node('div','feature');f.append(node('strong','',k),node('p','',v));return f}));const links=d.sources.map(([t,u])=>{const li=node('li');const a=node('a','',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li});$('sources').replaceChildren(...links);if(!links.length)$('sources').append(node('li','','独自の設計・実装'));$('prompt').value=d.prompt;$('prompt-note').textContent='制作の指定例：「'+d.name+'（'+d.id.toUpperCase()+'）の設計仕様で、〇〇を作って」';demo(d);if(focus){$('detail-title').focus({preventScroll:true});$('detail').scrollIntoView({block:'start'})}}
-function route(){
+function mixGuidance(rows) {
+  const preset = exactPreset(rows);
+  if (preset) return [preset.note];
+  const ids = new Set(rows.map((d) => d.id)),
+    notes = [];
+  function together(group, note) {
+    if (group.filter((k) => ids.has(k)).length >= 2) notes.push(note);
+  }
+  together(
+    ['inc-hold', 'da-hold', 'inc-prestige'],
+    '反復入力とリセット確認は別の操作にする。長押し中の加算が確定ボタンに届かないようにする。'
+  );
+  together(
+    ['juice-01', 'inc-press', 'inc-hold'],
+    '入力の受付口を一つにし、押し心地と数値表示は同じ加算の結果に反応させる。'
+  );
+  together(
+    ['inc-reserve', 'inc-queue', 'inc-slots'],
+    '在庫は予約済み分を除いて表示する。取消と補充はそれぞれ一度だけ反映する。'
+  );
+  together(
+    ['inc-bulk', 'inc-flow'],
+    '購入前に数量別の総額と工程全体の実効生産量を並べる。見積もりは状態を変えない。'
+  );
+  together(
+    ['inc-digits', 'da-results'],
+    '常時の桁送りと終了時の集計を別の場所で使う。数値の確定元は共通にする。'
+  );
+  together(['skill-01', 'da-starpath'], '前提条件の判定と経路表示を分ける。取得後だけ確定した枝を光らせる。');
+  together(
+    ['threshold-01', 'da-xp', 'dp-anticip'],
+    '予告は表示上の変化に限り、到達判定と繰越は実値から一度だけ計算する。'
+  );
+  together(
+    ['impact-01', 'da-hit', 'dp-release', 'dp-decay'],
+    '反動と発光の頂点を同じイベントに集め、二重に揺らさない。'
+  );
+  together(
+    ['reward-01', 'da-chest', 'da-reveal', 'inc-offline'],
+    '日常の受取は短くし、節目だけ開封を入れる。複数結果は一つの明細にまとめ付与処理を共有する。'
+  );
+  together(
+    ['foundation-01', 'mori-01', 'ref-columns'],
+    '画面全体とカード内で列を分ける。24分割はカード群の内側に限る。'
+  );
+  together(['ref-expand', 'ref-columns'], '広い画面では隣の幅を譲って詳細を開き、狭い画面では下へ展開する。');
+  together(
+    ['mori-01', 'da-panels'],
+    '装飾枠は節目のパネルだけに絞り、常用画面の情報量と配色は主軸に合わせる。'
+  );
+  together(
+    ['type-01', 'da-logo', 'line-01', 'da-wipe'],
+    '導入の主役を一つ決め、残りは見出し・次章・画面切替へ振り分ける。'
+  );
+  return notes;
+}
+function combinePrompt(rows, project = '', primaryId = '', full = true) {
+  if (!rows.length) return '';
+  const primary = rows.find((d) => d.id === primaryId) || rows[0];
+  const preset = exactPreset(rows);
+  const out = [
+    '【制作対象】' + (project.trim() || preset?.goal || '[制作するゲーム・サイトと画面名]'),
+    '既存の機能と世界観を保ち、次の役割を一つのUIに統合してください。素材は独自に用意してください。',
+    ...(preset ? ['【' + preset.title + '】' + preset.lead] : []),
+    '【主軸】' + primary.name + 'を優先し、同じ操作や動きが競合したら他の案を別の場面に分けてください。',
+    ...mixGuidance(rows).map((s) => '・' + s),
+    '【共通】文字と形で状態を示し、対象端末の入力方法、狭い幅でも読める配置、動きの軽減に対応してください。Webはキーボードとフォーカスを含むWCAG 2.2 AAを目標にしてください。',
+    '',
+    '【適用箇所と動作】'
+  ];
+  rows.forEach((d, i) => {
+    out.push(
+      i + 1 + '. ' + d.scope + '（' + d.id.toUpperCase() + '）',
+      d.rule,
+      '表現の例　' + d.visual,
+      d.guard
+    );
+    if (full) out.push('確認　' + d.test);
+    out.push('');
+  });
+  out.push(
+    '【仕上げ】' + (preset?.check || '組み合わせた状態で、通常時と中断・再操作時の結果を確かめる。'),
+    '反映箇所、検証結果、未確認点を分けて報告してください。',
+    '図鑑　https://almondusagi.github.io/ui-atlas/ （末尾に # と小文字のIDを付けると各例を開けます）'
+  );
+  return out.join('\n');
+}
+function comboRows() {
+  return [...comboIds].map((id) => byId.get(id)).filter(Boolean);
+}
+function updateMix() {
+  const rows = comboRows();
+  $('combo-output').value =
+    rows.length >= 2
+      ? combinePrompt(rows, $('combo-project').value, comboPrimary, $('combo-tests').checked)
+      : '';
+}
+function syncCombo() {
+  const rows = comboRows(),
+    n = rows.length,
+    preset = exactPreset(rows);
+  document.querySelectorAll('.preset-card').forEach((e) => {
+    const on = e.dataset.preset === preset?.id;
+    e.classList.toggle('preset-active', on);
+    e.setAttribute('aria-pressed', String(on));
+  });
+  if (!comboIds.has(comboPrimary)) comboPrimary = rows[0]?.id || '';
+  $('combo-count').textContent = n + '件選択中';
+  $('combo-generate').disabled = n < 2;
+  $('combo-clear').disabled = n === 0;
+  $('combo-copy').disabled = n < 2;
+  $('detail-mix').hidden = n < 2;
+  $('detail-mix').textContent = n + '件で作成';
+  for (const [id, el] of cards) {
+    const on = comboIds.has(id);
+    el.querySelector('.combo-check').checked = on;
+    el.classList.toggle('combo-picked', on);
+  }
+  $('detail-combo-check').checked = !!selected && comboIds.has(selected.id);
+  const chips = rows.map((d, i) => {
+    const chip = node('button', 'combo-chip', d.name + ' ×');
+    chip.type = 'button';
+    chip.dataset.comboRemove = d.id;
+    chip.setAttribute('aria-label', d.name + 'を選択解除');
+    chip.addEventListener('click', () => {
+      setCombo(d.id, false);
+      const children = $('combo-selected').querySelectorAll('button');
+      (children[Math.min(i, children.length - 1)] || $('combo-close')).focus();
+    });
+    return chip;
+  });
+  $('combo-selected').replaceChildren(...chips);
+  $('mix-compare').hidden = n < 2;
+  $('compare-list').replaceChildren(
+    ...rows.map((d) => {
+      const item = node('li');
+      const a = link(d.id, d.id.toUpperCase() + ' ↗');
+      a.setAttribute('aria-label', d.name + 'を開く');
+      const part = node('div');
+      part.append(node('strong', '', d.scope), node('p', 'small', d.lead));
+      item.append(a, part);
+      return item;
+    })
+  );
+  if (n < 2) $('combo-selected').append(node('p', 'small', '一覧で2件以上を選ぶと制作指示が表示されます。'));
+  const sel = $('combo-primary');
+  sel.replaceChildren(...rows.map((d) => new Option(d.name, d.id)));
+  sel.value = comboPrimary;
+  sel.disabled = n < 2;
+  const notes = mixGuidance(rows);
+  $('mix-note').hidden = !notes.length;
+  $('mix-note').textContent = notes.join('\n');
+  updateMix();
+  try {
+    localStorage.setItem('ui-atlas-combo-v1', JSON.stringify({ ids: [...comboIds], primary: comboPrimary }));
+  } catch {}
+}
+function setCombo(id, on) {
+  if (!byId.has(id)) return;
+  if (on) comboIds.add(id);
+  else comboIds.delete(id);
+  syncCombo();
+}
+function makeComboChoice(d) {
+  const label = node('label', 'combo-choice'),
+    c = node('input', 'combo-check');
+  c.type = 'checkbox';
+  c.value = d.id;
+  c.checked = comboIds.has(d.id);
+  c.setAttribute('aria-label', d.name + 'を組み合わせに追加');
+  c.addEventListener('change', () => setCombo(d.id, c.checked));
+  label.append(c, node('span', '', '組み合わせに追加'));
+  return label;
+}
+function restoreCombo() {
+  try {
+    const v = JSON.parse(localStorage.getItem('ui-atlas-combo-v1') || 'null');
+    if (Array.isArray(v?.ids)) v.ids.filter((id) => byId.has(id)).forEach((id) => comboIds.add(id));
+    if (typeof v?.primary === 'string') comboPrimary = v.primary;
+  } catch {}
+}
+
+const byId = new Map(),
+  cards = new Map(),
+  searchTerms = new Map();
+const filterIds = ['kind', 'media', 'source', 'purpose', 'mode'];
+const normalized = (s) => s.normalize('NFKC').toLowerCase();
+function searchText(d) {
+  const source =
+    d.collection === 'click' ? 'Click the Button' : d.collection === 'divinity' ? 'Divinity Awake' : '';
+  return normalized(
+    [
+      d.id,
+      d.name,
+      d.kind,
+      d.lead,
+      d.origin,
+      d.status,
+      d.purpose,
+      d.scope,
+      d.mode,
+      d.why,
+      d.rule,
+      d.visual,
+      d.guard,
+      d.test,
+      d.try,
+      d.limits,
+      source,
+      ...(d.aliases || []),
+      ...d.tags,
+      ...d.media,
+      ...d.features.flat(),
+      ...d.sources.map(([label]) => label)
+    ].join(' ')
+  );
+}
+function renderStill(preview) {
+  if (preview.firstChild) return;
+  const d = byId.get(preview.dataset.study);
+  const inner = node('div', 'render');
+  preview.append(inner);
+  if (d.preview === 'motion:impact') {
+    const img = node('img', 'motion-poster');
+    img.src = 'videos/impact.jpg';
+    img.alt = '';
+    inner.append(img);
+  } else if (d.preview === 'motion:skill') {
+    drawSkills(inner, false);
+  } else if (d.preview === 'motion:threshold') {
+    drawGauge(inner, false);
+  } else if (d.preview.startsWith('motion:')) {
+    AtlasMotion.mount(inner, d, false);
+  } else if (d.preview.startsWith('incremental:')) {
+    AtlasIncremental.mount(inner, d, false);
+  } else inner.innerHTML = render[d.preview] || '';
+}
+const visibleCards =
+  typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries)
+            if (entry.isIntersecting) {
+              renderStill(entry.target);
+              visibleCards.unobserve(entry.target);
+            }
+        },
+        { rootMargin: '420px 0px' }
+      )
+    : null;
+function makeCard(d) {
+  if (cards.has(d.id)) return cards.get(d.id);
+  const card = node('article', 'card');
+  const preview = node('div', 'card-preview');
+  preview.setAttribute('aria-hidden', 'true');
+  preview.dataset.study = d.id;
+  preview.inert = true;
+  const body = node('div', 'card-content'),
+    tags = node('div', 'tags');
+  tags.append(node('span', 'tag kind', d.purpose), node('span', 'tag', d.kind));
+  const link = node('a', 'button outline', d.mode + 'へ →');
+  link.setAttribute('aria-label', d.name + 'の詳細・' + d.mode);
+  link.href = '#' + d.id;
+  const meta = node('div', 'card-meta');
+  meta.append(node('span', 'status', d.id.toUpperCase()));
+  if (d.video) meta.append(node('span', 'clip-time', '▶ ' + d.duration + '秒'));
+  body.append(tags, node('h3', '', d.name), node('p', '', d.lead), meta, makeComboChoice(d), link);
+  card.classList.toggle('combo-picked', comboIds.has(d.id));
+  card.append(preview, body);
+  cards.set(d.id, card);
+  if (visibleCards) visibleCards.observe(preview);
+  else renderStill(preview);
+  return card;
+}
+function list() {
+  const query = normalized($('q').value).trim().split(/\s+/).filter(Boolean);
+  const { kind, media, mode, source, purpose } = Object.fromEntries(filterIds.map((k) => [k, $(k).value]));
+  const found = data.filter(
+    (d) =>
+      (source === 'all' || source === d.collection) &&
+      (purpose === 'all' || purpose === d.purpose) &&
+      (mode === 'all' || mode === d.mode || (mode === 'video' && d.video)) &&
+      (kind === 'all' || kind === d.kind) &&
+      (media === 'all' || d.media.includes(media)) &&
+      query.every((term) => searchTerms.get(d.id).includes(term))
+  );
+  $('cards').replaceChildren(...found.map(makeCard));
+  $('result-count').textContent = found.length + ' / ' + data.length + ' 件';
+  $('empty').hidden = found.length !== 0;
+}
+function clearFilters() {
+  $('q').value = '';
+  filterIds.forEach((id) => ($(id).value = 'all'));
+}
+function filterCatalog() {
+  if (location.hash === '#incremental' && $('source').value !== 'incremental') {
+    history.replaceState(history.state, '', '#catalog');
+  }
+  list();
+}
+function focusAt(id, block = id) {
+  $(id).focus({ preventScroll: true });
+  $(block).scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+function setChoice(parent, text, fn, style = 'button outline') {
+  const b = node('button', style, text);
+  b.type = 'button';
+  b.addEventListener('click', fn);
+  parent.append(b);
+  return b;
+}
+function addControls(host) {
+  const c = node('div', 'controls');
+  host.append(c);
+  return c;
+}
+function slider(parent, label, onInput) {
+  const l = node('label', '', label),
+    range = node('input'),
+    counter = node('span', 'small', '0%');
+  range.type = 'range';
+  range.min = '0';
+  range.max = '100';
+  range.value = '0';
+  range.setAttribute('aria-label', label);
+  l.append(range);
+  parent.append(l, counter);
+  const run = () => {
+    counter.textContent = range.value + '%';
+    range.setAttribute('aria-valuetext', counter.textContent);
+    onInput(Number(range.value) / 100);
+  };
+  range.addEventListener('input', run);
+  run();
+  return range;
+}
+
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animateOnce(el, frames, ms) {
+  if (reducedMotion()) return;
+  el.getAnimations().forEach((a) => a.cancel());
+  el.animate(frames, { duration: ms, easing: 'ease-out' });
+}
+function drawGauge(host, live) {
+  const stage = node('div', 'counting');
+  stage.innerHTML =
+    '<div class="count-legend"><span>STAR METER</span><span>5ごとに獲得</span></div>' +
+    '<div class="count-main"><span class="meter-num"></span><strong>✦ <span></span></strong></div>' +
+    '<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>';
+  const digits = stage.querySelector('.meter-num'),
+    star = stage.querySelector('strong');
+  const bars = [...stage.querySelectorAll('i')];
+  const status = node('p', 'meter-status');
+  status.setAttribute('role', 'status');
+  let total = live ? 0 : 14;
+  function change(added) {
+    const old = Math.floor(total / 5);
+    total = added === 0 ? 0 : total + (added ?? 0);
+    const now = Math.floor(total / 5),
+      current = total % 5;
+    digits.textContent = current + ' / 5';
+    star.firstElementChild.textContent = now;
+    bars.forEach((bar, i) => bar.classList.toggle('charged', i < current));
+    status.textContent =
+      '合計 ' +
+      total +
+      '　報酬 ' +
+      now +
+      '個' +
+      (now > old ? '（+' + (now - old) + '）' : '') +
+      '　次まで ' +
+      (5 - current);
+    if (now > old) {
+      animateOnce(
+        star,
+        [{ transform: 'scale(.86)' }, { transform: 'scale(1.12)' }, { transform: 'none' }],
+        290
+      );
+      for (const bar of bars)
+        animateOnce(
+          bar,
+          [{ boxShadow: 'inset 0 0 0 30px #ffe5a4' }, { boxShadow: 'inset 0 0 0 0 #ffe5a400' }],
+          320
+        );
+    }
+    if (!added) stage.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+  }
+  stage.append(status);
+  host.append(stage);
+  change();
+  if (!live) return;
+  const controls = addControls(host);
+  controls.classList.add('counter-actions');
+  for (const [n, s] of [
+    [1, '+1'],
+    [12, '+12'],
+    [0, 'リセット']
+  ]) {
+    const b = setChoice(controls, s, () => change(n), n ? 'button primary' : 'button outline');
+    b.dataset.gain = String(n);
+  }
+}
+function drawSkills(host, live) {
+  const stage = node('div', 'skills');
+  const map = node('div', 'node-map');
+  map.innerHTML =
+    '<svg viewBox="0 0 300 142" aria-hidden="true" preserveAspectRatio="none">' +
+    '<path d="M25 71 L150 30"/><path d="M25 71 L150 112"/>' +
+    '<path d="M150 30 L275 71"/><path d="M150 112 L275 71"/></svg><span class="node-root" aria-hidden="true">✦</span>';
+  const paths = map.querySelectorAll('path');
+  const names = ['炎', '氷', '融合'];
+  const owned = new Set(live ? [] : [0]);
+  const status = node('p', 'skill-status');
+  status.setAttribute('role', 'status');
+  const nodes = names.map((label, i) => {
+    const b = node(live ? 'button' : 'div', 'skill-node skill-' + i);
+    b.append(node('strong', '', label), node('span'));
+    if (live) {
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        if (b.getAttribute('aria-disabled') === 'true') return;
+        owned.add(i);
+        update();
+        animateOnce(
+          b.firstChild,
+          [
+            { opacity: 0.5, transform: 'scale(.82)' },
+            { opacity: 1, transform: 'none' }
+          ],
+          240
+        );
+      });
+    }
+    map.append(b);
+    return b;
+  });
+  function update() {
+    const ready = owned.has(0) && owned.has(1);
+    nodes.forEach((b, i) => {
+      const acquired = owned.has(i),
+        locked = i === 2 && !ready;
+      b.classList.toggle('owned', acquired);
+      b.classList.toggle('locked', locked);
+      b.lastChild.textContent = acquired ? '✓ 取得済' : locked ? '条件不足' : '取得可能';
+      if (live) b.setAttribute('aria-disabled', String(acquired || locked));
+    });
+    paths.forEach((path, i) => path.classList.toggle('lit', owned.has(i < 2 ? i : 2)));
+    status.textContent = owned.has(2)
+      ? '融合を取得しました　3 / 3'
+      : ready
+        ? '条件達成。融合を選べます。'
+        : '融合には ' +
+          names
+            .slice(0, 2)
+            .filter((_, i) => !owned.has(i))
+            .join(' と ') +
+          ' の取得が必要です。';
+  }
+  stage.append(map, status);
+  host.append(stage);
+  if (live)
+    setChoice(addControls(host), '最初から試す', () => {
+      owned.clear();
+      update();
+      nodes[0].focus();
+    });
+  update();
+}
+
+function clickStudy(visual, kind) {
+  const stage = visual.querySelector('.game-stage');
+  const button = stage.querySelector('.game-click');
+  const fx = stage.querySelector('.game-fx');
+  const counter = stage.querySelector('.game-counter');
+  const gem = stage.querySelector('.game-crystal');
+  const message = stage.querySelector('.reward-text');
+  const face = node('span', 'click-face', button.textContent);
+  button.replaceChildren(face);
+  let amount = 0,
+    opening = 0;
+  if (counter) {
+    counter.setAttribute('role', 'status');
+    counter.setAttribute('aria-atomic', 'true');
+  }
+  function pop(label) {
+    if (reducedMotion()) return;
+    while (fx.childElementCount > 22) fx.firstChild.remove();
+    const number = node('span', 'fx-number', label);
+    fx.append(number);
+    number.animate(
+      [
+        { transform: 'translate(-50%,0)', opacity: 1 },
+        { transform: 'translate(-50%,-56px)', opacity: 0 }
+      ],
+      { duration: 560, easing: 'ease-out' }
+    ).onfinish = () => number.remove();
+    for (let i = 0; i < 10; i++) {
+      const e = node('i', 'fx');
+      fx.append(e);
+      const a = (i * Math.PI) / 5,
+        r = 48 + (i % 3) * 12;
+      e.animate(
+        [
+          { transform: 'translate(0,0)', opacity: 1 },
+          {
+            transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px) rotate(120deg) scale(.4)`,
+            opacity: 0
+          }
+        ],
+        { duration: 520, easing: 'ease-out' }
+      ).onfinish = () => e.remove();
+    }
+  }
+  function finish() {
+    opening = 0;
+    button.removeAttribute('aria-disabled');
+    gem.classList.add('revealed');
+    message.textContent = 'スター × 3 を獲得！';
+    pop('+3');
+    face.textContent = 'もう一度';
+  }
+  button.addEventListener('click', () => {
+    if (kind === 'juice') {
+      counter.textContent = String(++amount);
+      animateOnce(
+        face,
+        [
+          { transform: 'translateY(5px) scale(.9)' },
+          { transform: 'translateY(-4px) scale(1.10)', offset: 0.35 },
+          { transform: 'none' }
+        ],
+        300
+      );
+      animateOnce(
+        counter,
+        [{ transform: 'translateX(-2px)' }, { transform: 'translateX(2px)' }, { transform: 'none' }],
+        100
+      );
+      pop('+1');
+      return;
+    }
+    if (opening) return;
+    button.setAttribute('aria-disabled', 'true');
+    gem.classList.remove('revealed');
+    message.textContent = '開封中…';
+    animateOnce(
+      gem,
+      [
+        { transform: 'scale(.80) rotate(-8deg)' },
+        { transform: 'scale(1.18) rotate(8deg)', offset: 0.4 },
+        { transform: 'none' }
+      ],
+      500
+    );
+    opening = setTimeout(finish, reducedMotion() ? 0 : 420);
+  });
+  return () => clearTimeout(opening);
+}
+
+function simpleDemo(d, host, visual) {
+  const kind = d.preview;
+  visual.innerHTML = render[kind] || '';
+  if (kind === 'juice' || kind === 'reward') return clickStudy(visual, kind);
+  const c = addControls(host);
+  if (kind === 'foundation') {
+    const grid = visual.querySelector('.foundation-grid');
+    const legend = visual.querySelector('.token-row strong');
+    const option = (caption, values, initial) => {
+      const l = node('label', '', caption),
+        select = node('select');
+      for (const value of values) select.add(new Option(value, value));
+      select.value = initial;
+      select.addEventListener('change', update);
+      l.append(select);
+      c.append(l);
+      return select;
+    };
+    const space = option('余白（px）', [4, 8, 12, 16, 24, 32], 8);
+    const cols = option('列数', [4, 8, 12], 4);
+    function update() {
+      const n = Number(cols.value);
+      const available = grid.clientWidth;
+      const gap = Number(space.value);
+      const fits = available >= n * 5 + (n - 1) * gap;
+      grid.replaceChildren(...Array.from({ length: n }, () => node('i')));
+      grid.style.gridTemplateColumns = 'repeat(' + n + ', minmax(0, 1fr))';
+      grid.style.gap = (fits ? gap : Math.max(0, (available - n * 5) / (n - 1))) + 'px';
+      legend.textContent = fits ? gap + 'px / ' + n + '列' : '幅不足。列や余白を減らしてください。';
+    }
+    const observer = new ResizeObserver(update);
+    observer.observe(grid);
+    update();
+    return () => observer.disconnect();
+  }
+  if (kind === 'mori') {
+    const change = setChoice(c, 'ダーク表示を試す', () => {
+      const dark = visual.classList.toggle('dark-study');
+      change.textContent = dark ? 'ライト表示に戻す' : 'ダーク表示を試す';
+    });
+  }
+  if (kind === 'filter') {
+    visual.remove();
+    const label = node('label', '', 'タスクを検索'),
+      input = node('input');
+    input.type = 'search';
+    input.placeholder = '例　復習';
+    label.append(input);
+    const stateLabel = node('label', '', '状態'),
+      select = node('select');
+    for (const title of ['すべて', '完了', '未完了']) select.add(new Option(title, title));
+    stateLabel.append(select);
+    const results = node('ul', 'small-list'),
+      count = node('div', 'small');
+    count.setAttribute('role', 'status');
+    c.append(label, stateLabel, count, results);
+    const records = [
+      ['スケジュール作成', '完了'],
+      ['復習ノート', '未完了'],
+      ['デザイン確認', '未完了']
+    ];
+    const sync = () => {
+      const term = normalized(input.value.trim());
+      const r = records.filter(
+        ([name, state]) =>
+          normalized(name).includes(term) && (select.value === 'すべて' || select.value === state)
+      );
+      results.replaceChildren(...r.map(([name, state]) => node('li', '', name + ' · ' + state)));
+      count.textContent = r.length ? r.length + ' 件' : '0 件。条件をクリアすると全件表示に戻ります。';
+    };
+    input.addEventListener('input', sync);
+    select.addEventListener('change', sync);
+    setChoice(c, '条件をクリア', () => {
+      input.value = '';
+      select.value = 'すべて';
+      sync();
+      input.focus();
+    });
+    sync();
+  }
+  if (kind === 'morph') {
+    const shape = visual.querySelector('.shape'),
+      msg = visual.querySelector('.demo-message');
+    slider(c, '変形の進捗', (p) => {
+      const a = [8, 25, 40, 0, 84, 14, 98, 60, 62, 100, 5, 76],
+        b = [5, 5, 50, 5, 95, 5, 95, 95, 50, 95, 5, 95];
+      const v = a.map((x, i) => x + (b[i] - x) * p);
+      shape.style.clipPath =
+        'polygon(' + Array.from({ length: 6 }, (_, i) => v[2 * i] + '% ' + v[2 * i + 1] + '%').join(',') + ')';
+      shape.style.transform = 'rotate(' + (-18 + 18 * p) + 'deg)';
+      shape.style.background =
+        'rgb(' +
+        Math.round(157 + 52 * p) +
+        ',' +
+        Math.round(115 + 51 * p) +
+        ',' +
+        Math.round(83 + 38 * p) +
+        ')';
+      msg.textContent = p === 1 ? '完成形' : p === 0 ? '素材' : '加工中';
+    });
+  }
+  if (kind === 'type') {
+    const word = visual.querySelector('.type-word');
+    const phrases = ['MAKE IT.', 'SHAPE IT.', 'FEEL IT.'];
+    let i = 0;
+    word.textContent = phrases[0];
+    word.setAttribute('role', 'status');
+    const pos = node('span', 'small', '1 / 3');
+    c.append(pos);
+    setChoice(c, '次の言葉', () => {
+      i = (i + 1) % phrases.length;
+      word.textContent = phrases[i];
+      pos.textContent = i + 1 + ' / 3';
+      animateOnce(
+        word,
+        [
+          { opacity: 0.15, transform: 'translateY(12px)' },
+          { opacity: 1, transform: 'none' }
+        ],
+        180
+      );
+    });
+  }
+  if (kind === 'line') {
+    c.remove();
+    const v = visual.querySelector('.mini');
+    v.replaceChildren();
+    const reveal = node('div', 'line-reveal');
+    reveal.id = 'line-content';
+    reveal.hidden = true;
+    reveal.append(node('h3', '', 'ここから始まる。'), node('p', '', '余白の中から、内容が現れる。'));
+    const b = setChoice(
+      v,
+      '',
+      () => {
+        const open = reveal.classList.toggle('open');
+        reveal.hidden = !open;
+        b.setAttribute('aria-expanded', String(open));
+        hint.textContent = open ? '線を押して閉じる' : '線を押して開く';
+      },
+      'line-button'
+    );
+    const hint = node('span', 'small', '線を押して開く');
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', reveal.id);
+    b.append(node('span', 'line-element'), hint);
+    v.append(reveal);
+  }
+  if (kind === 'journey') {
+    const path = visual.querySelector('.journey-path'),
+      mark = visual.querySelector('.journey-marker');
+    const msg = visual.querySelector('.demo-message');
+    slider(c, '旅の進捗', (p) => {
+      const pt = path.getPointAtLength(path.getTotalLength() * p);
+      mark.setAttribute('cx', pt.x);
+      mark.setAttribute('cy', pt.y);
+      const chapter = p === 1 ? '到着' : p === 0 ? '出発' : p < 0.5 ? '第1章・丘の上' : '第2章・街へ';
+      msg.textContent = chapter + ' · ' + Math.round(p * 100) + '%';
+    });
+  }
+}
+
+let disposeDemo,
+  returnId = '';
+const titleBase = document.title;
+function stopCanvas() {
+  $('live-demo')
+    .querySelectorAll('.motion-controls')
+    .forEach((c) => {
+      c.parentElement.dispatchEvent(new Event('studypause'));
+    });
+}
+function leaveDemo() {
+  disposeDemo?.();
+  disposeDemo = undefined;
+  $('live-demo').replaceChildren();
+  $('ix-nav').hidden = true;
+  const video = $('motion-video');
+  video.pause();
+  if (video.hasAttribute('src')) {
+    video.removeAttribute('src');
+    video.load();
+  }
+  video.removeAttribute('poster');
+  $('video-tools').replaceChildren();
+  $('video-error').hidden = true;
+}
+function link(id, label) {
+  const a = node('a', '', label);
+  a.href = '#' + id;
+  return a;
+}
+function incrementalNav(d) {
+  const group = data.filter((row) => row.collection === 'incremental');
+  const i = group.indexOf(d);
+  const nav = $('ix-nav');
+  nav.replaceChildren(
+    link(group[(i + group.length - 1) % group.length].id, '← 前へ'),
+    link('incremental', 'インクリ一覧 ' + (i + 1) + ' / ' + group.length),
+    link(group[(i + 1) % group.length].id, '次へ →')
+  );
+  nav.hidden = false;
+}
+function videoDemo(d) {
+  const video = $('motion-video'),
+    tools = $('video-tools');
+  $('video-panel').hidden = !d.video;
+  if (!d.video) return;
+  const solo = d.mode === '動画で見る';
+  $('video-title').hidden = solo;
+  $('video-description').textContent =
+    '図鑑オリジナルの無音動画 · ' +
+    d.duration +
+    '秒 · ' +
+    d.fps +
+    'fps' +
+    (d.mode === '操作デモ' ? '。操作例や比較用の別案を収録。' : '');
+  video.setAttribute('aria-label', d.name + 'の無音動画');
+  const speed = node('select', 'video-speed');
+  for (const rate of [1, 0.5, 0.25]) speed.add(new Option(rate + '倍速', String(rate)));
+  speed.setAttribute('aria-label', '動画の再生速度');
+  speed.addEventListener('change', () => {
+    video.playbackRate = Number(speed.value);
+  });
+  tools.append(speed);
+  const jump = (t) => {
+    if (!video.readyState || video.error) return;
+    video.pause();
+    stopCanvas();
+    video.currentTime = Math.min(Math.max(0, t), Math.max(0, video.duration - 1 / d.fps));
+  };
+  const buttons = [];
+  function add(text, to) {
+    const b = setChoice(to || tools, text, () => jump(0));
+    buttons.push(b);
+    return b;
+  }
+  add('先頭へ');
+  if (solo) {
+    video.poster = 'videos/impact.jpg';
+    const frame = node('span', 'small video-frame');
+    tools.append(frame);
+    const marks = node('div', 'motion-moments');
+    for (const [title, action] of [
+      ['発光 0.75秒', () => 0.75],
+      ['着地 約0.82秒', () => 0.82],
+      ['前のコマ', () => video.currentTime - 1 / d.fps],
+      ['次のコマ', () => video.currentTime + 1 / d.fps]
+    ])
+      buttons.push(setChoice(marks, title, () => jump(action()), 'time-mark'));
+    tools.append(marks);
+    video.ontimeupdate = () => {
+      frame.textContent = video.currentTime.toFixed(3) + '秒';
+    };
+  } else video.ontimeupdate = null;
+  [...buttons, speed].forEach((b) => (b.disabled = true));
+  video.onloadedmetadata = () => {
+    if (selected !== d) return;
+    [...buttons, speed].forEach((b) => (b.disabled = false));
+    video.playbackRate = Number(speed.value);
+  };
+  video.onerror = () => {
+    if (selected !== d || !video.getAttribute('src')) return;
+    const failure = $('video-error');
+    failure.hidden = false;
+    failure.replaceChildren(node('span', '', '動画を読み込めませんでした。'));
+    setChoice(failure, 'もう一度読み込む', () => {
+      failure.hidden = true;
+      video.load();
+    });
+  };
+  video.src = d.video;
+  video.load();
+}
+function demo(d) {
+  const host = $('live-demo');
+  host.hidden = d.mode === '動画で見る';
+  $('demo-title').textContent = d.mode;
+  $('demo-note').textContent = d.try;
+  videoDemo(d);
+  if (host.hidden) return;
+  const visual = node('div', 'render');
+  host.append(visual);
+  if (d.preview === 'motion:skill') {
+    drawSkills(visual, true);
+  } else if (d.preview === 'motion:threshold') {
+    drawGauge(visual, true);
+    const comparison = node('details', 'extra-study');
+    comparison.append(node('summary', '', '旧版の25到達演出も見る'));
+    const extra = node('div', 'clock-study');
+    comparison.append(extra);
+    visual.append(comparison);
+    disposeDemo = AtlasMotion.mount(extra, {
+      ...d,
+      lead: '25に到達した瞬間に報酬を出す例。',
+      moments: [
+        [0.3, '開始'],
+        [2.46, '達成前'],
+        [2.7, '報酬']
+      ]
+    });
+    comparison.addEventListener('toggle', () => {
+      if (!comparison.open) stopCanvas();
+    });
+  } else if (d.preview.startsWith('motion:')) {
+    disposeDemo = AtlasMotion.mount(visual, d, true);
+  } else if (d.preview.startsWith('incremental:')) {
+    incrementalNav(d);
+    disposeDemo = AtlasIncremental.mount(visual, d, true);
+  } else disposeDemo = simpleDemo(d, host, visual);
+}
+function updateSingle() {
+  if (!selected) return;
+  const context = $('single-project').value.trim();
+  $('prompt').value = context ? selected.prompt.replace('[制作する画面]', () => context) : selected.prompt;
+}
+function show(d) {
+  document.title = d.name + '｜UI Atlas';
+  document.body.classList.add('reading');
+  $('detail').hidden = false;
+  selected = d;
+  $('detail-id').textContent = d.id.toUpperCase() + ' / ' + d.kind + ' / ' + d.media.join('・');
+  $('detail-title').textContent = d.name;
+  $('detail-lead').textContent = d.lead;
+  $('detail-purpose').textContent = d.purpose;
+  $('detail-combo-check').checked = comboIds.has(d.id);
+  $('scope').textContent = d.scope;
+  $('why').textContent = d.why;
+  $('test').textContent = d.test;
+  $('evidence-type').textContent = d.status;
+  $('origin').textContent = d.origin;
+  $('limits').textContent = d.limits;
+  $('feature-list').replaceChildren(
+    ...d.features.map(([label, value]) => {
+      const f = node('div', 'feature');
+      f.append(node('strong', '', label), node('p', '', value));
+      return f;
+    })
+  );
+  const [key, reason] = d.compare;
+  $('alternative').href = '#' + key;
+  $('alternative').replaceChildren(
+    node('span', 'small', '使い分け　' + reason + 'なら'),
+    node('strong', '', byId.get(key).name + ' →')
+  );
+  const links = d.sources.map(([label, url]) => {
+    const li = node('li'),
+      a = node('a', '', label);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    li.append(a);
+    return li;
+  });
+  $('sources').replaceChildren(...links);
+  updateSingle();
+  demo(d);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  $('detail-title').focus({ preventScroll: true });
+}
+function route() {
+  let id = location.hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    id = 'catalog';
+  }
+  if (selected && id === 'prompt-panel') {
+    focusAt('prompt-heading', 'prompt-panel');
+    return;
+  }
+  const wasReading = !!selected;
   leaveDemo();
-  const id=decodeURIComponent(location.hash.slice(1));
-  if(data.some(d=>d.id===id)){show(id);return}
-  $('detail').hidden=true;
-  selected=null;
-  $('motion-video').pause();
-  if(id==='incremental'){
-    $('q').value='';
-    $('kind').value=$('media').value='all';
-    $('source').value='incremental';
+  if (byId.has(id)) {
+    if (!wasReading) returnId = id;
+    show(byId.get(id));
+    return;
+  }
+  $('detail').hidden = true;
+  selected = null;
+  document.body.classList.remove('reading');
+  document.title = titleBase;
+  if (presets.some((p) => 'preset-' + p.id === id)) {
+    // A shared link only reveals the template. Applying it requires a separate action.
+    $('presets').open = true;
+    $(id).focus({ preventScroll: true });
+    $(id).scrollIntoView({ block: 'center', behavior: 'instant' });
+  } else if (id === 'incremental') {
+    clearFilters();
+    $('source').value = 'incremental';
     list();
-    $('filters').scrollIntoView({block:'start'});
-    $('source').focus({preventScroll:true});
-  }else if(id==='catalog')$('catalog').scrollIntoView({block:'start'});
+    focusAt('source', 'filters');
+  } else if (id === 'mix' && comboIds.size >= 2) {
+    showCombo();
+  } else if (id || wasReading) {
+    const a = cards.get(returnId)?.querySelector('a');
+    if (wasReading && a?.isConnected) {
+      a.focus({ preventScroll: true });
+      a.closest('article').scrollIntoView({ block: 'center', behavior: 'instant' });
+    } else focusAt('catalog-heading', 'catalog');
+  }
+  returnId = '';
 }
-document.addEventListener('click',e=>{
-  const link=e.target.closest('a[href="#incremental"]');
-  if(link&&location.hash===link.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+document.addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  if (a.id === 'prompt-jump') {
+    e.preventDefault();
+    focusAt('prompt-heading', 'prompt-panel');
+  } else if (a.hash === location.hash && data.length) {
     e.preventDefault();
     route();
   }
 });
-function filterCatalog(){
-  if(location.hash==='#incremental' && $('source').value!=='incremental'){
-    history.replaceState(history.state,'','#catalog');
-  }
-  list();
-}
-['q','kind','media','source'].forEach(k=>$(k).addEventListener(k==='q'?'input':'change',filterCatalog));
-$('reset').addEventListener('click',()=>{
-  $('q').value='';
-  $('kind').value=$('media').value=$('source').value='all';
+$('live-demo').addEventListener('studyplay', () => $('motion-video').pause());
+$('motion-video').addEventListener('play', stopCanvas);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) $('motion-video').pause();
+});
+window.addEventListener('pagehide', () => $('motion-video').pause());
+['q', ...filterIds].forEach((k) => $(k).addEventListener(k === 'q' ? 'input' : 'change', filterCatalog));
+$('reset').addEventListener('click', () => {
+  clearFilters();
   filterCatalog();
   $('q').focus();
 });
-$('guide-button').addEventListener('click',()=>copy(guide));$('copy-prompt').addEventListener('click',()=>{if(selected)copy(selected.prompt)});$('combo-generate').addEventListener('click',showCombo);
-$('combo-close').addEventListener('click',()=>{$('combo-panel').hidden=true;$('combo-generate').setAttribute('aria-expanded','false');if(!$('combo-generate').disabled)$('combo-generate').focus();else $('q').focus()});
-$('combo-clear').addEventListener('click',()=>{comboIds.clear();syncCombo()});
-$('combo-project').addEventListener('input',()=>{$('combo-output').value=comboIds.size>=2?combinePrompt(comboRows(),$('combo-project').value,comboPrimary):''});
-$('combo-primary').addEventListener('change',()=>{comboPrimary=$('combo-primary').value;syncCombo()});
-$('combo-copy').addEventListener('click',()=>{if(comboIds.size>=2)copy($('combo-output').value)});
-$('detail-combo-check').addEventListener('change',e=>{if(selected)setCombo(selected.id,e.target.checked)});
-window.addEventListener('hashchange',route);
-fetch('./designs.json?v=inc1').then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(x=>{
-  data=x;
+$('guide-button').addEventListener('click', () => copy(guide));
+$('copy-prompt').addEventListener('click', () => {
+  if (selected) copy($('prompt').value, $('prompt'));
+});
+$('single-project').addEventListener('input', updateSingle);
+$('combo-generate').addEventListener('click', showCombo);
+$('combo-close').addEventListener('click', () => {
+  $('combo-panel').hidden = true;
+  $('combo-generate').setAttribute('aria-expanded', 'false');
+  if (location.hash === '#mix') history.replaceState(history.state, '', '#catalog');
+  if (!$('combo-generate').disabled) $('combo-generate').focus();
+  else $('q').focus();
+});
+$('combo-clear').addEventListener('click', () => {
+  comboIds.clear();
+  syncCombo();
+});
+$('combo-project').addEventListener('input', updateMix);
+$('combo-tests').addEventListener('change', updateMix);
+$('combo-primary').addEventListener('change', () => {
+  comboPrimary = $('combo-primary').value;
+  syncCombo();
+});
+$('combo-copy').addEventListener('click', () => {
+  if (comboIds.size >= 2) copy($('combo-output').value, $('combo-output'));
+});
+$('detail-combo-check').addEventListener('change', (e) => {
+  if (selected) setCombo(selected.id, e.target.checked);
+});
+async function init() {
+  const response = await fetch('./designs.json?v=study2');
+  if (!response.ok) throw Error('catalog HTTP ' + response.status);
+  data = await response.json();
+  for (const d of data) {
+    byId.set(d.id, d);
+    searchTerms.set(d.id, searchText(d));
+  }
+  for (const purpose of new Set(data.map((d) => d.purpose))) $('purpose').add(new Option(purpose, purpose));
   restoreCombo();
   renderPresets();
-  $('count').textContent=data.length;
-  // A direct study link needs only its collection, not the other canvas previews.
-  if(location.hash.startsWith('#inc-') && data.some(d=>'#'+d.id===location.hash)){
-    $('source').value='incremental';
-  }
-  if(location.hash!=='#incremental') list();
+  $('count').textContent = data.length;
+  if (location.hash.startsWith('#inc-') && byId.has(location.hash.slice(1))) $('source').value = 'incremental';
+  if (location.hash !== '#incremental') list();
   syncCombo();
+  window.addEventListener('hashchange', route);
   route();
-}).catch(()=>{$('result-count').textContent='データの読み込みに失敗しました。再読み込みしてください。'});
-
+}
+init().catch((error) => {
+  console.error(error);
+  $('result-count').textContent = 'データを表示できませんでした。再読み込みしてください。';
+});

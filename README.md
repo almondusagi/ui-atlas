@@ -1,28 +1,31 @@
-# UI Atlas
+# UI Atlas ─ UIデザイン図鑑
 
-デザイン基盤、Webサイト、ゲームUIを名前とIDで探し、独自のデモと再現用プロンプトを使う図鑑。
+ゲームとWebのUIを、実際に触れるデモと無音動画で比較できます。全61件に、試し方、適用箇所、表現の例、注意点、合格条件、再現用プロンプト、出典と確認範囲を収録しています。
 
-[図鑑を開く](https://almondusagi.github.io/ui-atlas/)　・　[インクリゲームの操作と質感を試す](https://almondusagi.github.io/ui-atlas/#incremental)
+[図鑑を開く](https://almondusagi.github.io/ui-atlas/#catalog)　・　[インクリゲーム12選](https://almondusagi.github.io/ui-atlas/#incremental)　・　[目的別の索引と出典・改訂記録](CATALOG.md)
 
-- `designs.json`: AI向けの全パターン、根拠、設計ルール、使用例、参照、制約。
-- `motion.js`: 独立した汎用Canvasモーションの実装。再生・時間スライダー付き。
-- `incremental.js`, `incremental.css` にインクリゲームの操作デモと独自の図形・質感を収録。
-- `videos/`: 各ゲームモーションの独自無音動画。外部ゲームの素材・音楽は含めない。
-- `index.html`, `style.css`, `app.js`: 図鑑と検索、参考作品フィルター、プロンプトコピー。
+## 画面を一つ作ってみる
 
-61件（共通・Web 7、Click the Button 5、Divinity Awake 25、報酬演出・ドーパミン 6、参考動画の6体系モーション 6、インクリゲーム 12）。
-報酬演出6件は動画の文字起こしと論文を参考にした、独立した視覚デモ。脳内物質の測定・効果保証ではない。
-元作品で観察した内容・ソースで確認した事項・独自実装値の違いを明示する。原作の画像・音楽やコードは無断転載しない。
+たとえば、採掘ボタンを押すと素材が増え、やがて自動生産に移る画面を作る場合を考えます。
 
-参考動画の6件は提供された録画から着想したオリジナルの無音スタディです。元動画・素材は公開せず、観察と独自の実装案を区別しています。
+1. [材質の比較](https://almondusagi.github.io/ui-atlas/#inc-press)で金属・樹脂・ゴムを押し比べ、連打しても指の位置がずれないかを見ます。
+2. [連続採掘](https://almondusagi.github.io/ui-atlas/#inc-hold)で短押し、長押し、指を外した場合の違いを確かめます。[桁送り](https://almondusagi.github.io/ui-atlas/#inc-digits)では998から1,000への繰り上がりを見ます。
+3. この3件の「組み合わせに追加」を選び、「複合プロンプトを作成」を開きます。購入と自動化まで含めるなら、[指に馴染むインクリゲーム](https://almondusagi.github.io/ui-atlas/#preset-incremental)を選ぶと5件そろいます。
+4. 制作対象に「縦持ちの採掘ゲームの工房画面」と入力し、主軸を決めてコピーします。制作後は、短押しが1個、長押しの解放時に余分な加算がなく、桁送り中も正しい合計に落ち着くことを確認します。
 
-複数のデザインをチェックして、複合プロンプトを生成できる。選択は検索・絞り込み・画面移動・同じブラウザでの再読み込みをまたいで保持。制作対象と競合時の主軸を指定でき、共通基盤と個別の適用箇所を統合した指示をコピーする。
+Webサイトなら[映像的なブランドサイト](https://almondusagi.github.io/ui-atlas/#preset-story)、日常的な管理画面なら[整理された実用アプリ](https://almondusagi.github.io/ui-atlas/#preset-practical)から試せます。
 
-用途別テンプレートは11種類。「指に馴染むインクリゲーム」「生産ラインの最適化」「放置からの復帰と転生」も選べる。今の選択に追加するか、セットで置き換えるかを指定し、個別に調整できる。完全一致時は用途別の統合指示も付く。
+## 探し方と使い分け
+
+- 「制作の目的」は9分類です。「長押し 採掘」のように語を空白で区切ると、両方を含む項目に絞れます。IDや旧名称でも検索できます。
+- 主な見せ方は操作デモ23件、時間を追うデモ37件、動画で見る例1件です。動画付きの項目は合計54件で、「デモの形式」の「動画あり（全形式）」から探せます。「制作物の主体」は作りたい画面の内容を指します。
+- 時間を追うデモでは、見どころを選んで静止し、0.25倍速などで続きから再生できます。外部の作品を参考にした例も、図鑑のデモと動画は独自に制作したものです。
+- テンプレートは11種類です。リンクを開くと該当するカードに移動し、押すと選択を入れ替えます。今の選択を使う場合は先に「今の選択と主軸を残して追加する」をオンにします。
+- 選択したIDと主軸だけをブラウザーに保存します。ブラウザーの保存機能が使えない場合、再読み込みで選択が消えます。制作対象の入力は保存しません。生成文はコピーして、普段使う制作環境で利用できます。
 
 ## インクリゲームの操作と質感
 
-「参考作品・テーマ」で「インクリゲーム・操作と質感」を選択。各項目に操作デモ、6秒の無音動画、試し方、公開資料へのリンク、制作プロンプトを収録。各画面の数値は実験用で、リセットや画面移動で初期状態に戻る。実ゲームのデータには接続しない。
+12件すべてに操作デモと6秒の無音動画があります。数値は試作用で、各デモのリセットや画面移動で初期状態に戻ります。
 
 | 試したい場面 | 操作デモ |
 | --- | --- |
@@ -30,3 +33,10 @@
 | 数字と購入 | [桁送り](https://almondusagi.github.io/ui-atlas/#inc-digits) ・ [まとめ買い](https://almondusagi.github.io/ui-atlas/#inc-bulk) ・ [在庫の境界](https://almondusagi.github.io/ui-atlas/#inc-reserve) |
 | 生産と自動化 | [工程の比較](https://almondusagi.github.io/ui-atlas/#inc-flow) ・ [制作予約](https://almondusagi.github.io/ui-atlas/#inc-queue) ・ [自動運転](https://almondusagi.github.io/ui-atlas/#inc-auto) |
 | 所持品と周回 | [固定の道具欄](https://almondusagi.github.io/ui-atlas/#inc-slots) ・ [放置収益](https://almondusagi.github.io/ui-atlas/#inc-offline) ・ [転生の比較](https://almondusagi.github.io/ui-atlas/#inc-prestige) |
+
+## データと実装
+
+- [designs.json](designs.json) に項目を収録。`id` は詳細へのリンクと保存済みの選択に使います。`origin` は参照した内容、`limits` は確認の限界と作例との差、`test` は制作時の合格条件です。
+- [app.js](app.js) に検索、選択、テンプレート、プロンプト生成、Webとクリックの操作デモをまとめています。
+- [motion.js](motion.js) にCanvasの描画と再生制御、[incremental.js](incremental.js) と [incremental.css](incremental.css) にインクリゲームの操作と質感、[videos/](videos/) に独自の無音動画を収録しています。
+- [index.html](index.html) と [style.css](style.css) が図鑑の画面です。静的ファイルだけで動きます。ローカル確認はリポジトリのルートで `python -m http.server 8000 --bind 127.0.0.1` を実行し、[ローカルの図鑑](http://127.0.0.1:8000/) を開いてください。

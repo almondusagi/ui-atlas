@@ -1,31 +1,332 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>UI Atlas｜デザイン図鑑</title><meta name="description" content="デザインの特徴・操作デモ・AI用再現プロンプトを集めたUI図鑑"><link rel="stylesheet" href="style.css?v=preset1"><link rel="stylesheet" href="incremental.css?v=inc1"></head>
-<body><a class="skip" href="#catalog">図鑑へ移動</a><header><div class="header"><a class="logo" href="./"><span class="symbol" aria-hidden="true">▦</span> UI Atlas</a><span class="header-sub">Design reference library</span><a class="button outline" href="designs.json?v=inc1" download>JSONを保存</a></div></header>
-<main><section class="hero"><div class="hero-copy"><span class="kicker">DESIGN REFERENCE COLLECTION</span><h1>デザインを、<br>名前で選べるように。</h1><p>使い心地と設計の根拠から、UIを集める図鑑。<br>気に入ったスタイルのプロンプトを、次の制作へ。</p><a class="button primary" href="#catalog">図鑑を見る</a><a class="ix-link" href="#incremental">インクリゲームの操作を試す <span aria-hidden="true">→</span></a></div><div class="hero-art" aria-hidden="true"><div class="art-frame"><div class="art-top"><span></span><span></span><span></span></div><div class="art-grid"><div class="art-a"><div class="art-line"></div><div class="art-ring"></div></div><div class="art-b">Aa<span>TYPE</span></div><div class="art-c"><i></i><i></i><i></i></div><div class="art-d"><span></span></div></div></div><div class="art-caption">DESIGN IS A SYSTEM.</div></div></section>
-<section class="overview"><div><span class="kicker">INDEX</span><strong id="count">—</strong><span>登録デザイン</span></div><div><span class="kicker">01</span><strong>共通基盤</strong><span>全体のルール</span></div><div><span class="kicker">02</span><strong>スタイル</strong><span>見た目・情報構造</span></div><div><span class="kicker">03</span><strong>操作</strong><span>動き・インタラクション</span></div><div><span class="kicker">04</span><strong>ゲームUI</strong><span>クリック反応・報酬演出</span></div></section>
-<section id="catalog"><div class="section-head"><div><span class="kicker">THE CATALOG</span><h2>デザイン図鑑</h2><p>分類と表現手法で絞り込み、好きなデザインを組み合わせられます。</p></div><button id="guide-button" class="button outline" type="button">追加の依頼文をコピー</button></div>
-<details class="preset-section panel" id="presets" open>
-<summary><span><span class="kicker">CURATED COMBINATIONS</span><strong>用途別テンプレート <span id="preset-total" class="small"></span></strong></span><span class="preset-disclosure">開閉</span></summary>
-<p class="small">用途に合うセットを1クリックで適用。個別のデザインは後から足したり外したりできます。</p>
-<label class="preset-merge"><input id="preset-merge" type="checkbox"> 今の選択に追加する（オフ＝セットで置き換え）</label>
-<div id="preset-grid" class="preset-grid"></div>
-</details>
-<div class="filters" id="filters"><label for="q">キーワード<input id="q" type="search" placeholder="名前・特徴・タグ"></label><label for="kind">設計の種類<select id="kind"><option value="all">すべて</option><option>共通基盤</option><option>デザインスタイル</option><option>操作パターン</option><option>ゲームUI</option></select></label><label for="media">コンテンツの主体<select id="media"><option value="all">すべて</option><option>共通</option><option>テキスト主体</option><option>画像主体</option><option>動画主体</option><option>データ主体</option><option>ミックス</option></select></label><label for="source">参考作品・テーマ<select id="source"><option value="all">すべて</option><option value="web">基盤・Webサイト</option><option value="incremental">インクリゲーム・操作と質感</option><option value="click">Click the Button</option><option value="divinity">Divinity Awake</option><option value="reward">報酬演出・ドーパミン</option><option value="reference6">参考動画：6体系のモーション</option></select></label></div>
-<div class="results-head"><span id="result-count" role="status">読み込み中</span><button class="link-button" id="reset" type="button">絞り込みをクリア</button></div>
-<div class="combo-bar" aria-label="デザインの組み合わせ">
-<div><strong id="combo-count" role="status">0件選択中</strong><p class="small">複数の特徴を1つの制作指示に</p></div>
-<div class="combo-actions"><button class="link-button" id="combo-clear" type="button" disabled>選択解除</button><button id="combo-generate" class="button primary" type="button" disabled aria-controls="combo-panel" aria-expanded="false">複合プロンプトを作成</button></div>
-</div>
-<section class="panel combo-panel" id="combo-panel" aria-labelledby="combo-title" hidden>
-<div class="section-head"><div><span class="kicker">DESIGN MIXER</span><h3 id="combo-title" tabindex="-1">複合プロンプト</h3><p>選んだ特徴を、適用箇所と優先順位まで含めて1つの指示にまとめます。</p></div><button class="button outline" type="button" id="combo-close">閉じる</button></div>
-<div id="combo-selected" class="combo-selected" aria-label="選択済みデザイン"></div>
-<label class="combo-label" for="combo-project">制作したいもの（任意）<input id="combo-project" type="text" placeholder="例：アイテム収集ゲームのUI"></label>
-<label class="combo-label" for="combo-primary">見た目・方針が競合するときの主軸<select id="combo-primary"></select></label>
-<label class="combo-label" for="combo-output">生成された制作指示<textarea id="combo-output" rows="12" readonly placeholder="選択するとプロンプトが表示されます"></textarea></label>
-<button type="button" id="combo-copy" class="button primary" disabled>まとめてコピー</button><p class="small">共通基盤・アクセシビリティを優先し、個別仕様は担当箇所を分けて適用。選択は絞り込みを変更しても保持します。</p>
-</section>
-<div id="cards" class="cards"></div><div id="empty" class="empty" hidden>該当するデザインがありません。条件を変更してください。</div></section>
-<section id="detail" hidden aria-labelledby="detail-title"><div class="section-head"><div><span class="kicker" id="detail-id"></span><h2 id="detail-title" tabindex="-1"></h2><p id="detail-lead"></p></div><div class="combo-actions"><label id="detail-combo" class="combo-choice"><input type="checkbox" id="detail-combo-check"><span>組み合わせに追加</span></label><a href="#catalog" class="button outline">一覧へ戻る</a></div></div><nav id="ix-nav" class="ix-nav" aria-label="インクリゲームの操作デモ" hidden></nav><div class="detail-grid"><article class="panel"><h3>操作デモ</h3><p class="small">実際に操作して、考え方や動きを確認。</p><div id="live-demo" class="live-demo"></div><span id="demo-note" class="small"></span><div id="video-panel" hidden><h3>モーション動画</h3><p class="small">独自デモの動きを短い動画で確認できます（無音）。</p><video id="motion-video" controls muted playsinline preload="metadata" aria-label="オリジナルのモーションデモ動画"></video></div></article><article class="panel"><h3>設計の特徴</h3><div id="feature-list" class="features"></div><h3>向いている用途</h3><p id="why"></p><h3>分析の前提・限界</h3><p id="limits"></p><h3>参照元</h3><ul id="sources"></ul></article></div>
-<article class="panel prompt-panel"><div class="section-head"><div><h3>AI制作プロンプト</h3><p>新しい制作内容にそのまま貼り付けられます。</p></div><button class="button primary" id="copy-prompt" type="button">プロンプトをコピー</button></div><textarea id="prompt" readonly aria-label="再現プロンプト" rows="10"></textarea><p class="small" id="prompt-note"></p></article></section>
-<section class="how"><div><span class="kicker">HOW TO USE</span><h2>使い方</h2><p>実物を参考にしながら、オリジナルの制作に活かす。</p></div><ol><li><strong>気になるサイトを選ぶ</strong><span>URLと、気になった箇所をAIに伝える。</span></li><li><strong>仕組みを分析する</strong><span>見た目、設計トークン、操作、動き、レスポンシブ、アクセシビリティを分ける。</span></li><li><strong>オリジナルのデモで記録する</strong><span>観察事項と推定・提案を区別し、名前と再現プロンプトを登録。</span></li><li><strong>次の制作で指定する</strong><span>デザイン名・ID・URLまたはプロンプトをAIに渡す。複数選んで複合プロンプトも作れます。</span></li></ol></section></main>
-<footer><span>UI Atlas / Design reference library</span><span>元サイトの素材・コードをコピーしない独自デモ</span></footer><div role="status" class="toast" id="toast" hidden></div><script src="motion.js?v=ref6" defer></script><script src="incremental.js?v=inc1" defer></script><script src="app.js?v=inc1" defer></script></body></html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>UI Atlas｜デザイン図鑑</title>
+    <meta
+      name="description"
+      content="ゲームとWebのUIを、実際の操作、動き、実装資料から探せるデザイン図鑑。似た表現の使い分けと、制作後の確認手順を収録。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23126453'/%3E%3Cpath stroke='white' fill='none' stroke-width='2' d='M7 7h18v18H7zM16 7v18M7 16h18'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css?v=study2" />
+    <link rel="stylesheet" href="incremental.css?v=inc1" />
+  </head>
+  <body>
+    <a class="skip" href="#catalog">図鑑へ移動</a>
+    <header>
+      <div class="header">
+        <a class="logo" href="./"><span class="symbol" aria-hidden="true">▦</span> UI Atlas</a>
+        <span class="header-sub">Design reference library</span>
+        <a
+          class="header-guide"
+          href="https://github.com/almondusagi/ui-atlas/blob/main/CATALOG.md"
+          rel="noopener noreferrer"
+          target="_blank"
+          >出典と改訂記録 ↗</a
+        >
+        <a class="button outline" href="designs.json?v=study2" download="designs.json">JSONを保存</a>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="kicker">GAME &amp; WEB DESIGN LIBRARY</span>
+          <h1>動きと手応えで選ぶ、<br />UIデザイン図鑑。</h1>
+          <p>押した瞬間の反発から、報酬が届くまで。<br />デモで違いを比べて、次の画面の制作指示に。</p>
+          <a class="button primary" href="#catalog">図鑑を見る</a>
+          <a class="ix-link" href="#incremental"
+            >インクリゲームの操作を試す <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <nav class="hero-art" aria-label="デモを直接開く">
+          <div class="art-frame">
+            <div class="art-top"><span></span><span></span><span></span><b>デモを開く</b></div>
+            <div class="art-grid">
+              <a class="art-a" href="#da-cooldown"><i class="art-ring"></i><b>残り時間</b></a>
+              <a class="art-b" href="#type-01"><span aria-hidden="true">Aa</span><b>見出し</b></a>
+              <a class="art-c" href="#da-results"
+                ><span aria-hidden="true"><i></i><i></i><i></i></span><b>数値集計</b></a
+              >
+              <a class="art-d" href="#da-fusion"><span aria-hidden="true"></span><b>合成</b></a>
+            </div>
+          </div>
+        </nav>
+      </section>
+      <section id="catalog" aria-labelledby="catalog-heading">
+        <div class="section-head catalog-head">
+          <div>
+            <span class="kicker">THE CATALOG</span>
+            <h2 id="catalog-heading" tabindex="-1">デザイン図鑑 <span id="count">—</span></h2>
+          </div>
+          <button id="guide-button" class="button outline" type="button">追加の依頼文をコピー</button>
+        </div>
+        <details class="preset-section panel" id="presets">
+          <summary>
+            <span
+              ><strong>用途別テンプレート <span id="preset-total" class="small"></span></strong>
+              <span class="preset-examples">実用アプリ、ゲームの戦闘、放置からの復帰など</span></span
+            >
+            <span class="preset-disclosure" aria-hidden="true"></span>
+          </summary>
+          <p class="small">
+            セットを選ぶと、適用の順序と役割を含む制作指示が開きます。あとから項目や主軸を変えられます。
+          </p>
+          <p class="small" id="preset-help">
+            下のチェックがオフのときは選択を入れ替え、オンのときは今の選択に追加します。
+          </p>
+          <label class="preset-merge"
+            ><input id="preset-merge" type="checkbox" /> 今の選択と主軸を残して追加する</label
+          >
+          <div id="preset-grid" class="preset-grid"></div>
+        </details>
+        <div class="filters" id="filters">
+          <label for="q">キーワード<input id="q" type="search" placeholder="例　長押し 採掘、HP、ID" /></label>
+          <label for="purpose"
+            >制作の目的<select id="purpose">
+              <option value="all">すべて</option>
+            </select></label
+          >
+          <label for="mode"
+            >デモの形式<select id="mode">
+              <option value="all">すべて</option>
+              <option>操作デモ</option>
+              <option>時間を追うデモ</option>
+              <option>動画で見る</option>
+              <option value="video">動画あり（全形式）</option>
+            </select></label
+          >
+          <label for="source"
+            >参考作品・テーマ<select id="source">
+              <option value="all">すべて</option>
+              <option value="web">基盤・Webサイト</option>
+              <option value="incremental">インクリゲーム・操作と質感</option>
+              <option value="click">Click the Button</option>
+              <option value="divinity">Divinity Awake</option>
+              <option value="reward">報酬演出・強弱とリズム</option>
+              <option value="reference6">録画からの着想・6つの動き</option>
+            </select></label
+          >
+          <label for="kind"
+            >設計の種類<select id="kind">
+              <option value="all">すべて</option>
+              <option>共通基盤</option>
+              <option>デザインスタイル</option>
+              <option>操作パターン</option>
+              <option>ゲームUI</option>
+            </select></label
+          >
+          <label for="media"
+            >制作物の主体<select id="media">
+              <option value="all">すべて</option>
+              <option>共通</option>
+              <option>テキスト主体</option>
+              <option>画像主体</option>
+              <option>動画主体</option>
+              <option>データ主体</option>
+              <option>ミックス</option>
+            </select></label
+          >
+        </div>
+        <div class="results-head">
+          <span id="result-count" role="status">読み込み中</span>
+          <button class="link-button" id="reset" type="button">絞り込みをクリア</button>
+        </div>
+        <div class="combo-bar" aria-label="デザインの組み合わせ">
+          <div>
+            <strong id="combo-count" role="status">0件選択中</strong>
+            <p class="small">2件以上で制作指示をまとめる</p>
+          </div>
+          <div class="combo-actions">
+            <button class="link-button" id="combo-clear" type="button" disabled>選択解除</button
+            ><button
+              id="combo-generate"
+              class="button primary"
+              type="button"
+              disabled
+              aria-controls="combo-panel"
+              aria-expanded="false"
+            >
+              複合プロンプトを作成
+            </button>
+          </div>
+        </div>
+        <section class="panel combo-panel" id="combo-panel" aria-labelledby="combo-title" hidden>
+          <div class="section-head">
+            <div>
+              <span class="kicker">DESIGN MIXER</span>
+              <h3 id="combo-title" tabindex="-1">複合プロンプト</h3>
+              <p>選んだ特徴を、適用箇所と優先順位まで含めて1つの指示にまとめます。</p>
+            </div>
+            <button class="button outline" type="button" id="combo-close">閉じる</button>
+          </div>
+          <div id="combo-selected" class="combo-selected" aria-label="選択済みデザイン"></div>
+          <details class="chosen" id="mix-compare">
+            <summary>選んだ項目の役割を見比べる</summary>
+            <ul id="compare-list"></ul>
+          </details>
+          <label class="combo-label" for="combo-project"
+            >制作したいもの（任意）<input
+              id="combo-project"
+              type="text"
+              placeholder="例：アイテム収集ゲームのUI"
+          /></label>
+          <label class="combo-label" for="combo-primary"
+            >見た目・方針が競合するときの主軸<select id="combo-primary"></select
+          ></label>
+          <label class="preset-merge"
+            ><input type="checkbox" id="combo-tests" checked /> 1件ごとの合格条件を含める</label
+          >
+          <p id="mix-note" class="mix-note" hidden></p>
+          <label class="combo-label" for="combo-output"
+            >生成された制作指示<textarea
+              id="combo-output"
+              rows="12"
+              readonly
+              placeholder="選択するとプロンプトが表示されます"
+            ></textarea>
+          </label>
+          <button type="button" id="combo-copy" class="button primary" disabled>まとめてコピー</button>
+          <p class="small">絞り込みを変えても選択は残ります。保存対象は選択したIDと主軸だけです。</p>
+        </section>
+
+        <div id="cards" class="cards"></div>
+        <div id="empty" class="empty" hidden>
+          該当するデザインがありません。語句を減らすか、絞り込みをクリアしてください。
+        </div>
+        <noscript>一覧とデモにはJavaScriptを使用します。JSONは上のボタンから保存できます。</noscript>
+      </section>
+      <section id="detail" hidden aria-labelledby="detail-title">
+        <div class="detail-tools">
+          <a href="#catalog" id="back-link">← 一覧へ戻る</a>
+          <div class="combo-actions">
+            <label id="detail-combo" class="combo-choice"
+              ><input type="checkbox" id="detail-combo-check" /><span>組み合わせに追加</span></label
+            >
+            <a class="button primary" id="detail-mix" href="#mix" hidden>組み合わせを開く</a>
+          </div>
+        </div>
+        <div class="section-head detail-heading">
+          <div>
+            <span class="kicker" id="detail-id"></span>
+            <h1 id="detail-title" tabindex="-1"></h1>
+            <p id="detail-lead"></p>
+          </div>
+          <a class="button outline" href="#prompt-panel" id="prompt-jump">制作プロンプトへ ↓</a>
+        </div>
+        <nav id="ix-nav" class="ix-nav" aria-label="インクリゲームの操作デモ" hidden></nav>
+        <div class="detail-grid">
+          <article class="panel study-demo">
+            <h2 id="demo-title">デモ</h2>
+            <p id="demo-note"></p>
+            <div id="live-demo" class="live-demo"></div>
+            <div id="video-panel" hidden>
+              <h3 id="video-title">モーション動画</h3>
+              <p class="small" id="video-description"></p>
+              <video
+                id="motion-video"
+                controls
+                muted
+                playsinline
+                preload="metadata"
+                aria-label="独自の無音モーション動画"
+                aria-describedby="demo-note"
+              ></video>
+              <div id="video-tools" class="video-tools"></div>
+              <p class="small" id="video-error" role="status" hidden></p>
+            </div>
+          </article>
+          <article class="panel study-guide">
+            <span class="kicker" id="detail-purpose"></span>
+            <h2 id="scope"></h2>
+            <p id="why"></p>
+            <div id="feature-list" class="features"></div>
+            <div class="test-block">
+              <strong>制作後のチェック</strong>
+              <p id="test"></p>
+            </div>
+            <a id="alternative" class="alternative"></a>
+          </article>
+        </div>
+        <article class="panel prompt-panel" id="prompt-panel">
+          <div class="section-head">
+            <div>
+              <span class="kicker">BUILD</span>
+              <h2 id="prompt-heading" tabindex="-1">制作プロンプト</h2>
+              <p>対象の画面名を入れると、適用箇所と合格条件を含む指示になります。</p>
+            </div>
+            <button class="button primary" id="copy-prompt" type="button">プロンプトをコピー</button>
+          </div>
+          <label for="single-project" class="combo-label"
+            >制作する画面（任意）<input type="text" id="single-project" placeholder="例　鍛冶工房の強化画面"
+          /></label>
+          <textarea id="prompt" readonly aria-label="再現プロンプト" rows="7"></textarea>
+          <p class="small" id="prompt-note">
+            数値は調整の出発点です。実装時は作品の仕様と対象端末に合わせてください。
+          </p>
+        </article>
+        <article class="panel evidence">
+          <div>
+            <span class="kicker" id="evidence-type"></span>
+            <h2>資料から読み取れること</h2>
+            <p id="origin"></p>
+            <h2>図鑑の例と確認範囲</h2>
+            <p id="limits"></p>
+          </div>
+          <div>
+            <h2>参照元</h2>
+            <ul id="sources"></ul>
+          </div>
+        </article>
+        <a class="bottom-back" href="#catalog">← 一覧に戻って選ぶ</a>
+      </section>
+      <section class="how">
+        <div>
+          <span class="kicker">HOW TO USE</span>
+          <h2>制作に使うには</h2>
+        </div>
+        <ol>
+          <li>
+            <strong>目的から探す</strong
+            ><span
+              >「長押し
+              採掘」のように空白で区切ると、両方を含む項目を探せます。「制作物の主体」は使い先、「動画あり」は図鑑の収録形式です。</span
+            >
+          </li>
+          <li>
+            <strong>デモを見比べる</strong
+            ><span
+              >手で操作する例、時刻を動かして見る例、動画で見る例を区別しています。似た項目へは詳細の比較リンクから移れます。</span
+            >
+          </li>
+          <li>
+            <strong>必要な部分を組み合わせる</strong
+            ><span
+              >2件以上を選ぶか、用途別テンプレートから始めます。主軸と用途を決めて、役割と確認手順をまとめてコピーできます。</span
+            >
+          </li>
+          <li>
+            <strong>結果を確かめる</strong
+            ><span>資料の記述と図鑑の提案を区別し、入力・中断・表示幅を実際の制作物で試してください。</span>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer>
+      <span>UI Atlas / Design reference library</span
+      ><a
+        href="https://github.com/almondusagi/ui-atlas/blob/main/CATALOG.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        >分類・出典・改訂の記録 ↗</a
+      >
+    </footer>
+    <div role="status" class="toast" id="toast" hidden></div>
+    <script src="motion.js?v=study2" defer></script>
+    <script src="incremental.js?v=study2" defer></script>
+    <script src="app.js?v=study2" defer></script>
+  </body>
+</html>
