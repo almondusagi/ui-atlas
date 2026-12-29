@@ -147,6 +147,52 @@ const presets=[
     "primary": "da-starpath",
     "lead": "経路の点灯、素材の吸着、段階的な達成の可視化。",
     "note": "成長の通常進捗はALMOST THERE、スキル解放はSTAR TRACEとLINK UNLOCKをひとつの反応に。FUSION COREは合成、STAGGER CARDSは選択、RESULT COUNT-UPは結果に使い、消費操作は長押し確認。"
+  },
+  {
+    "id": "incremental",
+    "title": "指に馴染むインクリゲーム",
+    "kind": "ゲーム・採掘と強化",
+    "goal": "手動の採掘からまとめ買い・生産の自動化まで進むインクリメンタルゲーム",
+    "ids": [
+      "inc-press",
+      "inc-hold",
+      "inc-digits",
+      "inc-bulk",
+      "inc-auto"
+    ],
+    "primary": "inc-press",
+    "lead": "押し心地を選び、連打から自動運転まで同じテンポで。",
+    "note": "採掘はPRESSの押し面とHOLDの入力処理を1個のボタンに統合し、手動の1回を二重計上しない。所持金はDIGITS、強化はBULK、設備の周回はAUTOに任せる。手動採掘と設備の収入は別々に記録し、表示だけをまとめる。"
+  },
+  {
+    "id": "factory",
+    "title": "生産ラインの最適化",
+    "kind": "ゲーム・工場と物流",
+    "goal": "どこを強化するか見て判断できる放置工場",
+    "ids": [
+      "inc-flow",
+      "inc-reserve",
+      "inc-queue",
+      "inc-slots"
+    ],
+    "primary": "inc-flow",
+    "lead": "詰まりを見抜き、在庫の範囲と生産の順番を整える。",
+    "note": "FLOWで流量を比較し、RESERVEは倉庫の範囲指定、QUEUEは制作予約、SLOTSは消耗品の固定位置に使う。倉庫と予約の在庫は別枠にして二重に引かない。"
+  },
+  {
+    "id": "return",
+    "title": "放置からの復帰と転生",
+    "kind": "ゲーム・長期育成",
+    "goal": "離席中の成果を受け取り、次の周回を選ぶ育成ゲーム",
+    "ids": [
+      "inc-offline",
+      "inc-foil",
+      "inc-prestige",
+      "da-quality"
+    ],
+    "primary": "inc-offline",
+    "lead": "明細を確かめ、特別な報酬を眺めてから次の周回へ。",
+    "note": "復帰はOFFLINEの明細と受取だけで完結させる。FOILは本人が選んだ報酬の鑑賞用に限定。転生は別画面に分け、PRESTIGEの比較後にだけ確定する。負荷と動きの軽減設定に応じて反射を静止させる。"
   }
 ];
 function exactPreset(rows){const ids=new Set(rows.map(d=>d.id));return presets.find(p=>p.ids.length===ids.size&&p.ids.every(id=>ids.has(id)))}
@@ -207,13 +253,41 @@ function makeComboChoice(d){const l=node('label','combo-choice');const c=node('i
 function restoreCombo(){try{const v=JSON.parse(localStorage.getItem('ui-atlas-combo-v1')||'null');if(Array.isArray(v?.ids))v.ids.filter(id=>data.some(d=>d.id===id)).forEach(id=>comboIds.add(id));if(typeof v?.primary==='string')comboPrimary=v.primary}catch{}}
 function makeCard(d){const a=node('article','card');const preview=node('div','card-preview');preview.setAttribute('aria-hidden','true');preview.innerHTML='<div class="render">'+(render[d.preview]||'')+'</div>';preview.inert=true;
 if(d.preview==='motion:impact'){const img=node('img','motion-poster');img.src='videos/impact.jpg';img.alt='';preview.querySelector('.render').append(img)}
-else if(d.preview.startsWith('motion:'))AtlasMotion.mount(preview.querySelector('.render'),d,false);a.append(preview);const c=node('div','card-content');const tags=node('div','tags');tags.append(node('span','tag kind',d.kind));d.media.forEach(x=>tags.append(node('span','tag',x)));c.append(tags,node('h3','',d.name),node('p','',d.lead),node('span','status',d.status+' · '+d.id.toUpperCase()));if(d.video)c.append(node('span','motion-badge','モーション動画あり'));const link=node('a','button outline','詳細・操作デモ');link.href='#'+d.id;c.append(makeComboChoice(d),link);a.classList.toggle('combo-picked',comboIds.has(d.id));a.append(c);return a}
-function list(){const q=$('q').value.trim().toLowerCase();const k=$('kind').value,m=$('media').value,source=$('source').value;const found=data.filter(d=>(source==='all'||(source==='divinity'&&d.id.startsWith('da-'))||(source==='click'&&['juice-01','reward-01','threshold-01','skill-01','impact-01'].includes(d.id))||(source==='web'&&d.kind!=='ゲームUI'&&!d.id.startsWith('ref-'))||(source==='reward'&&d.id.startsWith('dp-'))||(source==='reference6'&&d.id.startsWith('ref-')))&&(k==='all'||k===d.kind)&&(m==='all'||d.media.includes(m))&&[d.id,d.name,d.kind,d.lead,d.origin,...d.tags,...d.media].join(' ').toLowerCase().includes(q));$('cards').replaceChildren(...found.map(makeCard));$('result-count').textContent=found.length+' / '+data.length+' 件';$('empty').hidden=found.length!==0}
+else if(d.preview.startsWith('motion:'))AtlasMotion.mount(preview.querySelector('.render'),d,false);
+else if(d.preview.startsWith('incremental:'))AtlasIncremental.mount(preview.querySelector('.render'),d,false);
+a.append(preview);const c=node('div','card-content');const tags=node('div','tags');tags.append(node('span','tag kind',d.kind));d.media.forEach(x=>tags.append(node('span','tag',x)));c.append(tags,node('h3','',d.name),node('p','',d.lead),node('span','status',d.status+' · '+d.id.toUpperCase()));if(d.video)c.append(node('span','motion-badge','モーション動画あり'));const link=node('a','button outline','詳細・操作デモ');link.href='#'+d.id;c.append(makeComboChoice(d),link);a.classList.toggle('combo-picked',comboIds.has(d.id));a.append(c);return a}
+function list(){const q=$('q').value.trim().toLowerCase();const k=$('kind').value,m=$('media').value,source=$('source').value;const found=data.filter(d=>(source==='all'||(source==='incremental'&&d.id.startsWith('inc-'))||(source==='divinity'&&d.id.startsWith('da-'))||(source==='click'&&['juice-01','reward-01','threshold-01','skill-01','impact-01'].includes(d.id))||(source==='web'&&d.kind!=='ゲームUI'&&!d.id.startsWith('ref-'))||(source==='reward'&&d.id.startsWith('dp-'))||(source==='reference6'&&d.id.startsWith('ref-')))&&(k==='all'||k===d.kind)&&(m==='all'||d.media.includes(m))&&[d.id,d.name,d.kind,d.lead,d.origin,...d.tags,...d.media].join(' ').toLowerCase().includes(q));$('cards').replaceChildren(...found.map(makeCard));$('result-count').textContent=found.length+' / '+data.length+' 件';$('empty').hidden=found.length!==0}
 function addControls(host){const c=node('div','controls');host.append(c);return c}
 function slider(parent,label,onInput){const l=node('label','',label);const range=node('input');range.type='range';range.min='0';range.max='100';range.value='0';range.setAttribute('aria-label',label);const counter=node('span','small','0%');l.append(range);parent.append(l,counter);const run=()=>{counter.textContent=range.value+'%';onInput(Number(range.value)/100)};range.addEventListener('input',run);run();return range}
+let disposeDemo;
+function leaveDemo(){
+  disposeDemo?.();
+  disposeDemo=undefined;
+  $('ix-nav').hidden=true;
+}
+function incrementalNav(d){
+  const group=data.filter(row=>row.id.startsWith('inc-'));
+  const i=group.indexOf(d);
+  const nav=$('ix-nav');
+  const link=(id,label)=>{
+    const a=node('a','',label);
+    a.href='#'+id;
+    return a;
+  };
+  nav.replaceChildren(
+    link(group[(i+group.length-1)%group.length].id,'← 前へ'),
+    link('incremental','インクリ一覧 '+(i+1)+' / '+group.length),
+    link(group[(i+1)%group.length].id,'次へ →')
+  );
+  nav.hidden=false;
+}
 function demo(d){const host=$('live-demo');host.replaceChildren();const visual=node('div','render');visual.innerHTML=render[d.preview]||'';host.append(visual);if(d.preview==='motion:impact'){visual.replaceChildren();const img=node('img','motion-poster');img.src='videos/impact.jpg';img.alt='カードと周囲が衝撃で揺れる瞬間';const msg=node('p','impact-note','採用された60fps版を下の動画で再生できます。');visual.append(img,msg)}
 else if(d.preview.startsWith('motion:')){visual.replaceChildren();AtlasMotion.mount(visual,d,true);}
-$('demo-note').textContent=d.id.startsWith('ref-')?'参考録画の動きを独自の素材とモーションで再現したスタディです。元映像の素材やコードは使用していません。':d.id.startsWith('dp-')?'研究と参考動画の考え方を視覚化したオリジナルデモです。ドーパミンの実測ではありません。':d.status==='記事参考・独自デモ'?'このデモは記事に記載された発想を独自に実装したものです。元サイトの挙動・素材のコピーではありません。':(d.kind==='ゲームUI'?'元作品の動きを設計の単位に分けた独自サンプルです。素材はオリジナル。':'共通仕様の考え方を体験する独自のサンプルです。');
+else if(d.preview.startsWith('incremental:')){
+  incrementalNav(d);
+  disposeDemo=AtlasIncremental.mount(visual,d,true);
+}
+$('demo-note').textContent=d.try || (d.id.startsWith('ref-')?'参考録画の動きを独自の素材とモーションで再現したスタディです。元映像の素材やコードは使用していません。':d.id.startsWith('dp-')?'研究と参考動画の考え方を視覚化したオリジナルデモです。ドーパミンの実測ではありません。':d.status==='記事参考・独自デモ'?'このデモは記事に記載された発想を独自に実装したものです。元サイトの挙動・素材のコピーではありません。':(d.kind==='ゲームUI'?'元作品の動きを設計の単位に分けた独自サンプルです。素材はオリジナル。':'共通仕様の考え方を体験する独自のサンプルです。'));
 const video=$('motion-video');video.pause();$('video-panel').hidden=!d.video;if(d.video){video.src=d.video;video.load()}else video.removeAttribute('src');
 if(d.preview==='juice'||d.preview==='reward'){const stage=visual.querySelector('.game-stage');const btn=stage.querySelector('.game-click');const fx=stage.querySelector('.game-fx');let count=0,busy=false,bounce=null,shake=null;const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;const pop=(label)=>{if(reduced())return;while(fx.children.length>36)fx.firstElementChild.remove();const n=node('span','fx-number',label);fx.append(n);n.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-56px)',opacity:0}],{duration:560,easing:'ease-out'}).onfinish=()=>n.remove();for(let i=0;i<10;i++){const e=node('i','fx');fx.append(e);const a=i*Math.PI*2/10;const r=48+(i%3)*12;e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) rotate(120deg) scale(.4)',opacity:0}],{duration:520,easing:'ease-out'}).onfinish=()=>e.remove()}};const pulse=()=>{if(reduced())return;bounce?.cancel();shake?.cancel();bounce=btn.animate([{transform:'translateY(5px) scale(.9)'},{transform:'translateY(-4px) scale(1.10)',offset:.35},{transform:'translateY(0) scale(1)'}],{duration:300,easing:'cubic-bezier(.2,.65,.35,1)'});shake=stage.animate([{transform:'translateX(-2px)'},{transform:'translateX(2px)'},{transform:'translateX(0)'}],{duration:100})};btn.addEventListener('click',()=>{if(d.preview==='juice'){count++;stage.querySelector('.game-counter').textContent=count;pulse();pop('+1');return}if(busy)return;busy=true;btn.disabled=true;const gem=stage.querySelector('.game-crystal'),msg=stage.querySelector('.reward-text');gem.classList.remove('revealed');msg.textContent='開封中…';if(!reduced())gem.animate([{transform:'scale(.80) rotate(-8deg)'},{transform:'scale(1.18) rotate(8deg)',offset:.4},{transform:'scale(1) rotate(0deg)'}],{duration:500});setTimeout(()=>{gem.classList.add('revealed');msg.textContent='スター × 3 を獲得！';pop('+3');btn.disabled=false;btn.textContent='もう一度';busy=false},reduced()?0:420)})}
 if(d.preview==='foundation'){const c=addControls(host);const l=node('label','','表示する余白');const sel=node('select');[4,8,12,16,24,32].forEach(n=>{const o=node('option','',n+'px');o.value=String(n);sel.append(o)});sel.value='8';l.append(sel);c.append(l);sel.addEventListener('change',()=>visual.querySelector('.foundation-grid').style.gap=sel.value+'px')}
@@ -224,13 +298,61 @@ if(d.preview==='type'){const c=addControls(host),word=visual.querySelector('.typ
 if(d.preview==='line'){const v=visual.querySelector('.mini');v.replaceChildren();const b=node('button','line-button');b.type='button';b.setAttribute('aria-label','一本線の入口を開閉');b.setAttribute('aria-expanded','false');b.append(node('span','line-element'));const reveal=node('div','line-reveal');reveal.append(node('h3','','ここから始まる。'),node('p','','余白の中から、内容が現れる。'));const hint=node('span','small','線をタップして開く');v.append(b,reveal,hint);b.addEventListener('click',()=>{let open=reveal.classList.toggle('open');b.setAttribute('aria-expanded',String(open));hint.textContent=open?'線をタップして閉じる':'線をタップして開く'})}
 if(d.preview==='journey'){const c=addControls(host);const path=visual.querySelector('.journey-path'),mark=visual.querySelector('.journey-marker'),msg=visual.querySelector('.demo-message');slider(c,'旅の進捗',p=>{const pt=path.getPointAtLength(path.getTotalLength()*p);mark.setAttribute('cx',pt.x);mark.setAttribute('cy',pt.y);msg.textContent=(p===1?'到着':p===0?'出発':'旅の途中')+' · '+Math.round(p*100)+'%'})}}
 function show(id,focus=true){const d=data.find(x=>x.id===id);if(!d){$('detail').hidden=true;selected=null;$('motion-video').pause();return}selected=d;$('detail-combo-check').checked=comboIds.has(d.id);$('detail').hidden=false;$('detail-id').textContent=d.id.toUpperCase()+' / '+d.kind+' / '+d.status;$('detail-title').textContent=d.name;$('detail-lead').textContent=d.lead;$('why').textContent=d.why;$('limits').textContent=d.origin+' '+d.limits;$('feature-list').replaceChildren(...d.features.map(([k,v])=>{const f=node('div','feature');f.append(node('strong','',k),node('p','',v));return f}));const links=d.sources.map(([t,u])=>{const li=node('li');const a=node('a','',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';li.append(a);return li});$('sources').replaceChildren(...links);if(!links.length)$('sources').append(node('li','','独自の設計・実装'));$('prompt').value=d.prompt;$('prompt-note').textContent='制作の指定例：「'+d.name+'（'+d.id.toUpperCase()+'）の設計仕様で、〇〇を作って」';demo(d);if(focus){$('detail-title').focus({preventScroll:true});$('detail').scrollIntoView({block:'start'})}}
-function route(){const id=decodeURIComponent(location.hash.slice(1));if(data.some(d=>d.id===id))show(id);else{$('detail').hidden=true;selected=null;$('motion-video').pause();if(id==='catalog')$('catalog').scrollIntoView({block:'start'})}}
-['q','kind','media','source'].forEach(k=>$(k).addEventListener(k==='q'?'input':'change',list));$('reset').addEventListener('click',()=>{$('q').value='';$('kind').value='all';$('media').value='all';$('source').value='all';list();$('q').focus()});$('guide-button').addEventListener('click',()=>copy(guide));$('copy-prompt').addEventListener('click',()=>{if(selected)copy(selected.prompt)});$('combo-generate').addEventListener('click',showCombo);
+function route(){
+  leaveDemo();
+  const id=decodeURIComponent(location.hash.slice(1));
+  if(data.some(d=>d.id===id)){show(id);return}
+  $('detail').hidden=true;
+  selected=null;
+  $('motion-video').pause();
+  if(id==='incremental'){
+    $('q').value='';
+    $('kind').value=$('media').value='all';
+    $('source').value='incremental';
+    list();
+    $('filters').scrollIntoView({block:'start'});
+    $('source').focus({preventScroll:true});
+  }else if(id==='catalog')$('catalog').scrollIntoView({block:'start'});
+}
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[href="#incremental"]');
+  if(link&&location.hash===link.hash&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+    e.preventDefault();
+    route();
+  }
+});
+function filterCatalog(){
+  if(location.hash==='#incremental' && $('source').value!=='incremental'){
+    history.replaceState(history.state,'','#catalog');
+  }
+  list();
+}
+['q','kind','media','source'].forEach(k=>$(k).addEventListener(k==='q'?'input':'change',filterCatalog));
+$('reset').addEventListener('click',()=>{
+  $('q').value='';
+  $('kind').value=$('media').value=$('source').value='all';
+  filterCatalog();
+  $('q').focus();
+});
+$('guide-button').addEventListener('click',()=>copy(guide));$('copy-prompt').addEventListener('click',()=>{if(selected)copy(selected.prompt)});$('combo-generate').addEventListener('click',showCombo);
 $('combo-close').addEventListener('click',()=>{$('combo-panel').hidden=true;$('combo-generate').setAttribute('aria-expanded','false');if(!$('combo-generate').disabled)$('combo-generate').focus();else $('q').focus()});
 $('combo-clear').addEventListener('click',()=>{comboIds.clear();syncCombo()});
 $('combo-project').addEventListener('input',()=>{$('combo-output').value=comboIds.size>=2?combinePrompt(comboRows(),$('combo-project').value,comboPrimary):''});
 $('combo-primary').addEventListener('change',()=>{comboPrimary=$('combo-primary').value;syncCombo()});
 $('combo-copy').addEventListener('click',()=>{if(comboIds.size>=2)copy($('combo-output').value)});
 $('detail-combo-check').addEventListener('change',e=>{if(selected)setCombo(selected.id,e.target.checked)});
-window.addEventListener('hashchange',route);fetch('./designs.json?v=ref6').then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(x=>{data=x;restoreCombo();renderPresets();$('count').textContent=data.length;list();syncCombo();route()}).catch(()=>{$('result-count').textContent='データの読み込みに失敗しました。再読み込みしてください。'});
+window.addEventListener('hashchange',route);
+fetch('./designs.json?v=inc1').then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(x=>{
+  data=x;
+  restoreCombo();
+  renderPresets();
+  $('count').textContent=data.length;
+  // A direct study link needs only its collection, not the other canvas previews.
+  if(location.hash.startsWith('#inc-') && data.some(d=>'#'+d.id===location.hash)){
+    $('source').value='incremental';
+  }
+  if(location.hash!=='#incremental') list();
+  syncCombo();
+  route();
+}).catch(()=>{$('result-count').textContent='データの読み込みに失敗しました。再読み込みしてください。'});
 
