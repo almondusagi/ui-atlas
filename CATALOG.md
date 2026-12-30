@@ -20,13 +20,13 @@
 | 報酬と達成感（11） | [単品の報酬](https://almondusagi.github.io/ui-atlas/#reward-01) ・ [衝撃の伝播](https://almondusagi.github.io/ui-atlas/#impact-01) ・ [段階的な開封](https://almondusagi.github.io/ui-atlas/#da-chest) ・ [複数結果の見せ方](https://almondusagi.github.io/ui-atlas/#da-reveal) ・ [合成](https://almondusagi.github.io/ui-atlas/#da-fusion) ・ [集計と新記録](https://almondusagi.github.io/ui-atlas/#da-results) ・ [ドロップ回収](https://almondusagi.github.io/ui-atlas/#da-magnet) ・ [節目の変化](https://almondusagi.github.io/ui-atlas/#dp-deviation) ・ [溜めと解放](https://almondusagi.github.io/ui-atlas/#dp-release) ・ [強弱と余韻](https://almondusagi.github.io/ui-atlas/#dp-decay) ・ [共通の記号](https://almondusagi.github.io/ui-atlas/#dp-motif) |
 | 質感と奥行き（7） | [風](https://almondusagi.github.io/ui-atlas/#da-wind) ・ [視差](https://almondusagi.github.io/ui-atlas/#da-parallax) ・ [背景の光](https://almondusagi.github.io/ui-atlas/#da-pulse) ・ [粒状の波](https://almondusagi.github.io/ui-atlas/#ref-wave) ・ [箔の反射](https://almondusagi.github.io/ui-atlas/#inc-foil) ・ [立体カードと映像の構図](https://almondusagi.github.io/ui-atlas/#web-depth) ・ [焦点に反応する作品の壁](https://almondusagi.github.io/ui-atlas/#web-lens) |
 | 誤操作・負荷対策（5） | [負荷と演出量](https://almondusagi.github.io/ui-atlas/#da-quality) ・ [長押し確認](https://almondusagi.github.io/ui-atlas/#da-hold) ・ [画面の向き](https://almondusagi.github.io/ui-atlas/#da-landscape) ・ [転生の確認](https://almondusagi.github.io/ui-atlas/#inc-prestige) ・ [入力から変更案を確かめる](https://almondusagi.github.io/ui-atlas/#web-draft) |
-| 生産と資源管理（6） | [まとめ買い](https://almondusagi.github.io/ui-atlas/#inc-bulk) ・ [補充と搬出](https://almondusagi.github.io/ui-atlas/#inc-reserve) ・ [工程の詰まり](https://almondusagi.github.io/ui-atlas/#inc-flow) ・ [制作予約](https://almondusagi.github.io/ui-atlas/#inc-queue) ・ [自動運転](https://almondusagi.github.io/ui-atlas/#inc-auto) ・ [放置収益](https://almondusagi.github.io/ui-atlas/#inc-offline) |
+| 生産と資源管理（7） | [星灯台の夜（遊べるデモ）](https://almondusagi.github.io/ui-atlas/#play-lighthouse) ・ [まとめ買い](https://almondusagi.github.io/ui-atlas/#inc-bulk) ・ [補充と搬出](https://almondusagi.github.io/ui-atlas/#inc-reserve) ・ [工程の詰まり](https://almondusagi.github.io/ui-atlas/#inc-flow) ・ [制作予約](https://almondusagi.github.io/ui-atlas/#inc-queue) ・ [自動運転](https://almondusagi.github.io/ui-atlas/#inc-auto) ・ [放置収益](https://almondusagi.github.io/ui-atlas/#inc-offline) |
 
 ## Webとアプリの比較セット
 
 [一覧で見る](https://almondusagi.github.io/ui-atlas/#sets)と、同じ題材で使い分ける12セット・41案を試せます。[サイトごとの調査結果と全案へのリンク](SOURCES.md)も用意しました。見出し、一覧、管理画面、数字、場面転換の5件は「元のデモ」へ切り替えられます。
 
-## 14種類の組み合わせ
+## 15種類の組み合わせ
 
 テンプレート名を開くと候補に移動します。適用するまで選択は変わりません。項目と比較案の両方がテンプレートに一致すると、個別の指示に次の流れと仕上げの確認が加わります。項目を入れ替えた場合は、新しい組に応じて重複する動きや処理の分け方を表示します。
 
@@ -46,6 +46,7 @@
 | [新作の紹介ページ](https://almondusagi.github.io/ui-atlas/#preset-release)（4件） | 冒頭で伝える → 詳細を見る → 試す | 狭い画面で見出しを二行にし、下見から戻って開始しても二重に進まないか試す。 |
 | [作品を見せるギャラリー](https://almondusagi.github.io/ui-atlas/#preset-exhibit)（4件） | 絞る → 焦点を移す → 単独展示へ | 動きを抑えた状態とキー操作で同じ作品を選び、閉じた後に絞り込みと位置が残るか試す。 |
 | [初回設定とやり直し](https://almondusagi.github.io/ui-atlas/#preset-setup)（4件） | 段階を示す → 値を選ぶ → 変更を確認 | 途中で前の段へ戻り、5分と60分での適用と取り消しを試す。 |
+| [星灯台の夜を組み立てる](https://almondusagi.github.io/ui-atlas/#preset-lighthouse)（8件） | 星を押す → レンズを強化 → 集星機を起動 → 灯台をともす | 連打と自動獲得が重なっても手動5回ごとの3倍がずれず、購入後も累計が減らないか試す。 |
 
 ## 出典と図鑑の作例を読み分ける
 
@@ -60,10 +61,11 @@
 | 録画からの着想（6件） | [元投稿として記録されたリンク](https://x.com/blackright0/status/2136452638153589164/video/1)と過去のメモを保存しました。元投稿と録画の映像を今回再確認できていません。旧記録の時刻と各社名は観察箇所の手がかりです。各社の公式資料はレイアウトや余白など関連する原則を調べるために併記しています。 |
 | インクリゲーム・操作と質感（12件） | [タッチ時の反応](https://developer.apple.com/videos/play/meet-with-apple/243/)、[物流の上下限](https://www.factorio.com/blog/post/fff-338)、[一括購入の計算](https://www.kongregate.com/en/pages/the-math-of-idle-games-part-i)などを参照しました。デモの材質、押し込み量、速度や経済設定は比較用です。実際のゲームデータは変更しません。 |
 | Web・アプリの比較セット（追加7件と拡充5件） | [11サイトの確認内容、採用と統合の理由、未確認点](SOURCES.md)をまとめました。各案の技術資料は詳細ページの出典にあります。 |
+| 遊べるデモ（1件） | 星灯台の夜の価格・倍率・目標・図案はこのデモ用に制作しました。個別例から押し心地、長押し、光沢、桁送り、まとめ買い、自動運転を、比較セットから色付きアイコン、確認と取り消し、光の追従、数値と次の行動の配置を取り入れました。 |
 
-項目と比較セットを合わせ、出典URLは重複を除いて160件です。
+項目と比較セットを合わせ、外部の出典URLは重複を除いて160件です。星灯台の夜の参照先10件は図鑑内の項目・比較案です。
 
-## 今回の比較セットの確認範囲
+## 比較セット追加時の確認範囲（68件の時点）
 
 - [追加前の61件](https://github.com/almondusagi/ui-atlas/tree/6ff2d8086d13f8bf5246e07c0c3f16b771dbfe9a)の内容、動画、組み合わせを残しました。比較セットのデモは同じ題材で見比べられるように独自に作り、動画の見せ方は手動で時刻と画角を選べる操作例にしています。
 - 公開用ファイルで68件の表示と個別プロンプト、54本の動画、37件の時間操作、12セット全41案の切り替え、元の5例への復帰、11調査先の絞り込みを確認しました。テストではクリップボードに渡す内容を照合しました。

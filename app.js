@@ -328,6 +328,30 @@ const presets=[
       "inc-digits": "wheel",
       "web-draft": "point"
     }
+  },
+  {
+    "id": "lighthouse",
+    "title": "星灯台の夜を組み立てる",
+    "kind": "遊べるデモ・インクリゲーム",
+    "goal": "星を集めて夜の灯台をともすインクリゲーム",
+    "ids": [
+      "play-lighthouse",
+      "inc-press",
+      "inc-hold",
+      "inc-digits",
+      "inc-bulk",
+      "inc-auto",
+      "web-icon",
+      "web-cta"
+    ],
+    "primary": "play-lighthouse",
+    "lead": "押す → 強化する → 手を離す → 灯台をともす",
+    "note": "ゲーム本体の価格と進行を基準にし、個別の例は押下面・桁・運転表示などの部品に使う。単体デモの仮の残高や数量を引き継がず、確認と取消は初期化だけに使う。",
+    "check": "短押しと長押しの結果を一つの所持数に足し、購入しても累計が戻らず、自動化後も手動の5回目だけが3倍になるか確かめる。",
+    "choices": {
+      "web-icon": "tint",
+      "web-cta": "confirm"
+    }
   }
 ];
 
@@ -650,6 +674,8 @@ function mixGuidance(rows) {
     ['web-draft', 'web-cta', 'inc-prestige'],
     '下書き・内容確認・確定を分け、実際の変更は最後の操作で一度だけ行う。'
   );
+  if (ids.has('play-lighthouse') && rows.length > 1)
+    notes.push('星の獲得と消費は一つの残高で処理し、各デモの仮の数値を別に足さない。');
   return notes;
 }
 function combinePrompt(rows, project = '', primaryId = '', full = true) {
@@ -852,7 +878,9 @@ function renderStill(preview) {
   const d = preview.dataset.kit ? preferKit(base) : base;
   const inner = node('div', 'render');
   preview.append(inner);
-  if (d.preview.startsWith('kit:')) {
+  if (d.preview === 'game:beacon') {
+    AtlasBeacon.poster(inner);
+  } else if (d.preview.startsWith('kit:')) {
     AtlasSets.poster(inner, d.kit);
   } else if (d.preview === 'motion:impact') {
     const img = node('img', 'motion-poster');
@@ -896,7 +924,11 @@ function makeCard(d) {
   const link = node(
     'a',
     'button outline',
-    d.variant ? d.kit.variants.length + '案を比べる →' : d.mode + 'へ →'
+    d.collection === 'play'
+      ? '今すぐ遊ぶ →'
+      : d.variant
+        ? d.kit.variants.length + '案を比べる →'
+        : d.mode + 'へ →'
   );
   link.setAttribute(
     'aria-label',
@@ -912,6 +944,10 @@ function makeCard(d) {
   if (d.video) meta.append(node('span', 'clip-time', '▶ ' + d.duration + '秒'));
   body.append(tags, node('h3', '', d.name), node('p', '', d.lead), meta, makeComboChoice(d), link);
   card.classList.toggle('combo-picked', comboIds.has(d.id));
+  if (d.collection === 'play') {
+    link.setAttribute('aria-label', d.name + 'を今すぐ遊ぶ');
+    meta.append(node('span', 'clip-time', '遊べるデモ'));
+  }
   card.append(preview, body);
   cards.set(d.id, card);
   if (visibleCards) visibleCards.observe(preview);
@@ -923,6 +959,11 @@ function list() {
   const { kind, media, mode, source, purpose } = Object.fromEntries(filterIds.map((k) => [k, $(k).value]));
   const kitsOnly = source === 'sets';
   $('set-bar').hidden = !kitsOnly;
+  $('play-feature').hidden =
+    !(kitsOnly || source === 'incremental') ||
+    query.length > 0 ||
+    [purpose, kind, mode, media].some((v) => v !== 'all') ||
+    (kitsOnly && $('set-source').value !== 'all');
   if (!kitsOnly) $('set-source').value = 'all';
   if (showingSets !== kitsOnly) {
     visibleCards?.disconnect();
@@ -1399,6 +1440,8 @@ function stopCanvas() {
     });
 }
 function leaveDemo() {
+  $('detail').classList.remove('beacon-active');
+  $('beacon-recipe').hidden = true;
   disposeDemo?.();
   disposeDemo = undefined;
   $('live-demo').replaceChildren();
@@ -1509,7 +1552,11 @@ function demo(d) {
   if (host.hidden) return;
   const visual = node('div', 'render');
   host.append(visual);
-  if (d.variant) {
+  if (d.preview === 'game:beacon') {
+    $('detail').classList.add('beacon-active');
+    $('beacon-recipe').hidden = false;
+    disposeDemo = AtlasBeacon.mount(visual);
+  } else if (d.variant) {
     disposeDemo = AtlasSets.mount(visual, d.kit, d.variant, sampleState);
   } else if (d.preview === 'motion:skill') {
     drawSkills(visual, true);
@@ -1702,7 +1749,7 @@ $('detail-combo-check').addEventListener('change', (e) => {
   if (selected) setCombo(selected.id, e.target.checked);
 });
 async function init() {
-  const response = await fetch('./designs.json?v=lab3');
+  const response = await fetch('./designs.json?v=port1');
   if (!response.ok) throw Error('catalog HTTP ' + response.status);
   data = await response.json();
   for (const d of data) {

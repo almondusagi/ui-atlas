@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="style.css?v=study2" />
     <link rel="stylesheet" href="incremental.css?v=inc1" />
     <link rel="stylesheet" href="sets.css?v=lab3" />
+    <link rel="stylesheet" href="beacon.css?v=port1" />
   </head>
   <body>
     <a class="skip" href="#catalog">図鑑へ移動</a>
@@ -29,7 +30,7 @@
           target="_blank"
           >出典と改訂記録 ↗</a
         >
-        <a class="button outline" href="designs.json?v=lab3" download="designs.json">JSONを保存</a>
+        <a class="button outline" href="designs.json?v=port1" download="designs.json">JSONを保存</a>
       </div>
     </header>
     <main>
@@ -39,6 +40,7 @@
           <h1>動きと手応えで選ぶ、<br />UIデザイン図鑑。</h1>
           <p>押した瞬間の反発から、報酬が届くまで。<br />デモで違いを比べて、次の画面の制作指示に。</p>
           <a class="button primary" href="#catalog">図鑑を見る</a>
+          <a class="beacon-link" href="#play-lighthouse"><span aria-hidden="true">✦</span> 星灯台の夜で遊ぶ</a>
           <a class="set-open" href="#sets">Web・アプリの比較セット <span aria-hidden="true">→</span></a>
           <a class="ix-link" href="#incremental"
             >インクリゲームの操作を試す <span aria-hidden="true">→</span></a
@@ -123,6 +125,7 @@
           <label for="source"
             >参考作品・テーマ<select id="source">
               <option value="all">すべて</option>
+              <option value="play">遊べるデモ</option>
               <option value="sets">Web・アプリの比較セット</option>
               <option value="web">基盤・Webサイト</option>
               <option value="incremental">インクリゲーム・操作と質感</option>
@@ -217,6 +220,10 @@
           </p>
         </section>
 
+        <div id="play-feature" hidden>
+          <div><b>星灯台の夜</b><span>星を集めて、強化から自動化まで試せるミニゲーム。</span></div>
+          <a class="button" href="#play-lighthouse">遊んでみる →</a>
+        </div>
         <div id="cards" class="cards"></div>
         <div id="empty" class="empty" hidden>
           該当するデザインがありません。語句を減らすか、絞り込みをクリアしてください。
@@ -260,6 +267,10 @@
             <h2 id="demo-title">デモ</h2>
             <p id="demo-note"></p>
             <div id="live-demo" class="live-demo"></div>
+            <nav id="beacon-recipe" hidden aria-label="星灯台の夜で使ったUI">
+              <a href="#preset-lighthouse">このゲームの組み合わせを見る →</a
+              ><a href="#incremental">インクリゲームの操作12選</a><a href="#sets">Web・アプリの比較セット</a>
+            </nav>
             <div id="video-panel" hidden>
               <h3 id="video-title">モーション動画</h3>
               <p class="small" id="video-description"></p>
@@ -366,6 +377,7 @@
     <script src="motion.js?v=study2" defer></script>
     <script src="incremental.js?v=study2" defer></script>
     <script src="sets.js?v=lab3" defer></script>
-    <script src="app.js?v=lab3" defer></script>
+    <script src="beacon.js?v=port1" defer></script>
+    <script src="app.js?v=port1" defer></script>
   </body>
 </html>
