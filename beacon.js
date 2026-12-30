@@ -320,6 +320,8 @@
   }
 
   const glyphs = {
+    speaker: '<path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5q3 3.5 0 7M18.5 5q6 7 0 14"/>',
+    silent: '<path d="M3 9h4l5-4v14l-5-4H3z"/><path d="m16 9 6 6m-6 0 6-6"/>',
     lens: '<circle cx="10" cy="10" r="7" fill="#73dcd8" fill-opacity=".18"/><path d="M6 9a4 4 0 0 1 4-3M15 15l6 6m-5-7 6 6-2 2-6-6" />',
     mill: '<circle cx="12" cy="12" r="3"/><path d="M12 9C9 7 7 5 9 2h5l-1 7M15 12c2-3 4-5 7-3v5l-7-1M12 15c3 2 5 4 3 7h-5l1-7M9 12c-2 3-4 5-7 3v-5l7 1"/>',
     prism: '<path d="M12 2L21 17 12 22 3 17ZM12 2v12l9 3m-9-3-9 3m9-3v8"/><path d="M19 3v5M16.5 5.5h5"/>',
@@ -384,18 +386,18 @@
     <strong class="bc-count" data-b="amount" role="img" aria-label="所持数 0"><span aria-hidden="true">0</span></strong>
     <div class="bc-rates"><span>${icon('hand')}<b data-b="rate">+1</b> / 回</span><span>${icon('mill')}<b data-b="speed">+0</b> / 秒</span></div>
    </div>
-   <button type="button" data-go="settings" class="bc-info">${icon('gear')} 記録・設定</button>
+   <div class="bc-tools">
+    <button type="button" data-go="sound" class="bc-sound" aria-pressed="true" aria-label="効果音">${icon('speaker')}${icon('silent')}</button>
+    <button type="button" data-go="settings" class="bc-info">${icon('gear')} 記録・設定</button>
+   </div>
    <div class="bc-harvest">
     <div class="bc-socket">
      <span class="bc-surge" aria-hidden="true"></span>
-     <button class="bc-key" type="button" data-go="gather" aria-label="星を集める" aria-describedby="bc-control-hint">${cap()}</button>
+     <button class="bc-key" type="button" data-go="gather" aria-label="星を集める" aria-describedby="bc-control-hint bc-multiplier">${cap()}</button>
      <span class="bc-wave" aria-hidden="true"></span>
     </div>
     <div class="bc-gesture" id="bc-control-hint"><strong>星を集める</strong><span>長押しで連続</span></div>
-    <div class="bc-streak" data-b="streak">
-      <span class="bc-pips" aria-hidden="true">${iter(5, () => icon('spark'))}</span>
-      <span data-b="combo">5回目は3倍</span>
-    </div>
+    <small class="bc-rule" id="bc-multiplier">手動は5回ごとに3倍</small>
    </div>
    <div class="bc-prize" hidden aria-hidden="true"><small>✦　LIGHTHOUSE　✦</small><strong></strong></div>
    <div class="bc-fx" aria-hidden="true"></div>
@@ -452,9 +454,15 @@
    ]
      .map(([label, key]) => `<div><dt>${label}</dt><dd data-b="${key}"></dd></div>`)
      .join('')}</dl>
+   <div class="bc-volume">
+    <label for="bc-volume">効果音</label>
+    <input id="bc-volume" type="range" min="0" max="100" step="5" value="45" data-go="volume">
+    <output for="bc-volume">45%</output>
+   </div>
+   <p class="bc-audio-status" role="status" hidden></p>
    <label class="bc-brief"><input type="checkbox" data-go="reduce"> 演出を控えめにする</label>
    <p data-b="storage"></p>
-   <p>ボタンを押すと星を獲得。長押しやスペースキーでも集められます。5回ごとに手動分が3倍。集星機を強化すると毎秒自動で加算されます。</p>
+   <p>星を長押しするか、星にフォーカスしてスペースキーでも集められます。押し心地を切り替えると音も変わります。</p>
    <div class="bc-actions"><button type="button" data-go="reset">${icon('reset')} 最初から</button><button type="button" class="bc-yes" data-go="back">続ける</button></div>
    </div>
    <div data-b="confirm" hidden>
@@ -462,6 +470,238 @@
     <div class="bc-actions"><button type="button" class="bc-yes" data-go="cancel">やめる</button><button type="button" data-go="erase">記録を消して再開</button></div>
    </div>
  </dialog>`;
+  }
+
+  // Original one-shots in a single 24 kHz mono WAV. Each pair is start/length
+  // in source frames. Web Audio resamples the bank to the output device.
+  const CUES = {
+    amber0: [0, 2016],
+    amber1: [2400, 2016],
+    amber2: [4800, 2016],
+    metal0: [7200, 2184],
+    metal1: [9768, 2184],
+    metal2: [12336, 2184],
+    gel0: [14904, 2832],
+    gel1: [18120, 2832],
+    gel2: [21336, 2832],
+    upgrade: [24552, 6360],
+    gear: [31296, 7680],
+    prism: [39360, 11328],
+    start: [51072, 11136],
+    stop: [62592, 4560],
+    lamp: [67536, 22200],
+    path: [90120, 25200],
+    home: [115704, 38640]
+  };
+  function makeSounds({ root, action, on, signal, active, material }) {
+    const storeKey = 'ui-atlas-beacon-sound-v1';
+    const button = action('sound'),
+      volume = action('volume'),
+      amount = root.querySelector('.bc-volume output');
+    const status = root.querySelector('.bc-audio-status');
+    const Context = window.AudioContext || window.webkitAudioContext;
+    let level = 45,
+      muted = false,
+      failed = !Context;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storeKey));
+      if (
+        Number.isInteger(saved?.level) &&
+        saved.level > 0 &&
+        saved.level <= 100 &&
+        typeof saved.muted === 'boolean'
+      ) {
+        level = saved.level;
+        muted = saved.muted;
+      }
+    } catch {}
+    let ctx,
+      bus,
+      bytes,
+      bank,
+      decoding = false,
+      pending = null,
+      sequence = 0;
+    let lastHit = -Infinity,
+      density = 0,
+      softerUntil = 0;
+    const voices = new Map();
+    function indicate() {
+      const enabled = !muted && !failed;
+      const label = failed ? '効果音を再生できません' : enabled ? '効果音をオフにする' : '効果音をオンにする';
+      button.setAttribute('aria-pressed', String(enabled));
+      button.disabled = failed;
+      button.title = label;
+      volume.disabled = failed;
+      volume.value = enabled ? level : 0;
+      amount.textContent = failed ? '—' : enabled ? level + '%' : 'オフ';
+      volume.setAttribute('aria-valuetext', failed ? label : amount.textContent);
+      status.textContent = failed ? '効果音を読み込めません。ゲームは無音で遊べます。' : '';
+      status.hidden = !failed;
+    }
+    function fail() {
+      if (signal.aborted) return;
+      failed = true;
+      pending = null;
+      indicate();
+    }
+    function preload() {
+      if (bytes || failed || muted || signal.aborted) return;
+      bytes = fetch('./beacon-fx.wav?v=harbor2', { signal })
+        .then((r) => {
+          if (!r.ok) throw Error('Sound unavailable');
+          return r.arrayBuffer();
+        })
+        .catch(() => {
+          fail();
+          return null;
+        });
+    }
+    function cut(track) {
+      const voice = voices.get(track);
+      if (!voice) return;
+      voices.delete(track);
+      const t = ctx.currentTime;
+      voice.gain.gain.cancelScheduledValues(t);
+      voice.gain.gain.setValueAtTime(voice.gain.gain.value, t);
+      voice.gain.gain.linearRampToValueAtTime(0, t + 0.009);
+      voice.source.stop(t + 0.011);
+    }
+    function silence() {
+      pending = null;
+      lastHit = -Infinity;
+      density = 0;
+      softerUntil = 0;
+      for (const track of voices.keys()) cut(track);
+    }
+    function flush() {
+      if (!pending || signal.aborted || failed || muted || !bank || ctx?.state !== 'running') return;
+      const { id, track, strength, time, preview } = pending;
+      pending = null;
+      const now = performance.now();
+      if (document.hidden || (!active() && !preview) || now - time > (track === 'tap' ? 210 : 650)) return;
+      try {
+        const [begin, length] = CUES[id];
+        // Keep voices bounded. Pull taps back under an upgrade or a milestone.
+        if (track !== 'tap') {
+          cut('tap');
+          if (track === 'goal') cut('shop');
+          softerUntil = Math.max(softerUntil, now + length / 24);
+        }
+        cut(track);
+        const under = now < softerUntil;
+        const trim = track === 'tap' && under ? 0.3 : track === 'shop' && voices.has('goal') ? 0.52 : 1;
+        const source = ctx.createBufferSource(),
+          gain = ctx.createGain();
+        source.buffer = bank;
+        gain.gain.value = strength * trim;
+        source.connect(gain).connect(bus);
+        source.onended = () => {
+          if (voices.get(track)?.source === source) voices.delete(track);
+          source.disconnect();
+          gain.disconnect();
+        };
+        source.start(0, begin / 24000, (length - 1) / 24000);
+        voices.set(track, { source, gain });
+      } catch {
+        fail();
+      }
+    }
+    function master() {
+      return muted ? 0 : (0.86 * level) / 100;
+    }
+    // Only an input gesture may create or resume a context. Loading audio never
+    // blocks a press, a purchase, a game tick or a navigation.
+    function unlock() {
+      if (muted || failed || signal.aborted || document.hidden) return;
+      try {
+        if (!ctx) {
+          ctx = new Context({ latencyHint: 'interactive' });
+          bus = ctx.createGain();
+          bus.gain.value = master();
+          bus.connect(ctx.destination);
+          on(ctx, 'statechange', flush);
+        }
+        if (ctx.state === 'suspended' || ctx.state === 'interrupted') ctx.resume().then(flush).catch(fail);
+        if (!bank && !decoding) {
+          preload();
+          decoding = true;
+          bytes
+            .then((raw) => (raw && !signal.aborted ? ctx.decodeAudioData(raw) : null))
+            .then((decoded) => {
+              if (decoded && !signal.aborted) {
+                bank = decoded;
+                flush();
+              }
+            })
+            .catch(fail);
+        }
+      } catch {
+        fail();
+      }
+    }
+    function emit(id, track, strength, preview = false) {
+      if (!ctx || muted || failed || signal.aborted || document.hidden) return;
+      if (pending?.track === 'goal' && track !== 'goal') return;
+      pending = { id, track, strength, time: performance.now(), preview };
+      flush();
+    }
+    function press(repeat = 0, preview = false) {
+      if (muted || failed || !ctx) return;
+      const now = performance.now();
+      if (!preview && (now - lastHit < 88 || (repeat > 0 && repeat % 2 === 0))) return;
+      density = preview || now - lastHit > 360 ? 0 : Math.min(density + 1, 5);
+      lastHit = now;
+      const strength = (repeat > 0 ? 0.51 : 0.83) * (1 - density * 0.098);
+      emit(material() + (sequence++ % 3), 'tap', strength, preview);
+    }
+    function settings() {
+      try {
+        sessionStorage.setItem(storeKey, JSON.stringify({ level, muted }));
+      } catch {}
+      indicate();
+      if (muted) silence();
+      else unlock();
+      if (bus) bus.gain.setTargetAtTime(master(), ctx.currentTime, 0.014);
+    }
+    for (const type of ['pointerdown', 'keydown', 'click'])
+      on(
+        root,
+        type,
+        (e) => {
+          if (e.target.closest('button,input') && e.target.closest('button') !== button) unlock();
+        },
+        { capture: true }
+      );
+    on(button, 'click', () => {
+      muted = !muted;
+      settings();
+      if (!muted) press(0, true);
+    });
+    on(volume, 'input', () => {
+      const n = Number(volume.value);
+      muted = n === 0;
+      if (n > 0) level = n;
+      settings();
+    });
+    on(volume, 'change', () => press(0, true));
+    signal.addEventListener(
+      'abort',
+      () => {
+        silence();
+        if (ctx && ctx.state !== 'closed') ctx.close().catch(() => {});
+        bank = bytes = null;
+      },
+      { once: true }
+    );
+    indicate();
+    preload();
+    return {
+      press,
+      silence,
+      event: (id) => emit(id, 'shop', 0.88),
+      goal: (n) => emit(['lamp', 'path', 'home'][n - 1], 'goal', 0.86)
+    };
   }
 
   function mount(host) {
@@ -484,8 +724,7 @@
       fx = el('.bc-fx'),
       prize = el('.bc-prize');
     const rotor = el('[data-go=mill] .bc-i-mill');
-    const pips = Array.from(root.querySelectorAll('.bc-pips svg')),
-      pins = Array.from(root.querySelectorAll('.bc-pins svg'));
+    const pins = Array.from(root.querySelectorAll('.bc-pins svg'));
     const shops = GOODS.map(({ id }) => {
       const b = action(id),
         child = (q) => b.querySelector(q);
@@ -512,8 +751,7 @@
       holdTimer = 0,
       lastAmount = -1,
       toastUntil = 0;
-    let comboTimer = 0,
-      lastManual = -Infinity,
+    let lastManual = -Infinity,
       runTotal = 0;
     try {
       state = restore(sessionStorage.getItem(SAVE));
@@ -522,6 +760,14 @@
     }
     const reduced = () => motion.matches || state.quiet;
     const active = () => visible && !document.hidden && !disposed && !away && !sheet.open;
+    const sounds = makeSounds({
+      root,
+      action,
+      on,
+      signal: controller.signal,
+      active,
+      material: () => state.finish
+    });
     function save() {
       clearTimeout(saveTimer);
       saveTimer = 0;
@@ -681,7 +927,7 @@
       if (!state.taps) return '大きな星を押して、かけらを集めよう。';
       if (!state.levels[0] && wallet(state) >= 6)
         return '星のレンズを強化できます。ひと押しの獲得量が増えます。';
-      if (!state.levels[0]) return '5回目は3倍。星のレンズでひと押しを強くしよう。';
+      if (!state.levels[0]) return '6個集めて、星のレンズでひと押しを強くしよう。';
       if (!state.levels[1] && wallet(state) >= 18) return '集星機を買えます。自動で星を集めましょう。';
       if (!state.levels[1]) return '次は集星機。18個で毎秒の自動獲得が始まります。';
       if (!state.running) return '自動運転は停止中。スイッチで続きから再開できます。';
@@ -714,17 +960,10 @@
       field('fill').style.width = Math.min(100, (100 * (state.earned - start)) / (goal.target - start)) + '%';
       pins.forEach((pin, i) => pin.classList.toggle('bc-lit', i < n));
     }
-    function streak() {
-      const chain = state.taps % 5;
-      pips.forEach((n, i) => n.classList.toggle('bc-lit', i < chain || !!comboTimer));
-      root.classList.toggle('bc-primed', chain === 4);
-      text('combo', comboTimer ? '3倍獲得！' : chain === 4 ? '次は3倍！' : '5回目は3倍');
-    }
     function refresh() {
       digits(wallet(state));
       progress();
       updateShop();
-      streak();
       key.setAttribute('aria-disabled', String(state.earned >= LIMIT));
       say();
       later();
@@ -819,6 +1058,7 @@
       }
     }
     function celebrate(n) {
+      sounds.goal(n);
       const label = GOALS[n - 1].success;
       say(label + '！', 3200);
       prize.querySelector('strong').textContent = label;
@@ -889,6 +1129,7 @@
       if (!frame && active() && state.running && state.earned < LIMIT) frame = requestAnimationFrame(run);
     }
     function halt() {
+      sounds.silence();
       cancelAnimationFrame(frame);
       frame = 0;
       stopHold();
@@ -917,6 +1158,7 @@
       const maxQty = shops[i].maxQty;
       shops[i].maxQty = undefined;
       if (state.earned >= LIMIT) return;
+      const firstMill = i === 1 && state.levels[1] === 0;
       const q = buy(state, i, maxQty);
       if (!q) {
         const missing = quote(state, i).missing;
@@ -939,6 +1181,7 @@
       save();
       dial();
       pop(-q.cost, 'buy');
+      sounds.event(firstMill ? 'start' : ['upgrade', 'gear', 'prism'][i]);
       const after = GOODS[i].label + ' Lv.' + state.levels[i];
       const result =
         i === 2
@@ -967,6 +1210,7 @@
         return;
       }
       state.running = !state.running;
+      sounds.event(state.running ? 'start' : 'stop');
       refresh();
       save();
       dial();
@@ -997,13 +1241,6 @@
         amount = tap(state),
         bonus = state.taps % 5 === 0;
       if (!amount) return;
-      clearTimeout(comboTimer);
-      comboTimer = bonus
-        ? setTimeout(() => {
-            comboTimer = 0;
-            streak();
-          }, 450)
-        : 0;
       paid(before, amount, bonus ? 'bonus' : 'tap');
       const glow = el('.bc-surge');
       animate(
@@ -1037,6 +1274,7 @@
         return;
       }
       held.count++;
+      sounds.press(held.count);
       harvest();
       const gap = Math.max(127, 180 - 5 * held.count);
       animate(
@@ -1053,6 +1291,7 @@
     function startHold(owner) {
       if (held || !active() || state.earned >= LIMIT) return false;
       held = { owner, count: 0 };
+      sounds.press();
       capEl.getAnimations().forEach((a) => a.cancel());
       key.classList.add('bc-down');
       holdTimer = setTimeout(repeat, 320);
@@ -1123,7 +1362,8 @@
     // Pointer and physical keyboard activation are handled above. Still accept
     // the native, zero-detail activation sent by assistive technologies.
     on(key, 'click', (e) => {
-      if (e.detail === 0 && !held && !e.pointerType && active()) {
+      if (e.detail === 0 && !held && !e.pointerType && active() && state.earned < LIMIT) {
+        sounds.press();
         harvest();
         bounce();
       }
@@ -1160,6 +1400,7 @@
         look();
         bounce();
         save();
+        sounds.press(0, true);
         say(
           reduced()
             ? f.name + '　動きは抑えています。'
@@ -1221,8 +1462,7 @@
       state = { ...fresh(), quiet, finish };
       lastAmount = -1;
       lastManual = -Infinity;
-      clearTimeout(comboTimer);
-      comboTimer = 0;
+      sounds.silence();
       clearTimeout(prizeTimer);
       clearTimeout(noticeTimer);
       toastUntil = 0;
@@ -1280,7 +1520,6 @@
       halt();
       clearTimeout(noticeTimer);
       clearTimeout(prizeTimer);
-      clearTimeout(comboTimer);
       if (sheet.open) sheet.close();
       root.getAnimations({ subtree: true }).forEach((a) => a.cancel());
       root.remove();

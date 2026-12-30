@@ -431,19 +431,49 @@ body.reading:has(.beacon-active:not([hidden])) main {
   margin-right: 3px;
   font-weight: 710;
 }
-.bc .bc-info {
+.bc-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   position: absolute;
   z-index: 3;
   right: 3.5%;
   top: 4.1%;
+}
+.bc-coast .bc-moon {
+  transform: translate(664px, 117px);
+}
+.bc-tools :is(.bc-info, .bc-sound) {
   font-size: 0.85rem;
   color: #e8f2f5;
   border: 1px solid #c8e7fc48;
-  background: #08172cb5;
+  background: #08172cde;
   border-radius: 24px;
   padding-inline: 15px;
 }
-.bc-info:hover {
+.bc-tools button.bc-sound {
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  color: #ffe3ae;
+}
+.bc .bc-sound .bc-icon {
+  width: 20px;
+  height: 20px;
+}
+.bc .bc-sound[aria-pressed='true'] .bc-i-silent,
+.bc .bc-sound[aria-pressed='false'] .bc-i-speaker {
+  display: none;
+}
+.bc-tools .bc-sound[aria-pressed='false'] {
+  color: #c4d6e4;
+}
+.bc-tools .bc-sound:disabled {
+  opacity: 0.8;
+  cursor: default;
+}
+.bc-tools button:enabled:hover {
   background: #1d3951;
 }
 .bc-harvest {
@@ -609,13 +639,6 @@ body.reading:has(.beacon-active:not([hidden])) main {
   box-shadow: 0 0 30px 14px #ffb42a9e;
   z-index: -1;
 }
-.bc-primed .bc-frame {
-  box-shadow:
-    0 8px 0 #744420,
-    0 11px 18px #161123ad,
-    0 0 0 4px #ffe199,
-    0 0 27px 9px #ffc03590;
-}
 .bc-gesture {
   margin-top: clamp(19px, 3.7cqw, 28px);
   display: flex;
@@ -632,42 +655,26 @@ body.reading:has(.beacon-active:not([hidden])) main {
   font-size: 1.22em;
   color: #ffedc4;
 }
-.bc-streak {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-top: 9px;
-  padding: 5px 13px;
-  font-size: clamp(0.8rem, 2.05cqw, 0.96rem);
-  background: #071a30a1;
-  color: #ffebc1;
-  border-radius: 100px;
+.bc-rule {
+  margin-top: 6px;
+  color: #bdcfe0;
+  line-height: 1.45;
+  font-weight: 460;
+  font-size: clamp(0.79rem, 1.9cqw, 0.9rem);
+  text-shadow: 0 1px 4px #02172e;
   white-space: nowrap;
-  font-weight: 640;
 }
-.bc-pips,
 .bc-pins {
   display: flex;
   color: #617287;
 }
-.bc-pips .bc-icon,
 .bc-pins .bc-icon {
   width: 1.14em;
   height: 1.14em;
 }
-.bc .bc-lit,
-.bc-primed .bc-pips {
+.bc .bc-lit {
   color: #ffd777;
   filter: drop-shadow(0 0 3px #ffc43777);
-}
-.bc-primed .bc-streak {
-  background: #543d1c;
-  border-color: #ffde8f;
-  color: #fff4b5;
-}
-.bc-primed .bc-streak .bc-pips {
-  color: #ead38e;
 }
 .bc-cover {
   width: 100%;
@@ -1228,6 +1235,34 @@ body.reading:has(.beacon-active:not([hidden])) main {
   color: #a9f3dd;
   margin: 0;
 }
+.bc-volume {
+  display: grid;
+  grid-template-columns: auto minmax(72px, 1fr) 3em;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 0.94rem;
+}
+.bc-volume output {
+  text-align: right;
+  color: #a9f3dd;
+  font-weight: 650;
+}
+.bc .bc-volume input[type='range'] {
+  min-width: 0;
+  height: 44px;
+  width: 100%;
+  color-scheme: dark;
+  cursor: pointer;
+  accent-color: #76d7c2;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+}
+.bc-sheet p.bc-audio-status {
+  color: #ffdb96;
+}
 .bc-brief {
   display: flex;
   align-items: center;
@@ -1395,16 +1430,26 @@ body.reading:has(.beacon-active:not([hidden])) main {
   .bc-feel {
     width: 100%;
   }
+  .bc-tools {
+    right: 3%;
+    gap: 6px;
+  }
   .bc button.bc-info {
     font-size: 0.8rem;
     min-height: 40px;
     padding-inline: 10px;
-    right: 3%;
+  }
+  .bc-tools button.bc-sound {
+    width: 40px;
+    height: 40px;
   }
 }
 /* The illustration can sit beside the workshop or stretch above it. */
 @container beacon (max-width:750px) {
   @container (min-width:546px) {
+    .bc-coast .bc-moon {
+      transform: translate(692px, 162px);
+    }
     .bc-wallet {
       top: 4%;
       left: 6%;
@@ -1427,6 +1472,9 @@ body.reading:has(.beacon-active:not([hidden])) main {
     }
   }
   @container (max-width:545px) {
+    .bc-coast .bc-moon {
+      transform: translate(644px, 139px) scale(0.82);
+    }
     .bc-sky {
       width: 100%;
     }
@@ -1466,15 +1514,9 @@ body.reading:has(.beacon-active:not([hidden])) main {
     .bc-gesture strong {
       font-size: 0.92rem;
     }
-    .bc-streak {
-      font-size: 0.78rem;
-      gap: 5px;
+    .bc-rule {
+      font-size: 0.77rem;
       margin-top: 4px;
-      padding: 4px 9px;
-    }
-    .bc-pips .bc-icon {
-      width: 1.02em;
-      height: 1.02em;
     }
     .bc-prize {
       right: 2%;
@@ -1501,6 +1543,9 @@ body.reading:has(.beacon-active:not([hidden])) main {
 }
 @container beacon (min-width:750.01px) {
   @container (max-width:545px) {
+    .bc-coast .bc-moon {
+      transform: translate(516px, 136px) scale(0.89);
+    }
     .bc-gesture {
       gap: 6px;
     }
@@ -1575,6 +1620,14 @@ body.reading:has(.beacon-active:not([hidden])) main {
     padding-inline: 7px;
     min-height: 38px;
   }
+  .bc-tools button.bc-sound {
+    width: 38px;
+    height: 38px;
+  }
+  .bc-tools .bc-sound .bc-icon {
+    width: 18px;
+    height: 18px;
+  }
   .bc-gesture {
     gap: 4px;
   }
@@ -1602,7 +1655,7 @@ body.reading:has(.beacon-active:not([hidden])) main {
   .bc-socket {
     width: 117px;
   }
-  .bc-streak {
+  .bc-rule {
     font-size: 0.75rem;
   }
   .bc .bc-auto {
@@ -1652,7 +1705,6 @@ body.reading:has(.beacon-active:not([hidden])) main {
   .bc-sky,
   .bc-switch,
   .bc-track,
-  .bc-pips,
   .bc-pins {
     forced-color-adjust: none;
   }

@@ -346,7 +346,7 @@ const presets=[
     ],
     "primary": "play-lighthouse",
     "lead": "押す → 強化する → 手を離す → 灯台をともす",
-    "note": "ゲーム本体の価格と進行を基準にし、個別の例は押下面・桁・運転表示などの部品に使う。単体デモの仮の残高や数量を引き継がず、確認と取消は初期化だけに使う。",
+    "note": "ゲーム本体の価格と進行を基準にし、個別の例は押下面・桁・運転表示などの部品に使う。単体デモの仮の残高や数量を引き継がず、確認と取消は初期化だけに使う。効果音は本体で一度だけ鳴らし、倍率の案内は固定する。",
     "check": "短押しと長押しの結果を一つの所持数に足し、購入しても累計が戻らず、自動化後も手動の5回目だけが3倍になるか確かめる。",
     "choices": {
       "web-icon": "tint",
@@ -1749,7 +1749,7 @@ $('detail-combo-check').addEventListener('change', (e) => {
   if (selected) setCombo(selected.id, e.target.checked);
 });
 async function init() {
-  const response = await fetch('./designs.json?v=port1');
+  const response = await fetch('./designs.json?v=harbor2');
   if (!response.ok) throw Error('catalog HTTP ' + response.status);
   data = await response.json();
   for (const d of data) {
